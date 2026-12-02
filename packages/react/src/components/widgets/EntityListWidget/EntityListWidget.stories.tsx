@@ -2,10 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { EntityListDescription } from "../../../app/widgetDescriptions";
 import { WrappedEntityListWidget } from "./EntityListWidget";
 import {
-  entityListIndividualsPlay,
-  EntityListWidgetIndividualsArgs,
   EntityListWidgetMeshTermsArgs,
-  EntityListWidgetStoryArgs,
   EntityListWidgetStoryArgTypes,
 } from "./EntityListWidgetStories";
 
@@ -13,7 +10,7 @@ const meta: Meta = {
   title: "Search/EntityListWidget",
   component: WrappedEntityListWidget,
   argTypes: EntityListWidgetStoryArgTypes,
-  args: EntityListWidgetStoryArgs,
+  args: EntityListWidgetMeshTermsArgs,
   parameters: {
     layout: "centered",
     docs: {
@@ -27,11 +24,4 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Classes: Story = {
-  args: EntityListWidgetMeshTermsArgs,
-};
-
-export const Individuals: Story = {
-  args: EntityListWidgetIndividualsArgs,
-  play: entityListIndividualsPlay,
-};
+export const Default: Story = {};
