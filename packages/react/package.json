@@ -44,6 +44,7 @@
   "scripts": {
     "test": "vitest",
     "test:storybook": "vitest --project=storybook",
+    "test:storybook:run": "vitest --project=storybook --run",
     "storybook": "storybook dev -p 6006 ",
     "build:storybook": "storybook build -c .storybook -o storybook-static",
     "build:client": "vite build --config vite.config.mts",
