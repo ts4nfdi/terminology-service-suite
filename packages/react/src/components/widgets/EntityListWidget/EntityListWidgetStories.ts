@@ -223,10 +223,14 @@ async function rowsPerPagePlay(context: StoryContext) {
 /**
  * Returns the names in the table body from top to bottom.
  * The header row is skipped because it has column headers instead of cells.
+ * EUI adds a hidden "↦" after each cell (for copying the table), so it is
+ * removed from the names.
  */
 function getNameColumn(canvas: StoryContext["canvas"]) {
   return canvas
     .getAllByRole("row")
     .filter((row) => within(row).queryAllByRole("cell").length > 0)
-    .map((row) => within(row).getAllByRole("cell")[0].textContent ?? "");
+    .map((row) =>
+      (within(row).getAllByRole("cell")[0].textContent ?? "").replace("↦", ""),
+    );
 }
