@@ -322,3 +322,70 @@ For each step:
 
 Stay on the branch feat/455-prompt-v4-entitylist. Don't commit or push.
 ```
+
+## v6
+
+What changed from v5:
+
+- The prompt is general, for any widget. Fill in the parts in `<...>`.
+- The play function uses the server check from `src/stories/serverCheck.ts`.
+- New timeouts: 15 s for each wait, 60 s for the whole test.
+- The test command is now `npm run test:storybook:run`.
+
+```
+Help me write Storybook play functions for a React widget. Act as a senior developer and my mentor. I'm still learning this, so we work one step at a time: you write one step, explain it, and wait for me. If I change something myself, review it carefully.
+
+How to answer:
+- Keep every answer short and clear, in a few bullet points. No long text.
+- Ask me when something important is unclear. Don't guess.
+
+Before you write any code:
+- Read all files in the widget folder below.
+- Tell me how many tests are really needed, which ones, and in which order (most important first). Explain each choice in one line.
+- Tell me if an important feature is missing from my list, or if something in my list is not needed.
+- Then wait for me.
+
+Setup:
+- Storybook 9.1, React, Vite, and Elastic UI (@elastic/eui 115).
+- Tests run with @storybook/addon-vitest in Vitest browser mode (Playwright, Chromium).
+- Get canvas, userEvent, and step from the play context. Import everything else from "storybook/test". StoryContext comes from "@storybook/react-vite".
+- Follow this doc: https://storybook.js.org/docs/writing-tests/interaction-testing
+
+Files:
+- Read all files in the folder packages/react/src/components/widgets/<WidgetName>, including its subfolders.
+- Use EntityListWidget as the example for how we do it in this project.
+
+Scope:
+- Write one exported play function in <WidgetName>Stories.ts for the <StoryName> story, and connect it with play: in the stories file of <StoryName>.
+- If the story uses a real server, connect it with `beforeEach: serverCheckBeforeEach` and `play: withServerCheck(...)` from src/stories/serverCheck.ts.
+- Only change the test files. No mocks and no new packages.
+
+What I want to test (each item in its own step, most important first):
+- <feature 1>
+- <feature 2>
+- <...>
+
+Test quality:
+- Only write the tests and checks that are really necessary. More is not better.
+- Every check must be able to fail when its feature is broken.
+- Each test must only pass when the feature really works, not for another reason.
+- Add a check for something that should NOT be on the page only when it tests something new.
+- Find elements like a user: getByRole, getByLabelText, getByText. No test IDs and no CSS selectors.
+- Await every userEvent and expect.
+- If the data comes from a real server: wait for it with findBy* or waitFor, with a 15-second timeout (e.g. { timeout: 15000 }). No fixed delays.
+- The whole test has a 60-second timeout. Don't change the server check or the timeouts without asking me.
+- Data on a server can change, so don't hardcode it (e.g. totals). Read it from the page.
+- Add a short comment above each step.
+- Keep the code simple, readable, and maintainable.
+
+For each step:
+1. Write the step, and explain in one line what it checks.
+2. Run it from packages/react:
+   npm run test:storybook:run -- src/components/widgets/<WidgetName> -t <StoryName>
+3. Break the widget on purpose for this feature. Tell me the file, the line, and what you changed, so I can do it myself. Check that this new step fails because of your change, not an earlier step or an unrelated error. If it still passes, the test is weak, so fix it.
+4. Restore only your own change right away, even if something went wrong, and keep my edits. Run the test again and check that it passes.
+5. Show me the result and a short checklist of tested and not tested features. Also show me the exact command to run the test of this widget, and from which folder, so I don't run the wrong one.
+6. Wait for me before the next step.
+
+Stay on the current branch. Don't commit or push.
+```
