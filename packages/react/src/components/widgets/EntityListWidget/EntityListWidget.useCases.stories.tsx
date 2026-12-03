@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { serverCheckBeforeEach } from "../../../stories/serverCheck";
 import { WrappedEntityListWidget } from "./EntityListWidget";
 import {
   entityListIndividualsPlay,
@@ -28,5 +29,6 @@ export const Classes: Story = {
 
 export const Individuals: Story = {
   args: EntityListWidgetIndividualsArgs,
+  beforeEach: serverCheckBeforeEach,
   play: entityListIndividualsPlay,
 };
