@@ -329,7 +329,7 @@ What changed from v5:
 
 - The prompt is general, for any widget. Fill in the parts in `<...>`.
 - The play function uses the server check from `src/stories/serverCheck.ts`.
-- New timeouts: 15 s for each wait, 60 s for the whole test.
+- New timeouts: 15 s for each wait, 120 s for the whole test.
 - The test command is now `npm run test:storybook:run`.
 
 ```
@@ -373,7 +373,7 @@ Test quality:
 - Find elements like a user: getByRole, getByLabelText, getByText. No test IDs and no CSS selectors.
 - Await every userEvent and expect.
 - If the data comes from a real server: wait for it with findBy* or waitFor, with a 15-second timeout (e.g. { timeout: 15000 }). No fixed delays.
-- The whole test has a 60-second timeout. Don't change the server check or the timeouts without asking me.
+- The whole test has a 120-second timeout (see vite.config.mts). Don't change the server check or the timeouts without asking me.
 - Data on a server can change, so don't hardcode it (e.g. totals). Read it from the page.
 - Add a short comment above each step.
 - Keep the code simple, readable, and maintainable.
