@@ -331,6 +331,7 @@ What changed from v5:
 - The play function uses the server check from `src/stories/serverCheck.ts`.
 - New timeouts: 15 s for each wait, 120 s for the whole test.
 - The test command is now `npm run test:storybook:run`.
+- One small play function for each feature, not one long play function. The story's play function only runs them.
 
 ```
 Help me write Storybook play functions for a React widget. Act as a senior developer and my mentor. I'm still learning this, so we work one step at a time: you write one step, explain it, and wait for me. If I change something myself, review it carefully.
@@ -356,11 +357,13 @@ Files:
 - Use EntityListWidget as the example for how we do it in this project.
 
 Scope:
-- Write one exported play function in <WidgetName>Stories.ts for the <StoryName> story, and connect it with play: in the stories file of <StoryName>.
+- In <WidgetName>Stories.ts, write one small play function for each feature. Each one tests only that feature and reads the data it needs from the page itself, with no shared variables, so it also works alone.
+- If every play function first has to wait for the same thing (e.g. the data is loaded), put this wait in one helper function and call it at the start of each one.
+- Write one exported play function for the <StoryName> story that only runs the small play functions, each in its own step. Connect it with play: in the stories file of <StoryName>.
 - If the story uses a real server, connect it with `beforeEach: serverCheckBeforeEach` and `play: withServerCheck(...)` from src/stories/serverCheck.ts.
 - Only change the test files. No mocks and no new packages.
 
-What I want to test (each item in its own step, most important first):
+What I want to test (each item in its own play function, most important first):
 - <feature 1>
 - <feature 2>
 - <...>
@@ -375,11 +378,11 @@ Test quality:
 - If the data comes from a real server: wait for it with findBy* or waitFor, with a 15-second timeout (e.g. { timeout: 15000 }). No fixed delays.
 - The whole test has a 120-second timeout (see vite.config.mts). Don't change the server check or the timeouts without asking me.
 - Data on a server can change, so don't hardcode it (e.g. totals). Read it from the page.
-- Add a short comment above each step.
+- Add a short comment above each play function.
 - Keep the code simple, readable, and maintainable.
 
-For each step:
-1. Write the step, and explain in one line what it checks.
+For each feature:
+1. Write its play function and its step, and explain in one line what it checks.
 2. Run it from packages/react:
    npm run test:storybook:run -- src/components/widgets/<WidgetName> -t <StoryName>
 3. Break the widget on purpose for this feature. Tell me the file, the line, and what you changed, so I can do it myself. Check that this new step fails because of your change, not an earlier step or an unrelated error. If it still passes, the test is weak, so fix it.
