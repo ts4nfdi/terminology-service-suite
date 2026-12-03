@@ -1,6 +1,7 @@
 import type { StoryContext } from "@storybook/react-vite";
 import { expect, screen, waitFor, within } from "storybook/test";
 import * as globals from "../../../app/globals";
+import { SERVER_TIMEOUT_MS } from "../../../stories/serverCheck";
 import {
   apiArgType,
   entityTypeArgType,
@@ -38,10 +39,10 @@ export const EntityListWidgetMeshTermsArgs = {
 
 /**
  * The Individuals story loads real data from the EBI OLS API,
- * so every wait for server data gets a generous timeout.
- * It must stay below the Vitest test timeout of 15 seconds.
+ * so every wait for server data gets the same timeout as the server check
+ * (15 s). The Vitest test timeout is longer (60 s, see vite.config.mts).
  */
-const SERVER_TIMEOUT = { timeout: 10000 };
+const SERVER_TIMEOUT = { timeout: SERVER_TIMEOUT_MS };
 
 export const entityListIndividualsPlay = async ({
   canvas,

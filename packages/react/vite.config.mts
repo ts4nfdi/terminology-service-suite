@@ -74,7 +74,8 @@ export default defineConfig({
         test: {
           name: "storybook",
           // Each test gets 60 s in total: up to 15 s for the server check
-          // (see src/stories/serverCheck.ts) and the rest for the play function.
+          // before the test, the play function, and up to 15 s for the check
+          // again if the play function fails (see src/stories/serverCheck.ts).
           testTimeout: 60000,
           browser: {
             enabled: true,
