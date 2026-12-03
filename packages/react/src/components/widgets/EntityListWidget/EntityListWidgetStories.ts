@@ -40,7 +40,7 @@ export const EntityListWidgetMeshTermsArgs = {
 /**
  * The Individuals story loads real data from the EBI OLS API,
  * so every wait for server data gets the same timeout as the server check
- * (15 s). The Vitest test timeout is longer (60 s, see vite.config.mts).
+ * (15 s). The Vitest test timeout is longer (120 s, see vite.config.mts).
  */
 const SERVER_TIMEOUT = { timeout: SERVER_TIMEOUT_MS };
 
