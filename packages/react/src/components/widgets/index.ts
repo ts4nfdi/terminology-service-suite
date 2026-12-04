@@ -1,4 +1,5 @@
 export * from "./AutocompleteWidget";
+export * from "./CollectionInfoWidget";
 export * from "./DataContentWidget";
 export * from "./EntityInfoWidget";
 export * from "./EntityListWidget";
