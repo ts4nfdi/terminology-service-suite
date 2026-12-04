@@ -13,7 +13,7 @@ import {
   LoadHierarchyChildrenProps,
 } from "../../model/interfaces/HierarchyBuilder";
 
-type HierarchyNode = {
+export type HierarchyNode = {
   prefLabel: string;
   hasChildren: boolean;
   children: HierarchyNode[];
@@ -64,6 +64,69 @@ export class OntoPortalApi implements HierarchyBuilder {
 
   private async makeCall(url: string, config?: AxiosRequestConfig<never>) {
     return (await this.axiosInstance.get(url, config)).data;
+  }
+
+  public async getTree(
+    ontologyId: string,
+    iri: string,
+    entityType: NonNullable<BuildHierarchyProps["entityType"]> = "class",
+    parameter?: string,
+  ): Promise<HierarchyNode[]> {
+    return this.makeCall(
+      `/ontologies/${ontologyId.toUpperCase()}/${pluralizeType(entityType, false)}/${encodeURIComponent(iri)}/tree`,
+      {
+        params: {
+          include: "@id,prefLabel,hasChildren,children",
+          language: "EN",
+          ...Object.fromEntries(new URLSearchParams(parameter)),
+        },
+      },
+    );
+  }
+
+  public async getRoots(
+    ontologyId: string,
+    entityType: NonNullable<BuildHierarchyProps["entityType"]> = "class",
+    parameter?: string,
+  ): Promise<HierarchyNode[]> {
+    return this.makeCall(
+      `/ontologies/${ontologyId.toUpperCase()}/${pluralizeType(entityType, false)}/roots`,
+      {
+        params: {
+          include: "@id,prefLabel,hasChildren",
+          language: "EN",
+          ...Object.fromEntries(new URLSearchParams(parameter)),
+        },
+      },
+    );
+  }
+
+  public async getChildren(
+    ontologyId: string,
+    iri: string,
+    entityType: NonNullable<BuildHierarchyProps["entityType"]> = "class",
+    parameter?: string,
+  ): Promise<HierarchyNode[]> {
+    const children: HierarchyNode[] = [];
+    let page = 1;
+    let pageCount = 1;
+    do {
+      const response = await this.makeCall(
+        `/ontologies/${ontologyId.toUpperCase()}/${pluralizeType(entityType, false)}/${encodeURIComponent(iri)}/children`,
+        {
+          params: {
+            include: "@id,prefLabel,hasChildren",
+            language: "EN",
+            ...Object.fromEntries(new URLSearchParams(parameter)),
+            page,
+          },
+        },
+      );
+      children.push(...response.collection);
+      pageCount = response.pageCount ?? page;
+      page++;
+    } while (page <= pageCount);
+    return children;
   }
 
   public async buildHierarchyWithIri(

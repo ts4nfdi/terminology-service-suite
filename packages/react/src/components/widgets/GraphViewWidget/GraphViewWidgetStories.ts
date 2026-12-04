@@ -2,8 +2,10 @@ import { expect, waitFor, within } from "storybook/test";
 import * as globals from "../../../app/globals";
 import {
   apiArgType,
+  apiKeyArgType,
   classNameArgType,
   edgeLabelArgType,
+  entityTypeArgType,
   hierarchyArgType,
   hrefArgType,
   iriArgType,
@@ -15,7 +17,13 @@ import {
 } from "../../../stories/storyArgs";
 
 export const GraphViewWidgetStoryArgTypes = {
-  ...apiArgType,
+  api: {
+    ...apiArgType.api,
+    options: [...apiArgType.api.options, globals.BIODIVPORTAL_API_ENDPOINT],
+  },
+  ...apiKeyArgType,
+  ...entityTypeArgType,
+  backendType: { control: "select", options: ["ols", "ontoportal"] },
   ...iriArgType,
   ...ontologyIdReqArgType,
   ...rootWalkArgType,
@@ -163,3 +171,20 @@ export const commonGraphViewWidgetPlay = async ({
     },
   );
 };
+
+export const OntoPortalGraphArgs = {
+  api: globals.BIODIVPORTAL_API_ENDPOINT,
+  backendType: "ontoportal",
+  apiKey: "",
+  iri: "http://terminologies.gfbio.org/terms/IOC_Strigops-habroptila",
+  ontologyId: "IOC",
+  entityType: "class",
+  rootWalk: false,
+  hierarchy: false,
+} as const;
+
+export const DfgfoGraphArgs = {
+  ...OntoPortalGraphArgs,
+  iri: "https://w3id.org/dfgfo/2024/111-03",
+  ontologyId: "DFGFO",
+} as const;

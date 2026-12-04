@@ -13,10 +13,12 @@ import {
   ChebiIonRootWalkArgs,
   ChebiWaterArgs,
   ChebiWaterRootWalkArgs,
+  DfgfoGraphArgs,
   GraphViewWidgetStoryArgTypes,
   GraphViewWidgetStoryArgs,
   GraphWithGermanLabelArgs,
   GraphWithGermanLabelWithComparisonArgs,
+  OntoPortalGraphArgs,
   WithOnNodeDoubleClickCallbackArgs,
   commonGraphViewWidgetPlay,
 } from "@ts4nfdi/terminology-service-suite/src/components/widgets/GraphViewWidget/GraphViewWidgetStories";
@@ -51,7 +53,10 @@ window['ts4nfdiWidgets'].createGraphView(
     {
         iri:"${args.iri}",
         ontologyId:"${args.ontologyId}",
-        api:"${args.api}",                
+        api:"${args.api}",
+        backendType: ${JSON.stringify(args.backendType)},
+        apiKey: ${JSON.stringify(args.apiKey)},
+        entityType: ${JSON.stringify(args.entityType)},
         rootWalk: ${args.rootWalk},
         className:${args.className},
         hierarchy: ${args.hierarchy},
@@ -177,4 +182,20 @@ export const GraphWithGermanLabelWithComparison: Story = {
     },
   },
   play: commonGraphViewWidgetPlay,
+};
+
+export const OntoPortal: Story = {
+  args: OntoPortalGraphArgs,
+};
+
+export const OntoPortalHierarchy: Story = {
+  args: { ...OntoPortalGraphArgs, rootWalk: true, hierarchy: true },
+};
+
+export const Dfgfo: Story = {
+  args: DfgfoGraphArgs,
+};
+
+export const DfgfoHierarchy: Story = {
+  args: { ...DfgfoGraphArgs, rootWalk: true, hierarchy: true },
 };

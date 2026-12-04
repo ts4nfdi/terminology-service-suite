@@ -10,10 +10,12 @@ import {
   ChebiIonRootWalkArgs,
   ChebiWaterArgs,
   ChebiWaterRootWalkArgs,
+  DfgfoGraphArgs,
   GraphViewWidgetStoryArgTypes,
   GraphViewWidgetStoryArgs,
   GraphWithGermanLabelArgs,
   GraphWithGermanLabelWithComparisonArgs,
+  OntoPortalGraphArgs,
   WithOnNodeDoubleClickCallbackArgs,
   commonGraphViewWidgetPlay,
 } from "./GraphViewWidgetStories";
@@ -139,4 +141,20 @@ export const GraphWithGermanLabelWithComparison: Story = {
     },
   },
   play: commonGraphViewWidgetPlay,
+};
+
+export const OntoPortal: Story = {
+  args: OntoPortalGraphArgs,
+};
+
+export const OntoPortalHierarchy: Story = {
+  args: { ...OntoPortalGraphArgs, rootWalk: true, hierarchy: true },
+};
+
+export const Dfgfo: Story = {
+  args: DfgfoGraphArgs,
+};
+
+export const DfgfoHierarchy: Story = {
+  args: { ...DfgfoGraphArgs, rootWalk: true, hierarchy: true },
 };

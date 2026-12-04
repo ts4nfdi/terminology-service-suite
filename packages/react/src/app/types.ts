@@ -4,6 +4,7 @@ import { EuiComboBoxProps } from "@elastic/eui/src/components/combo_box/combo_bo
 import { EuiLinkColor } from "@elastic/eui/src/components/link/link";
 import { EuiTextProps } from "@elastic/eui/src/components/text/text";
 import { EntityValue } from "../components/widgets/AutocompleteWidget/AutocompleteWidget";
+import type { GraphDriver } from "../components/widgets/GraphViewWidget/GraphModel";
 import {
   Entity,
   Individual,
@@ -1002,6 +1003,10 @@ export type GraphViewWidgetProps = ApiObj &
   ForcedOntologyIdObj &
   CssClassNameObj &
   ParameterObj & {
+    backendType?: "ols" | "ontoportal";
+    apiKey?: string;
+    entityType?: EntityTypeName;
+    graphDriver?: GraphDriver;
     /**
      * The target iri. used in the hierarchy mode to compare two terms in one graph.
      */

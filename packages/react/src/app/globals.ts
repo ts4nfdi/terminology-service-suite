@@ -16,6 +16,7 @@ export const ZBMED_OLS3_GATEWAY_API =
 
 // Other endpoints
 export const EBI_API_ENDPOINT = "https://www.ebi.ac.uk/ols4/api/";
+export const BIODIVPORTAL_API_ENDPOINT = "https://data.biodivportal.gfbio.org/";
 export const FINTO_V1_API_ENDPOINT = "https://api.finto.fi/rest/v1";
 
 // Default values
