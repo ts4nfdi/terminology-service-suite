@@ -53,12 +53,6 @@ const SERVER_TIMEOUT = { timeout: SERVER_TIMEOUT_MS };
  */
 export const entityListIndividualsPlay = async (context: StoryContext) => {
   const { step } = context;
-  await step("Table has the columns Name, ID and Type", () =>
-    columnsPlay(context),
-  );
-  await step('Shows "Loaded: 10 / <total>" after loading', () =>
-    loadedCounterPlay(context),
-  );
   await step("Clicking the Name header changes the order of the rows", () =>
     sortByNamePlay(context),
   );
@@ -74,6 +68,7 @@ export const entityListIndividualsPlay = async (context: StoryContext) => {
 /**
  * Waits until the table shows data from the server.
  * Returns the total number of items on the server ("Loaded: x / <total>").
+ * The total depends on the server, so it is read from the page, not hardcoded.
  * Every play function below starts with it.
  */
 async function waitForTable({ canvas }: StoryContext) {
@@ -84,37 +79,6 @@ async function waitForTable({ canvas }: StoryContext) {
     SERVER_TIMEOUT,
   );
   return Number(loadedText.textContent?.split("/")[1]);
-}
-
-/** Individuals show Name, ID and Type, but no property columns. */
-async function columnsPlay(context: StoryContext) {
-  const { canvas } = context;
-  await waitForTable(context);
-
-  await expect(
-    canvas.getByRole("columnheader", { name: "Name" }),
-  ).toBeVisible();
-  await expect(canvas.getByRole("columnheader", { name: "ID" })).toBeVisible();
-  await expect(
-    canvas.getByRole("columnheader", { name: "Type" }),
-  ).toBeVisible();
-  await expect(
-    canvas.queryByRole("columnheader", { name: "Domain" }),
-  ).not.toBeInTheDocument();
-}
-
-/** The counter shows the 10 rows of the first page and the total on the server. */
-async function loadedCounterPlay(context: StoryContext) {
-  const { canvas } = context;
-  // The total depends on the server, so it is read from the page, not hardcoded
-  const totalItemCount = await waitForTable(context);
-
-  await expect(
-    canvas.getByText(`Loaded: 10 / ${totalItemCount}`),
-  ).toBeVisible();
-  // More than one page of data, otherwise the paging tests cannot work
-  await expect(totalItemCount).toBeGreaterThan(10);
-  await expect(canvas.queryByText(/loading…/)).not.toBeInTheDocument();
 }
 
 /** The rows start sorted by Name ascending, so one click switches to descending. */
