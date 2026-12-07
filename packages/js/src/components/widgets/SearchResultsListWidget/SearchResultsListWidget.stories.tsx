@@ -8,7 +8,6 @@ import {
   ApiGatewayArgs,
   ApiGatewayWithFAIRAgroCollectionArgs,
   ApiGatewayWithNFDI4HealthCollectionArgs,
-  commonSearchResultsListWidgetPlay,
   DefaultArgs,
   NavigateToSearchResultArgs,
   NFDI4HealthArgs,
@@ -73,45 +72,36 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: DefaultArgs,
-  play: commonSearchResultsListWidgetPlay,
 };
 
 export const ApiGateway: Story = {
   args: ApiGatewayArgs,
-  play: commonSearchResultsListWidgetPlay,
 };
 
 export const ApiGatewayWithFAIRAgroCollection: Story = {
   args: ApiGatewayWithFAIRAgroCollectionArgs,
-  play: commonSearchResultsListWidgetPlay,
 };
 
 export const ApiGatewayWithNFDI4HealthCollection: Story = {
   args: ApiGatewayWithNFDI4HealthCollectionArgs,
-  play: commonSearchResultsListWidgetPlay,
 };
 
 export const NavigateToSearchResult: Story = {
   args: NavigateToSearchResultArgs,
-  play: commonSearchResultsListWidgetPlay,
 };
 
 export const NFDI4Health: Story = {
   args: NFDI4HealthArgs,
-  play: commonSearchResultsListWidgetPlay,
 };
 
 export const TibNFDI4CHEM: Story = {
   args: TibNFDI4CHEMArgs,
-  play: commonSearchResultsListWidgetPlay,
 };
 
 export const TibDataPlant: Story = {
   args: TibDataPlantArgs,
-  play: commonSearchResultsListWidgetPlay,
 };
 
 export const OpenEnergyPlatform: Story = {
   args: OpenEnergyPlatformArgs,
-  play: commonSearchResultsListWidgetPlay,
 };

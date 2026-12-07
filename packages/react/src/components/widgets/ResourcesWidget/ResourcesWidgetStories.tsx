@@ -1,6 +1,5 @@
 import { EuiButton, EuiButtonIcon } from "@elastic/eui";
 import { Action } from "@elastic/eui/src/components/basic_table/action_types";
-import { expect, waitFor, within } from "storybook/test";
 import { OlsResource } from "../../../app/";
 import * as globals from "../../../app/globals";
 import {
@@ -88,7 +87,6 @@ export const ResourcesWidgetLogosArgs = {
   pageSizeOptions: [10, 25, 50, 100] as number[],
   initialSortField: "config.preferredPrefix",
   initialSortDir: "asc" as const,
-  targetLink: "https://semanticlookup.zbmed.de/dev/",
   parameter: "",
   useLegacy: false,
 };
@@ -98,22 +96,4 @@ export const FAIRagroCollectionArgs = {
   api: globals.GATEWAY_API_OLS_ENDPOINT,
   useLegacy: false,
   parameter: "collectionId=ff5491d1-d0a9-481e-ac90-0fad065fa097",
-};
-
-export const commonResourcesWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("resources");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
 };

@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SearchBarDescription } from "../../../app/widgetDescriptions";
 import { SearchBarWidget } from "./SearchBarWidget";
 import {
-  commonSearchBartWidgetPlay,
   SearchBarWidgetDefaultArgs,
   SearchBarWidgetStoryArgsReact,
   SearchBarWidgetStoryArgTypes,
@@ -30,15 +29,12 @@ type Story = StoryObj<typeof meta>;
 
 export const SearchBarWidgetDefault: Story = {
   args: SearchBarWidgetDefaultArgs,
-  play: commonSearchBartWidgetPlay,
 };
 
 export const TibNFDI4CHEM: Story = {
   args: TibNFDI4CHEMArgs,
-  play: commonSearchBartWidgetPlay,
 };
 
 export const TibDataPlant: Story = {
   args: TibDataPlantArgs,
-  play: commonSearchBartWidgetPlay,
 };

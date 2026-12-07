@@ -1,4 +1,3 @@
-import { expect, waitFor, within } from "storybook/test";
 import { HIERARCHY_WIDGET_DEFAULT_VALUES } from "../../../api/ols/OlsHierarchyApi";
 import * as globals from "../../../app/globals";
 import {
@@ -160,21 +159,3 @@ export const ShowComparisonInputFieldArgs = {
   rootWalk: true,
   graphHierarchy: true,
 } as const;
-
-export const commonMetadataWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("metadata");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
-};

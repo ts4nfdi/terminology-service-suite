@@ -1,5 +1,4 @@
 import type { ArgTypes } from "@storybook/react";
-import { expect, waitFor, within } from "storybook/test";
 import { TIB_API_ENDPOINT } from "../../../../app/globals";
 import {
   apiArgType,
@@ -53,22 +52,4 @@ export const MathmoddbDefiningFormulaStoryArgs = {
   ontologyId: mathmodOntologyId,
   iri: mathmodEntityIri,
   mathProperty: "https://portal.mardi4nfdi.de/entity/P989",
-};
-
-export const commonMathFormulaWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("math-formula");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
 };

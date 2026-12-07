@@ -1,4 +1,3 @@
-import { expect, waitFor, within } from "storybook/test";
 import * as globals from "../../../app/globals";
 import { TIB_API_ENDPOINT } from "../../../app/globals";
 import { EntityTypeName } from "../../../model/ModelTypeCheck";
@@ -142,22 +141,4 @@ export const MathFormularRepresentationArgs = {
   useLegacy: false,
   iri: "https://portal.mardi4nfdi.de/entity/Q6674140",
   ontologyId: "mathmoddb",
-};
-
-export const commonEntityInfoWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("entity-info");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
 };

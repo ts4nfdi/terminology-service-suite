@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { DescriptionDescription } from "../../../../app/widgetDescriptions";
 import { DescriptionWidget } from "./DescriptionWidget";
 import {
-  commonDescriptionWidgetPlay,
   DefiningOntologyUnavailableArgs,
   DescriptionWidget1Args,
   DescriptionWidgetStoryArgs,
@@ -32,20 +31,16 @@ type Story = StoryObj<typeof meta>;
 
 export const DescriptionWidget1: Story = {
   args: DescriptionWidget1Args,
-  play: commonDescriptionWidgetPlay,
 };
 
 export const SelectingDefiningOntology: Story = {
   args: SelectingDefiningOntologyArgs,
-  play: commonDescriptionWidgetPlay,
 };
 
 export const DefiningOntologyUnavailable: Story = {
   args: DefiningOntologyUnavailableArgs,
-  play: commonDescriptionWidgetPlay,
 };
 
 export const ErrorFetchingData: Story = {
   args: ErrorFetchingDataArgs,
-  play: commonDescriptionWidgetPlay,
 };

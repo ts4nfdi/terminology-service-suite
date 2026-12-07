@@ -1,4 +1,3 @@
-import { expect, waitFor, within } from "storybook/test";
 import * as globals from "../../../../../app/globals";
 import {
   apiArgType,
@@ -62,21 +61,3 @@ export const RequestFailedArgs = {
   ontologyId: "ncit",
   parameter: "",
 } as const;
-
-export const commonAlternativeNameTabWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("alternative-name");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
-};

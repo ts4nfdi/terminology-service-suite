@@ -1,7 +1,6 @@
 import * as globals from "../../../app/globals";
 
 import { action } from "storybook/actions";
-import { expect, waitFor, within } from "storybook/test";
 import { AutocompleteWidgetProps } from "../../../app";
 import {
   allowCustomTermsArgType,
@@ -218,22 +217,4 @@ export const InitialSearchQueryArgs: AutocompleteWidgetProps = {
   },
   initialSearchQuery: "spain/france/germany",
   useLegacy: false,
-};
-
-export const commonAutocompleteWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("autocomplete");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
 };

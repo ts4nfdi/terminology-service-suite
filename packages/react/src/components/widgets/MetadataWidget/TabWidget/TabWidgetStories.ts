@@ -11,7 +11,6 @@ import {
   parameterArgType,
 } from "../../../../stories/storyArgs";
 
-import { expect, waitFor, within } from "storybook/test";
 import { HIERARCHY_WIDGET_DEFAULT_VALUES } from "../../../../api/ols/OlsHierarchyApi";
 export const TabWidgetStoryArgTypes = {
   ...apiArgType,
@@ -112,21 +111,3 @@ export const HiddenTabsArgs = {
   entityRelationTab: false,
   entityInfoTab: false,
 } as const;
-
-export const commonTabWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("tab");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
-};

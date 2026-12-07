@@ -6,7 +6,6 @@ import {
 import { HierarchyDescription } from "@ts4nfdi/terminology-service-suite/src/app/widgetDescriptions";
 import {
   ClassHierarchyArgs,
-  commonHierarchyWidgetPlay,
   CompareHierarchiesArgs,
   CompareHierarchiesGermanArgs,
   CompareHierarchiesSubEntityArgs,
@@ -91,17 +90,14 @@ type Story = StoryObj<typeof meta>;
 
 export const ClassHierarchy: Story = {
   args: { ...ClassHierarchyArgs, className: "ts4nfdi-hierarchy-style" },
-  play: commonHierarchyWidgetPlay,
 };
 
 export const IndividualHierarchy: Story = {
   args: { ...IndividualHierarchyArgs, className: "ts4nfdi-hierarchy-style" },
-  play: commonHierarchyWidgetPlay,
 };
 
 export const PreferredRoots: Story = {
   args: { ...PreferredRootsArgs, className: "ts4nfdi-hierarchy-style" },
-  play: commonHierarchyWidgetPlay,
 };
 
 export const IncludeObsoleteEntities: Story = {
@@ -109,57 +105,46 @@ export const IncludeObsoleteEntities: Story = {
     ...IncludeObsoleteEntitiesArgs,
     className: "ts4nfdi-hierarchy-style",
   },
-  play: commonHierarchyWidgetPlay,
 };
 
 export const PropertyRoots: Story = {
   args: { ...PropertyRootsArgs, className: "ts4nfdi-hierarchy-style" },
-  play: commonHierarchyWidgetPlay,
 };
 
 export const IndividualRoots: Story = {
   args: { ...IndividualRootsArgs, className: "ts4nfdi-hierarchy-style" },
-  play: commonHierarchyWidgetPlay,
 };
 
 export const LargeHierarchy: Story = {
   args: { ...LargeHierarchyArgs, className: "ts4nfdi-hierarchy-style" },
-  play: commonHierarchyWidgetPlay,
 };
 
 export const SkosHierarchy: Story = {
   args: { ...SkosHierarchyArgs, className: "ts4nfdi-hierarchy-style" },
-  play: commonHierarchyWidgetPlay,
 };
 
 export const SagePubHierarchy: Story = {
   args: { ...SagePubHierarchyArgs, className: "ts4nfdi-hierarchy-style" },
-  play: commonHierarchyWidgetPlay,
 };
 
 export const OntoportalHierarchy: Story = {
   args: { ...OntoportalHierarchyArgs, className: "ts4nfdi-hierarchy-style" },
-  play: commonHierarchyWidgetPlay,
 };
 
 export const OLS3Hierarchy: Story = {
   args: { ...OLS3HierarchyArgs, className: "ts4nfdi-hierarchy-style" },
-  play: commonHierarchyWidgetPlay,
 };
 
 export const OLSGerman: Story = {
   args: { ...OLSGermanArgs, className: "ts4nfdi-hierarchy-style" },
-  play: commonHierarchyWidgetPlay,
 };
 
 export const SkosmosAgrovocGerman: Story = {
   args: { ...SkosmosAgrovocGermanArgs, className: "ts4nfdi-hierarchy-style" },
-  play: commonHierarchyWidgetPlay,
 };
 
 export const CompareHierarchies: Story = {
   args: { ...CompareHierarchiesArgs, className: "ts4nfdi-hierarchy-style" },
-  play: commonHierarchyWidgetPlay,
 };
 
 export const CompareHierarchiesGerman: Story = {
@@ -167,7 +152,6 @@ export const CompareHierarchiesGerman: Story = {
     ...CompareHierarchiesGermanArgs,
     className: "ts4nfdi-hierarchy-style",
   },
-  play: commonHierarchyWidgetPlay,
 };
 
 export const CompareHierarchiesSubEntity: Story = {
@@ -175,5 +159,4 @@ export const CompareHierarchiesSubEntity: Story = {
     ...CompareHierarchiesSubEntityArgs,
     className: "ts4nfdi-hierarchy-style",
   },
-  play: commonHierarchyWidgetPlay,
 };

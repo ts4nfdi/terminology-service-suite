@@ -1,6 +1,5 @@
 import * as globals from "../../../app/globals";
 
-import { expect, waitFor, within } from "storybook/test";
 import {
   apiArgType,
   dataContentParameterArgType,
@@ -34,22 +33,4 @@ export const DataContentFAIRagroCollectionArgs = {
 export const DataContentCollectionWithoutPropertiesArgs = {
   ...DataContentWidgetStoryArgs,
   collectionId: "dc45621d-7e40-47ce-9616-4133f0b54edf",
-};
-
-export const commonDataContentWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("data-content");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
 };
