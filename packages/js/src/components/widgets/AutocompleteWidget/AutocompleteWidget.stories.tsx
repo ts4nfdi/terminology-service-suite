@@ -23,7 +23,6 @@ import {
   WithLongFormArgs,
   WithMultipleValuesArgs,
   WithPreselectedMultipleValuesOLS4Args,
-  WithPreselectedValueAndUnresolvedIriOLS3Args,
   WithPreselectedValueOLS4v2Args,
 } from "@ts4nfdi/terminology-service-suite/src/components/widgets/AutocompleteWidget/AutocompleteWidgetStories";
 import "./index";
@@ -101,10 +100,6 @@ export const WithDefaultsCompact: Story = {
 
 export const WithPreselectedValueOLS4v2: Story = {
   args: WithPreselectedValueOLS4v2Args,
-};
-
-export const WithPreselectedValueAndUnresolvedIriOLS3: Story = {
-  args: WithPreselectedValueAndUnresolvedIriOLS3Args,
 };
 
 export const WithPreselectedMultipleValuesOLS4: Story = {

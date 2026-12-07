@@ -7,6 +7,7 @@ import {
   EuiText,
 } from "@elastic/eui";
 import "@google/model-viewer";
+import { Fragment } from "react";
 import { TermDepictionPresentationProps } from "../../../app";
 import { getErrorMessageToDisplay } from "../../../app/util";
 
@@ -25,6 +26,7 @@ function TermDepictionPresentation(
               // the image is 3-d so we need to use model-viewer
               return (
                 <model-viewer
+                  key={url}
                   style={{
                     width: "300px",
                     height: "300px",
@@ -38,7 +40,7 @@ function TermDepictionPresentation(
               );
             }
             return (
-              <>
+              <Fragment key={url}>
                 <EuiImage
                   size="m"
                   hasShadow
@@ -49,7 +51,7 @@ function TermDepictionPresentation(
                 <p>
                   <small>Click to expand.</small>
                 </p>
-              </>
+              </Fragment>
             );
           })}
         </>

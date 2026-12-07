@@ -21,7 +21,6 @@ import {
   WithLongFormArgs,
   WithMultipleValuesArgs,
   WithPreselectedMultipleValuesOLS4Args,
-  WithPreselectedValueAndUnresolvedIriOLS3Args,
   WithPreselectedValueOLS4v2Args,
 } from "./AutocompleteWidgetStories";
 
@@ -54,10 +53,6 @@ export const WithDefaultsCompact: Story = {
 
 export const WithPreselectedValueOLS4v2: Story = {
   args: WithPreselectedValueOLS4v2Args,
-};
-
-export const WithPreselectedValueAndUnresolvedIriOLS3: Story = {
-  args: WithPreselectedValueAndUnresolvedIriOLS3Args,
 };
 
 export const WithPreselectedMultipleValuesOLS4: Story = {

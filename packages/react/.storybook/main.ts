@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 
 const config: StorybookConfig = {
   // no ts files included here to not include html stories
-  stories: ["../src/**/*.stories.mdx", "../src/**/*.stories.@(js|jsx|tsx)"],
+  stories: ["../src/**/*.stories.@(js|jsx|tsx)"],
 
   addons: [
     getAbsolutePath("@storybook/addon-links"),
