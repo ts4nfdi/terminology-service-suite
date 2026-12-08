@@ -132,7 +132,51 @@ export type CssClassNameObj = {
   className?: string;
 };
 
+/**
+ * Identifiers of the tabs available in the TabWidget.
+ */
+export type TabId =
+  | "synonyms"
+  | "hierarchy"
+  | "crossref"
+  | "ontology"
+  | "graphview"
+  | "depiction"
+  | "entityinfo"
+  | "entityrelations";
+
+/**
+ * Context passed to a tab name function.
+ */
+export type TabNameContext = {
+  ontologyId?: string;
+  iri?: string;
+  entityType?: string;
+};
+
+/**
+ * A tab name is either a static string or a function computing the name from the context.
+ */
+export type TabName = string | ((context: TabNameContext) => string);
+
 type TabList = {
+  /**
+   * Custom tab names, keyed by tab id. Tabs not listed keep their default name.
+   * A value can be a string or a function receiving `{ ontologyId, iri, entityType }`.
+   *
+   * Available keys (default name):
+   * - `synonyms` ("Alternative Names")
+   * - `hierarchy` ("Hierarchy")
+   * - `crossref` ("Cross References")
+   * - `ontology` ("About {ONTOLOGY_ID}")
+   * - `graphview` ("Graph View")
+   * - `depiction` ("Depiction")
+   * - `entityinfo` ("Entity Info")
+   * - `entityrelations` ("Entity Relations")
+   *
+   * Example: `{ synonyms: "Synonyms", ontology: ({ ontologyId }) => \`Info: ${ontologyId}\` }`
+   */
+  tabNames?: Partial<Record<TabId, TabName>>;
   /**
    * It is possible to show and hide the Alternative Names tab. **True** shows the tab. **False** hides the tab.
    */

@@ -1,3 +1,4 @@
+import { TabNameContext } from "../../../../app";
 import * as globals from "../../../../app/globals";
 import { EntityTypeName } from "../../../../model/ModelTypeCheck";
 import {
@@ -9,6 +10,7 @@ import {
   onNavigateToOntologyArgType,
   ontologyIdArgType,
   parameterArgType,
+  tabNamesArgType,
 } from "../../../../stories/storyArgs";
 
 import { expect, waitFor, within } from "storybook/test";
@@ -22,6 +24,7 @@ export const TabWidgetStoryArgTypes = {
   ...onNavigateToEntityArgType,
   ...onNavigateToOntologyArgType,
   ...onNavigateToDisambiguateArgType,
+  ...tabNamesArgType,
 };
 
 export const TabWidgetStoryArgs = {
@@ -112,6 +115,21 @@ export const HiddenTabsArgs = {
   entityRelationTab: false,
   entityInfoTab: false,
 } as const;
+
+export const CustomTabNamesArgs = {
+  api: globals.ZBMED_OLS4_API,
+  ontologyId: "hp",
+  iri: "http://purl.obolibrary.org/obo/HP_0000819",
+  useLegacy: true,
+  parameter: "",
+  tabNames: {
+    synonyms: "Synonyms",
+    hierarchy: "Tree",
+    crossref: "Mappings",
+    ontology: ({ ontologyId }: TabNameContext) =>
+      `Info: ${ontologyId?.toUpperCase()}`,
+  },
+};
 
 export const commonTabWidgetPlay = async ({
   canvasElement,

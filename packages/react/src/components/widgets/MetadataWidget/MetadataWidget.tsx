@@ -147,6 +147,7 @@ function WrappedMetadataWidget(props: MetadataWidgetProps): React.JSX.Element {
           entityInfoTab={props.entityInfoTab}
           entityRelationTab={props.entityRelationTab}
           termDepictionTab={props.termDepictionTab}
+          tabNames={props.tabNames}
           hierarchyPreferredRoots={props.hierarchyPreferredRoots}
           hierarchyShowSiblingsOnInit={props.hierarchyShowSiblingsOnInit}
           hierarchyKeepExpansionStates={props.hierarchyKeepExpansionStates}
