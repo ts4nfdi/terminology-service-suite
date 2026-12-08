@@ -33,6 +33,7 @@ import {
   showComparisonTitleInHeaderArgType,
   showHeaderArgType,
   stopFullWidthArgType,
+  tabNamesArgType,
   targetIriArgType,
   termLinkArgType,
   titleTextArgType,
@@ -156,6 +157,10 @@ const meta: Meta<typeof MetadataWidget> = {
     termDepictionTab: { table: { category: "Tabs" } },
     entityInfoTab: { table: { category: "Tabs" } },
     entityRelationTab: { table: { category: "Tabs" } },
+    tabNames: {
+      ...tabNamesArgType.tabNames,
+      table: { ...tabNamesArgType.tabNames.table, category: "Tabs" },
+    },
     // Other
     useLegacy: { ...useLegacyArgType.useLegacy, table: { category: "Other" } },
     parameter: { ...parameterArgType.parameter, table: { category: "Other" } },

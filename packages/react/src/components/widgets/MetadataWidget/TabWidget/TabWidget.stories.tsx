@@ -3,6 +3,7 @@ import { TabDescription } from "../../../../app/widgetDescriptions";
 import { TabWidget } from "./TabWidget";
 import {
   commonTabWidgetPlay,
+  CustomTabNamesArgs,
   DefaultArgs,
   DefiningOntologyUnavailableArgs,
   HiddenTabsArgs,
@@ -74,5 +75,10 @@ export const TabWidgetLarge: Story = {
 
 export const HiddenTabs: Story = {
   args: HiddenTabsArgs,
+  play: commonTabWidgetPlay,
+};
+
+export const CustomTabNames: Story = {
+  args: CustomTabNamesArgs,
   play: commonTabWidgetPlay,
 };

@@ -1168,3 +1168,30 @@ export const showApiRequestButton: ArgTypes = {
     },
   },
 };
+
+export const tabNamesArgType: ArgTypes = {
+  tabNames: {
+    required: false,
+    control: "object",
+    description:
+      "Custom tab names, keyed by tab id. Tabs not listed keep their default name. " +
+      "A value can be a string or a function receiving `{ ontologyId, iri, entityType }`.<br><br>" +
+      "**Available keys (default name):**<br>" +
+      "`synonyms` (Alternative Names)<br>" +
+      "`hierarchy` (Hierarchy)<br>" +
+      "`crossref` (Cross References)<br>" +
+      "`ontology` (About {ONTOLOGY_ID})<br>" +
+      "`graphview` (Graph View)<br>" +
+      "`depiction` (Depiction)<br>" +
+      "`entityinfo` (Entity Info)<br>" +
+      "`entityrelations` (Entity Relations)<br><br>" +
+      'Example: `{ synonyms: "Synonyms", ontology: ({ ontologyId }) => "Info: " + ontologyId }`',
+    table: {
+      defaultValue: { summary: "-" },
+      type: {
+        summary:
+          "Partial<Record<TabId, string | ((context: TabNameContext) => string)>>",
+      },
+    },
+  },
+};
