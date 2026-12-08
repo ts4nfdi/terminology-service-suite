@@ -13,6 +13,7 @@ export const classTypeNames = [
   "term",
   "skos:Concept",
   "http://www.w3.org/2004/02/skos/core#Concept",
+  "http://www.w3.org/2002/07/owl#Class",
 ] as const;
 export const propertyTypeNames = [
   "property",
@@ -20,7 +21,10 @@ export const propertyTypeNames = [
   "dataProperty",
   "objectProperty",
 ] as const;
-export const individualTypeNames = ["individual"] as const;
+export const individualTypeNames = [
+  "individual",
+  "http://www.w3.org/2002/07/owl#NamedIndividual",
+] as const;
 export const ontologyTypeNames = ["ontology"] as const;
 export const entityTypeNames = [
   ...classTypeNames,
