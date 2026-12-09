@@ -78,7 +78,8 @@ const meta = {
         initialSearchQuery: "${args.initialSearchQuery}",
         onNavigateToOntology:${args.onNavigateToOntology},
         useLegacy:${args.useLegacy},
-        showEntityLinkIcon:${args.showEntityLinkIcon}
+        showEntityLinkIcon:${args.showEntityLinkIcon},
+        showTypeDot:${args.showTypeDot}
     },
     document.querySelector('#autocomplete_widget_container_${num}')
   )

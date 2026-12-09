@@ -111,6 +111,7 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
     onNavigateToOntology,
     showApiRequestButton = true,
     showEntityLinkIcon = false,
+    showTypeDot = true,
     ...rest
   } = props;
 
@@ -184,6 +185,13 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
 
     const dotColor = visColors[dotColorIndex];
 
+    const withTypeDot = (children: React.ReactNode) =>
+      showTypeDot ? (
+        <EuiHealth color={dotColor}>{children}</EuiHealth>
+      ) : (
+        children
+      );
+
     if (allowCustomTerms && value.iri == "") {
       // if we have a custom term, just show the label
       return label;
@@ -212,7 +220,7 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
     const renderOntology = () => {
       return (
         <span className={finalClassName}>
-          <EuiHealth color={dotColor}>
+          {withTypeDot(
             <div
               style={{
                 display: "flex",
@@ -238,8 +246,8 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
                   {value.description}
                 </span>
               )}
-            </div>
-          </EuiHealth>
+            </div>,
+          )}
         </span>
       );
     };
@@ -261,7 +269,7 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
               gap: "8px",
             }}
           >
-            <EuiHealth color={dotColor}>
+            {withTypeDot(
               <span>
                 <EuiHighlight search={searchValue}>{value.label}</EuiHighlight>
 
@@ -274,8 +282,8 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
                     {")"}
                   </>
                 )}
-              </span>
-            </EuiHealth>
+              </span>,
+            )}
 
             <BreadcrumbPresentation
               shortForm={value.short_form}
@@ -714,6 +722,7 @@ function WrappedAutocompleteWidget(
           useLegacy={props.useLegacy}
           initialSearchQuery={props.initialSearchQuery}
           showEntityLinkIcon={props.showEntityLinkIcon}
+          showTypeDot={props.showTypeDot}
         />
       </QueryClientProvider>
     </EuiProvider>

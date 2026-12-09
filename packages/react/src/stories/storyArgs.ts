@@ -1181,6 +1181,18 @@ export const showEntityLinkIconArgType: ArgTypes = {
   },
 };
 
+export const showTypeDotArgType: ArgTypes = {
+  showTypeDot: {
+    required: false,
+    description:
+      "If true, shows the colored dot indicating the entity type in the suggestion list.",
+    table: {
+      defaultValue: { summary: "true" },
+      type: { summary: "boolean" },
+    },
+  },
+};
+
 export const tabNamesArgType: ArgTypes = {
   tabNames: {
     required: false,
