@@ -15,6 +15,8 @@ import {
   selectionChangedEventArgType,
   showApiRequestButton,
   showApiSourceArgType,
+  showEntityLinkIconArgType,
+  showTypeDotArgType,
   singleSelectionArgType,
   singleSuggestionRowArgType,
 } from "../../../stories/storyArgs";
@@ -33,6 +35,8 @@ export const AutocompleteWidgetStoryArgTypes = {
   ...classNameArgType,
   ...onNavigateToOntologyArgType,
   ...showApiRequestButton,
+  ...showEntityLinkIconArgType,
+  ...showTypeDotArgType,
 };
 
 export const AutocompleteWidgetStoryArgsReact = {
@@ -52,6 +56,8 @@ export const AutocompleteWidgetStoryArgsReact = {
   initialSearchQuery: "",
   onNavigateToOntology: "Console message",
   showApiRequestButton: true,
+  showEntityLinkIcon: false,
+  showTypeDot: true,
 };
 
 export const AutocompleteWidgetStoryArgsHTML = {
@@ -71,9 +77,18 @@ export const AutocompleteWidgetStoryArgsHTML = {
     "fieldList=description,label,iri,ontology_name,type,short_form,synonym",
   initialSearchQuery: "",
   onNavigateToOntology: "Console message",
+  showEntityLinkIcon: false,
+  showTypeDot: true,
 };
 
 export const WithDefaultsArgs = {};
+
+export const TeSSArgs: AutocompleteWidgetProps = {
+  ...AutocompleteWidgetStoryArgsReact,
+  showEntityLinkIcon: true,
+  showTypeDot: false,
+  initialSearchQuery: "diabetes",
+};
 
 export const WithDefaultsCompactArgs: AutocompleteWidgetProps = {
   ...AutocompleteWidgetStoryArgsReact,
