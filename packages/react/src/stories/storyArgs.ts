@@ -1169,6 +1169,18 @@ export const showApiRequestButton: ArgTypes = {
   },
 };
 
+export const showEntityLinkIconArgType: ArgTypes = {
+  showEntityLinkIcon: {
+    required: false,
+    description:
+      "If true, shows a link icon (pointing to the entity IRI) instead of the info icon in the suggestion list.",
+    table: {
+      defaultValue: { summary: "false" },
+      type: { summary: "boolean" },
+    },
+  },
+};
+
 export const tabNamesArgType: ArgTypes = {
   tabNames: {
     required: false,

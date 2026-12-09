@@ -12,6 +12,7 @@ import {
   InitialSearchQueryArgs,
   SubtreeDirectAndIndirectSubtypesArgs,
   SubtreeDirectSubtypesArgs,
+  TeSSArgs,
   TibDataPlantArgs,
   TibNFDI4CHEMArgs,
   WithCustomValueArgs,
@@ -76,7 +77,8 @@ const meta = {
         className: "${args.className}",
         initialSearchQuery: "${args.initialSearchQuery}",
         onNavigateToOntology:${args.onNavigateToOntology},
-        useLegacy:${args.useLegacy}
+        useLegacy:${args.useLegacy},
+        showEntityLinkIcon:${args.showEntityLinkIcon}
     },
     document.querySelector('#autocomplete_widget_container_${num}')
   )
@@ -161,4 +163,9 @@ export const SubtreeDirectAndIndirectSubtypes: Story = {
 
 export const InitialSearchQuery: Story = {
   args: InitialSearchQueryArgs,
+};
+
+export const TeSS: Story = {
+  name: "TeSS",
+  args: TeSSArgs,
 };

@@ -263,6 +263,10 @@ export type AutocompleteWidgetProps = Partial<EuiComboBoxProps<EntityValue>> &
      * Show a button to open the search request.
      */
     showApiRequestButton?: boolean;
+    /**
+     * If true, shows a link icon (pointing to the entity IRI) instead of the info icon in the suggestion list. Default is false.
+     */
+    showEntityLinkIcon?: boolean;
   };
 
 export type DataContentWidgetProps = {

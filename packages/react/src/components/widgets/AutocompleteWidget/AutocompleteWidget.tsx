@@ -9,6 +9,7 @@ import {
   EuiFlexItem,
   EuiHealth,
   EuiHighlight,
+  EuiIcon,
   euiPaletteColorBlind,
   EuiProvider,
   EuiToolTip,
@@ -109,6 +110,7 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
     initialSearchQuery,
     onNavigateToOntology,
     showApiRequestButton = true,
+    showEntityLinkIcon = false,
     ...rest
   } = props;
 
@@ -284,7 +286,19 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
               onNavigateToOntology={onNavigateToOntology}
             />
 
-            <Tooltip text={hoverText} />
+            {showEntityLinkIcon ? (
+              <a
+                href={value.iri}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open entity in a new tab"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <EuiIcon type="popout" />
+              </a>
+            ) : (
+              <Tooltip text={hoverText} />
+            )}
           </div>
 
           {!singleSuggestionRow && value.description && (
@@ -699,6 +713,7 @@ function WrappedAutocompleteWidget(
           className={props.className}
           useLegacy={props.useLegacy}
           initialSearchQuery={props.initialSearchQuery}
+          showEntityLinkIcon={props.showEntityLinkIcon}
         />
       </QueryClientProvider>
     </EuiProvider>
