@@ -1,3 +1,4 @@
+import { TabId, TabName, TabNameContext } from '../../../../app';
 import { EntityTypeName } from '../../../../model/ModelTypeCheck';
 export declare const TabWidgetStoryArgTypes: {
     entityType: {
@@ -104,6 +105,24 @@ export declare const HiddenTabsArgs: {
     readonly entityRelationTab: false;
     readonly entityInfoTab: false;
 };
+export declare const CustomTabNamesArgs: {
+    api: string;
+    ontologyId: string;
+    iri: string;
+    useLegacy: boolean;
+    parameter: string;
+    tabNames: {
+        synonyms: string;
+        hierarchy: string;
+        crossref: string;
+        ontology: ({ ontologyId }: TabNameContext) => string;
+    };
+};
+/**
+ * Serializes `tabNames` into a JS object literal for the HTML-string stories of the js package.
+ * JSON.stringify drops functions, therefore function values are inlined via toString().
+ */
+export declare const serializeTabNames: (tabNames?: Partial<Record<TabId, TabName>>) => string;
 export declare const commonTabWidgetPlay: ({ canvasElement, }: {
     canvasElement: HTMLElement;
 }) => Promise<void>;
