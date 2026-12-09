@@ -51,6 +51,8 @@ declare const meta: {
         parameter: string;
         initialSearchQuery: string;
         onNavigateToOntology: string;
+        showEntityLinkIcon: boolean;
+        showTypeDot: boolean;
     };
 };
 export default meta;
@@ -73,3 +75,4 @@ export declare const TibDataPlant: Story;
 export declare const SubtreeDirectSubtypes: Story;
 export declare const SubtreeDirectAndIndirectSubtypes: Story;
 export declare const InitialSearchQuery: Story;
+export declare const TeSS: Story;
