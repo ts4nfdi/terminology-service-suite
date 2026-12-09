@@ -176,15 +176,16 @@ export const OntoPortalGraphArgs = {
   api: globals.BIODIVPORTAL_API_ENDPOINT,
   backendType: "ontoportal",
   apiKey: "",
-  iri: "http://terminologies.gfbio.org/terms/IOC_Strigops-habroptila",
-  ontologyId: "IOC",
+  iri: "https://w3id.org/dfgfo/2024/111-03",
+  ontologyId: "DFGFO",
   entityType: "class",
   rootWalk: false,
   hierarchy: false,
 } as const;
 
-export const DfgfoGraphArgs = {
+export const OntoPortalComparisonArgs = {
   ...OntoPortalGraphArgs,
-  iri: "https://w3id.org/dfgfo/2024/111-03",
-  ontologyId: "DFGFO",
+  targetIri: "https://w3id.org/dfgfo/2024/124-01",
+  rootWalk: true,
+  hierarchy: true,
 } as const;

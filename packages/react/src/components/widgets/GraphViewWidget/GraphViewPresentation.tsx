@@ -2,6 +2,7 @@
 import {
   EuiButton,
   EuiButtonEmpty,
+  EuiCallOut,
   EuiIcon,
   EuiLoadingSpinner,
   EuiPanel,
@@ -141,6 +142,14 @@ function GraphViewPresentation(
       ref={fullScreenContainerRef}
     >
       <EuiPanel style={{ height: "100vh" }} data-testid="graph-widget">
+        {props.apiKeyMissing && (
+          <EuiCallOut
+            color="danger"
+            iconType="alert"
+            title="Please provide an OntoPortal API key to display the graph."
+            role="alert"
+          />
+        )}
         {isError && (
           <EuiText>{getErrorMessageToDisplay(error, "graph")}</EuiText>
         )}

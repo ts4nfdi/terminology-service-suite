@@ -13,11 +13,11 @@ import {
   ChebiIonRootWalkArgs,
   ChebiWaterArgs,
   ChebiWaterRootWalkArgs,
-  DfgfoGraphArgs,
   GraphViewWidgetStoryArgTypes,
   GraphViewWidgetStoryArgs,
   GraphWithGermanLabelArgs,
   GraphWithGermanLabelWithComparisonArgs,
+  OntoPortalComparisonArgs,
   OntoPortalGraphArgs,
   WithOnNodeDoubleClickCallbackArgs,
   commonGraphViewWidgetPlay,
@@ -60,7 +60,7 @@ window['ts4nfdiWidgets'].createGraphView(
         rootWalk: ${args.rootWalk},
         className:${args.className},
         hierarchy: ${args.hierarchy},
-        targetIri: "${args.targetIri}",
+        targetIri: ${JSON.stringify(args.targetIri)},
         onNodeClick: ${args.onNodeClick},
         edgeLabel: ${JSON.stringify(args.edgeLabel)},
         parameter: "${args.parameter}",
@@ -192,10 +192,6 @@ export const OntoPortalHierarchy: Story = {
   args: { ...OntoPortalGraphArgs, rootWalk: true, hierarchy: true },
 };
 
-export const Dfgfo: Story = {
-  args: DfgfoGraphArgs,
-};
-
-export const DfgfoHierarchy: Story = {
-  args: { ...DfgfoGraphArgs, rootWalk: true, hierarchy: true },
+export const OntoPortalComparison: Story = {
+  args: OntoPortalComparisonArgs,
 };

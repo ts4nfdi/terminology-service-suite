@@ -45,6 +45,8 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
     () => graphDriver ?? createGraphDriver(api, backendType, apiKey),
     [graphDriver, api, backendType, apiKey],
   );
+  const apiKeyMissing =
+    backendType === "ontoportal" && !graphDriver && !apiKey?.trim();
 
   const [selectedIri, setSelectedIri] = useState(iri);
   const [firstLoad, setFirstLoad] = useState(true);
@@ -121,6 +123,7 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
         );
       }
     },
+    { enabled: !apiKeyMissing },
   );
 
   const nodes = useRef(new DataSet([]));
@@ -134,7 +137,7 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
     graphNetworkConfig["layout"]["hierarchical"] = hierarchicalConfig;
   }
 
-  if (data && (firstLoad || dbclicked)) {
+  if (!apiKeyMissing && data && (firstLoad || dbclicked)) {
     let gDataForDownload: VisGraphData = { ...graphRawData };
     const gData: VisGraphData = { nodes: [], edges: [] };
     gData.nodes = addTermRelationsNodesToGraph(data);
@@ -473,6 +476,7 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
 
   return (
     <GraphViewPresentation
+      apiKeyMissing={apiKeyMissing}
       downloadGraphData={downloadGraphData}
       reset={reset}
       isLoading={isLoading}

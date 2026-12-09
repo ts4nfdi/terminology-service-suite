@@ -1046,6 +1046,7 @@ export type GraphViewWidgetProps = ApiObj &
   };
 
 export type GraphViewPresentationProps = CssClassNameObj & {
+  apiKeyMissing?: boolean;
   downloadGraphData: () => void;
   reset: () => void;
   isLoading: boolean;
