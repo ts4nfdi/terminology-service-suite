@@ -97,12 +97,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 code snippets are provided in the `Show code` drop-down in the Storybook.
 
-## GraphViewWidget data sources
-
-`createGraphView(props, container)` supports OLS and OntoPortal through built-in drivers. You do not need to provide `graphDriver` for either service. Set `api` to the service URL and use `backendType` to select the matching built-in API backend: `"ols"` or `"ontoportal"`. It defaults to `"ols"` when omitted; a supplied `graphDriver` overrides this selection. OntoPortal also requires `apiKey`. Graphs always display classes.
-
-For a custom data source, pass a `graphDriver` object in `props`. Its `getGraph(request)` method can return a promise resolving to a plain `{ nodes, edges }` object. See the [graph driver contract and examples](../react/README.md#graphviewwidget-data-sources).
-
 ## Usage of the EntityProviderWidget
 
 The EntityProviderWidget specifies which terminology provider is responsible for a given entity. It renders nothing, so instead of a
