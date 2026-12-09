@@ -56,7 +56,6 @@ window['ts4nfdiWidgets'].createGraphView(
         api:"${args.api}",
         backendType: ${JSON.stringify(args.backendType)},
         apiKey: ${JSON.stringify(args.apiKey)},
-        entityType: ${JSON.stringify(args.entityType)},
         rootWalk: ${args.rootWalk},
         className:${args.className},
         hierarchy: ${args.hierarchy},

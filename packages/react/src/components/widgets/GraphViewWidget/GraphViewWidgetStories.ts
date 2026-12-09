@@ -5,7 +5,6 @@ import {
   apiKeyArgType,
   classNameArgType,
   edgeLabelArgType,
-  entityTypeArgType,
   hierarchyArgType,
   hrefArgType,
   iriArgType,
@@ -22,8 +21,18 @@ export const GraphViewWidgetStoryArgTypes = {
     options: [...apiArgType.api.options, globals.BIODIVPORTAL_API_ENDPOINT],
   },
   ...apiKeyArgType,
-  ...entityTypeArgType,
-  backendType: { control: "select", options: ["ols", "ontoportal"] },
+  backendType: {
+    control: "select" as const,
+    options: ["ols", "ontoportal"],
+    description:
+      "Selects the built-in API backend matching `api`: `ols` or `ontoportal`. Defaults to `ols` when omitted. A supplied `graphDriver` overrides this selection.",
+    table: { defaultValue: { summary: "ols" } },
+  },
+  graphDriver: {
+    control: false as const,
+    description:
+      'Optional custom driver implementing getGraph(request): Promise<GraphData>. OLS and OntoPortal have built-in drivers, so users of those services do not need to supply graphDriver. Omit it and configure api, backendType (defaults to "ols"), and apiKey for OntoPortal. Custom drivers override the built-in selection, handle their own authentication, and should retain a stable instance across React renders.',
+  },
   ...iriArgType,
   ...ontologyIdReqArgType,
   ...rootWalkArgType,
@@ -178,7 +187,6 @@ export const OntoPortalGraphArgs = {
   apiKey: "",
   iri: "https://w3id.org/dfgfo/2024/111-03",
   ontologyId: "DFGFO",
-  entityType: "class",
   rootWalk: false,
   hierarchy: false,
 } as const;

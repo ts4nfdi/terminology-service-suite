@@ -26,7 +26,6 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
     api,
     backendType,
     apiKey,
-    entityType,
     graphDriver,
     iri,
     ontologyId,
@@ -99,7 +98,6 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
       selectedIri,
       targetIri,
       ontologyId,
-      entityType,
       parameter,
       rootWalk,
       hierarchy,
@@ -117,7 +115,6 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
             targetIri,
             dbClicked: dbclicked,
             parameter,
-            entityType,
           },
           rootWalk ? (hierarchy ? "hierarchy" : "rootWalk") : "normal",
         );
@@ -441,15 +438,7 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
     setFirstLoad(true);
     setDbclicked(false);
     setCounter((value) => value + 1);
-  }, [
-    driver,
-    ontologyId,
-    entityType,
-    parameter,
-    rootWalk,
-    hierarchy,
-    subClassEdgeLabel,
-  ]);
+  }, [driver, ontologyId, parameter, rootWalk, hierarchy, subClassEdgeLabel]);
 
   useEffect(() => {
     if (!dbclicked) {
@@ -511,7 +500,6 @@ function WrappedGraphViewWidget(
           api={props.api}
           backendType={props.backendType}
           apiKey={props.apiKey}
-          entityType={props.entityType}
           graphDriver={props.graphDriver}
           iri={props.iri}
           ontologyId={props.ontologyId}

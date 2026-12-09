@@ -1,5 +1,3 @@
-import { EntityTypeName } from "../../../model/ModelTypeCheck";
-
 export type GraphEntity = {
   iri?: string;
   label?: string;
@@ -33,7 +31,6 @@ export type GraphRequest = {
   iri: string;
   mode: "normal" | "rootWalk" | "hierarchy";
   expand?: boolean;
-  entityType?: EntityTypeName;
   parameter?: string;
 };
 

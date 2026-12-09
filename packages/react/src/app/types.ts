@@ -1003,9 +1003,20 @@ export type GraphViewWidgetProps = ApiObj &
   ForcedOntologyIdObj &
   CssClassNameObj &
   ParameterObj & {
+    /**
+     * Selects the built-in API backend matching the api URL: "ols" or "ontoportal".
+     * Defaults to "ols" when omitted. A supplied graphDriver overrides this selection.
+     */
     backendType?: "ols" | "ontoportal";
     apiKey?: string;
-    entityType?: EntityTypeName;
+    /**
+     * Optional custom graph data source implementing getGraph(request): Promise<GraphData>.
+     * OLS and OntoPortal have built-in drivers, so users of those services do not
+     * need to supply graphDriver. Omit it and configure api, backendType (defaults
+     * to "ols"), and apiKey for OntoPortal. A custom driver overrides the built-in
+     * selection, handles its own authentication, and should retain a stable
+     * instance across React renders.
+     */
     graphDriver?: GraphDriver;
     /**
      * The target iri. used in the hierarchy mode to compare two terms in one graph.

@@ -60,19 +60,18 @@ export class OntoPortalGraphDriver implements GraphDriver {
   async getGraph({
     ontologyId,
     iri,
-    entityType = "class",
     parameter,
     mode,
     expand,
   }: GraphRequest): Promise<GraphData> {
     if (!iri) {
-      const roots = await this.api.getRoots(ontologyId, entityType, parameter);
+      const roots = await this.api.getRoots(ontologyId, "class", parameter);
       return new GraphData(
         roots.map((node) => ({ iri: node["@id"], label: node.prefLabel })),
       );
     }
     const graph = ontoPortalTreeToGraph(
-      await this.api.getTree(ontologyId, iri, entityType, parameter),
+      await this.api.getTree(ontologyId, iri, "class", parameter),
       iri,
     );
     if (mode !== "normal" && !expand) return graph;
@@ -80,7 +79,7 @@ export class OntoPortalGraphDriver implements GraphDriver {
     const children = await this.api.getChildren(
       ontologyId,
       iri,
-      entityType,
+      "class",
       parameter,
     );
     return new GraphData(

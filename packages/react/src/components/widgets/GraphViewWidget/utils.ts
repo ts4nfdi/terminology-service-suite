@@ -9,7 +9,6 @@ export async function fetchGraphData(
     ontologyId: props.ontologyId,
     iri: props.iri,
     parameter: props.parameter,
-    entityType: props.entityType,
     mode,
     expand: props.dbClicked,
   };
