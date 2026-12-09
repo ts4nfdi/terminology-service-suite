@@ -17,6 +17,7 @@ import {
   parameterArgType,
   showComparisonTitleInHeaderArgType,
   showHeaderArgType,
+  tabNamesArgType,
   termLinkArgType,
   useLegacyArgType,
 } from "../../../stories/storyArgs";
@@ -40,6 +41,7 @@ export const MetadataWidgetStoryArgTypes = {
   ...termLinkArgType,
   ...showHeaderArgType,
   ...showComparisonTitleInHeaderArgType,
+  ...tabNamesArgType,
 };
 
 export const MetadataWidgetStoryArgs = {

@@ -1,4 +1,4 @@
-import { TabNameContext } from "../../../../app";
+import { TabId, TabName, TabNameContext } from "../../../../app";
 import * as globals from "../../../../app/globals";
 import { EntityTypeName } from "../../../../model/ModelTypeCheck";
 import {
@@ -129,6 +129,23 @@ export const CustomTabNamesArgs = {
     ontology: ({ ontologyId }: TabNameContext) =>
       `Info: ${ontologyId?.toUpperCase()}`,
   },
+};
+
+/**
+ * Serializes `tabNames` into a JS object literal for the HTML-string stories of the js package.
+ * JSON.stringify drops functions, therefore function values are inlined via toString().
+ */
+export const serializeTabNames = (
+  tabNames?: Partial<Record<TabId, TabName>>,
+): string => {
+  if (!tabNames) return "undefined";
+  const entries = Object.entries(tabNames).map(
+    ([id, name]) =>
+      `${JSON.stringify(id)}: ${
+        typeof name === "function" ? name.toString() : JSON.stringify(name)
+      }`,
+  );
+  return `{ ${entries.join(", ")} }`;
 };
 
 export const commonTabWidgetPlay = async ({
