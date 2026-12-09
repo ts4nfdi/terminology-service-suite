@@ -48,7 +48,7 @@ export declare function isEuiLinkColor(str: string): str is EuiLinkColor;
 export declare function withAlpha(color: string, alpha: number): string;
 export declare function isEuiButtonColor(str: string): str is EuiLinkColor;
 export declare function getErrorMessageToDisplay(error: any, messagePlaceholder?: string): string;
-export declare function inferTypeFromTypeArray(types: string[]): "class" | "term" | "skos:Concept" | "http://www.w3.org/2004/02/skos/core#Concept" | "individual" | "property" | "annotationProperty" | "dataProperty" | "objectProperty" | "ontology";
+export declare function inferTypeFromTypeArray(types: string[]): "class" | "term" | "skos:Concept" | "http://www.w3.org/2004/02/skos/core#Concept" | "http://www.w3.org/2002/07/owl#Class" | "individual" | "http://www.w3.org/2002/07/owl#NamedIndividual" | "property" | "annotationProperty" | "dataProperty" | "objectProperty" | "ontology";
 /**
  * Like {@link inferTypeFromTypeArray}, but returns undefined instead of throwing if the type
  * cannot be inferred. Use in render paths, where a throw would unmount the whole React tree.

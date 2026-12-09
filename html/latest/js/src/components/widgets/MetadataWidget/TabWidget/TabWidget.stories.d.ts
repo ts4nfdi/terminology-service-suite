@@ -11,3 +11,4 @@ export declare const SelectingDefiningOntology: Story;
 export declare const DefiningOntologyUnavailable: Story;
 export declare const TabWidgetLarge: Story;
 export declare const HiddenTabs: Story;
+export declare const CustomTabNames: Story;
