@@ -40,6 +40,8 @@ export declare const AutocompleteWidgetStoryArgsReact: {
     initialSearchQuery: string;
     onNavigateToOntology: string;
     showApiRequestButton: boolean;
+    showEntityLinkIcon: boolean;
+    showTypeDot: boolean;
 };
 export declare const AutocompleteWidgetStoryArgsHTML: {
     api: string;
@@ -55,8 +57,11 @@ export declare const AutocompleteWidgetStoryArgsHTML: {
     parameter: string;
     initialSearchQuery: string;
     onNavigateToOntology: string;
+    showEntityLinkIcon: boolean;
+    showTypeDot: boolean;
 };
 export declare const WithDefaultsArgs: {};
+export declare const TeSSArgs: AutocompleteWidgetProps;
 export declare const WithDefaultsCompactArgs: AutocompleteWidgetProps;
 export declare const WithPreselectedValueOLS4v2Args: AutocompleteWidgetProps;
 export declare const WithPreselectedValueAndUnresolvedIriOLS3Args: AutocompleteWidgetProps;

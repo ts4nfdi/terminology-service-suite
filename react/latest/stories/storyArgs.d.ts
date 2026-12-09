@@ -369,4 +369,6 @@ export declare const mathMLArgType: {
     };
 };
 export declare const showApiRequestButton: ArgTypes;
+export declare const showEntityLinkIconArgType: ArgTypes;
+export declare const showTypeDotArgType: ArgTypes;
 export declare const tabNamesArgType: ArgTypes;
