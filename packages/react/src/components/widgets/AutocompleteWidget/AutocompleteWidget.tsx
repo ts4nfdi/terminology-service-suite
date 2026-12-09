@@ -316,7 +316,8 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
                 textOverflow: "ellipsis",
                 whiteSpace: "nowrap",
                 display: "block",
-                marginTop: "4px",
+                marginTop: "0px",
+                paddingLeft: "16px",
                 color: "#666",
               }}
             >
