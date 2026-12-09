@@ -19,6 +19,7 @@ import {
   ShowComparisonInputFieldArgs,
   TermAsLinkArgs,
 } from "@ts4nfdi/terminology-service-suite/src/components/widgets/MetadataWidget/MetadataWidgetStories";
+import { serializeTabNames } from "@ts4nfdi/terminology-service-suite/src/components/widgets/MetadataWidget/TabWidget/TabWidgetStories";
 import "../../../../../react/src/style/ts4nfdiStyles/ts4nfdiAutocompleteStyle.css";
 import "./index";
 
@@ -75,6 +76,7 @@ window['ts4nfdiWidgets'].createMetadata(
         onNavigateToEntity:${args.onNavigateToEntity},
         onNavigateToOntology:${args.onNavigateToOntology},
         onNavigateToDisambiguate:${args.onNavigateToDisambiguate},
+        tabNames:${serializeTabNames(args.tabNames)},
         className:"${args.className}"
     },
     document.querySelector('#metadata_widget_container_${num}')
