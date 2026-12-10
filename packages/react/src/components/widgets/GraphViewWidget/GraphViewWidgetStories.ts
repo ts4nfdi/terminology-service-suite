@@ -18,7 +18,12 @@ import {
 export const GraphViewWidgetStoryArgTypes = {
   api: {
     ...apiArgType.api,
-    options: [...apiArgType.api.options, globals.BIODIVPORTAL_API_ENDPOINT],
+    options: [
+      ...apiArgType.api.options,
+      globals.BIODIVPORTAL_API_ENDPOINT,
+      globals.BIOPORTAL_API_ENDPOINT,
+      globals.AGROPORTAL_API_ENDPOINT,
+    ],
   },
   ...apiKeyArgType,
   backendType: {
@@ -181,19 +186,41 @@ export const commonGraphViewWidgetPlay = async ({
   );
 };
 
-export const OntoPortalGraphArgs = {
+export const BioPortalGraphArgs = {
+  api: globals.BIOPORTAL_API_ENDPOINT,
+  backendType: "ontoportal",
+  apiKey: "",
+  iri: "http://purl.bioontology.org/ontology/MESH/D008545",
+  ontologyId: "MESH",
+  rootWalk: true,
+  hierarchy: true,
+} as const;
+
+export const BiodivPortalGraphArgs = {
   api: globals.BIODIVPORTAL_API_ENDPOINT,
   backendType: "ontoportal",
   apiKey: "",
-  iri: "https://w3id.org/dfgfo/2024/111-03",
-  ontologyId: "DFGFO",
-  rootWalk: false,
-  hierarchy: false,
+  iri: "http://terminologies.gfbio.org/terms/BioBank_lepidoptera",
+  ontologyId: "BIOBANK",
+  rootWalk: true,
+  hierarchy: true,
 } as const;
 
-export const OntoPortalComparisonArgs = {
-  ...OntoPortalGraphArgs,
-  targetIri: "https://w3id.org/dfgfo/2024/124-01",
+export const AgroPortalComparisonArgs = {
+  ...BiodivPortalGraphArgs,
+  api: globals.AGROPORTAL_API_ENDPOINT,
+  iri: "http://purl.obolibrary.org/obo/FOODON_00003538",
+  targetIri: "http://purl.obolibrary.org/obo/FOODON_00003459",
+  ontologyId: "FOODON",
+  rootWalk: true,
+  hierarchy: true,
+} as const;
+
+export const BiodivPortalComplexComparisonArgs = {
+  ...BiodivPortalGraphArgs,
+  iri: "http://purl.obolibrary.org/obo/NCBITaxon_2489341",
+  targetIri: "http://purl.obolibrary.org/obo/NCBITaxon_643745",
+  ontologyId: "NCBITAXON",
   rootWalk: true,
   hierarchy: true,
 } as const;

@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { GraphViewDescription } from "../../../app/widgetDescriptions";
 import { GraphViewWidget } from "./GraphViewWidget";
 import {
+  AgroPortalComparisonArgs,
+  BioPortalGraphArgs,
+  BiodivPortalComplexComparisonArgs,
   ChebiCaffeineHierarchyArgs,
   ChebiCaffeineHierarchyWithComparisonArgs,
   ChebiIonAndIonRadicalWithComparisonArgs,
@@ -14,8 +17,6 @@ import {
   GraphViewWidgetStoryArgs,
   GraphWithGermanLabelArgs,
   GraphWithGermanLabelWithComparisonArgs,
-  OntoPortalComparisonArgs,
-  OntoPortalGraphArgs,
   WithOnNodeDoubleClickCallbackArgs,
   commonGraphViewWidgetPlay,
 } from "./GraphViewWidgetStories";
@@ -144,13 +145,21 @@ export const GraphWithGermanLabelWithComparison: Story = {
 };
 
 export const OntoPortal: Story = {
-  args: OntoPortalGraphArgs,
+  name: "BioPortal Hierarchy",
+  args: BioPortalGraphArgs,
 };
 
-export const OntoPortalHierarchy: Story = {
-  args: { ...OntoPortalGraphArgs, rootWalk: true, hierarchy: true },
+export const BiodivPortalHierarchy: Story = {
+  name: "BiodivPortal Hierarchy",
+  args: { ...BioPortalGraphArgs, rootWalk: true, hierarchy: true },
 };
 
-export const OntoPortalComparison: Story = {
-  args: OntoPortalComparisonArgs,
+export const AgroPortalComplexComparison: Story = {
+  name: "AgroPortal Comparison",
+  args: AgroPortalComparisonArgs,
+};
+
+export const BiodivPortalComplexComparison: Story = {
+  name: "BiodivPortal Complex Comparison",
+  args: BiodivPortalComplexComparisonArgs,
 };

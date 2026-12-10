@@ -5,6 +5,9 @@ import {
 } from "@ts4nfdi/terminology-service-suite/src";
 import { GraphViewDescription } from "@ts4nfdi/terminology-service-suite/src/app/widgetDescriptions";
 import {
+  AgroPortalComparisonArgs,
+  BiodivPortalComplexComparisonArgs,
+  BiodivPortalGraphArgs,
   ChebiCaffeineHierarchyArgs,
   ChebiCaffeineHierarchyWithComparisonArgs,
   ChebiIonAndIonRadicalWithComparisonArgs,
@@ -17,7 +20,6 @@ import {
   GraphViewWidgetStoryArgs,
   GraphWithGermanLabelArgs,
   GraphWithGermanLabelWithComparisonArgs,
-  OntoPortalComparisonArgs,
   OntoPortalGraphArgs,
   WithOnNodeDoubleClickCallbackArgs,
   commonGraphViewWidgetPlay,
@@ -190,7 +192,14 @@ export const OntoPortal: Story = {
 export const OntoPortalHierarchy: Story = {
   args: { ...OntoPortalGraphArgs, rootWalk: true, hierarchy: true },
 };
+export const BiodivPortalHierarchy: Story = {
+  args: BiodivPortalGraphArgs,
+};
 
-export const OntoPortalComparison: Story = {
-  args: OntoPortalComparisonArgs,
+export const AgroPortalComplexComparison: Story = {
+  args: AgroPortalComparisonArgs,
+};
+
+export const BiodivPortalComplexComparison: Story = {
+  args: BiodivPortalComplexComparisonArgs,
 };
