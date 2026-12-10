@@ -7,7 +7,6 @@ import {
   AlternativeNameTabWidgetStoryArgTypes,
   DefiningOntologyUnavailableArgs,
   RequestFailedArgs,
-  SelectingDefiningOntologyArgs,
 } from "./AlternativeNameTabWidgetStories";
 const meta = {
   title: "Entity Metadata/AlternativeNameTabWidget",
@@ -30,10 +29,6 @@ type Story = StoryObj<typeof meta>;
 
 export const AlternativeNameTabWidget1: Story = {
   args: AlternativeNameTabWidget1Args,
-};
-
-export const SelectingDefiningOntology: Story = {
-  args: SelectingDefiningOntologyArgs,
 };
 
 export const DefiningOntologyUnavailable: Story = {
