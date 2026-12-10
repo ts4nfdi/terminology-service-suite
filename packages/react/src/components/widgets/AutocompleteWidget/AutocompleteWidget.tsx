@@ -724,6 +724,7 @@ function WrappedAutocompleteWidget(
           initialSearchQuery={props.initialSearchQuery}
           showEntityLinkIcon={props.showEntityLinkIcon}
           showTypeDot={props.showTypeDot}
+          showApiRequestButton={props.showApiRequestButton}
         />
       </QueryClientProvider>
     </EuiProvider>
