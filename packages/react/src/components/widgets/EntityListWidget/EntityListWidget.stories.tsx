@@ -1,18 +1,19 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { EntityListDescription } from "../../../app/widgetDescriptions";
+import { WrappedEntityListPresentation } from "./EntityListPresentation";
 import { WrappedEntityListWidget } from "./EntityListWidget";
 import {
-  EntityListWidgetIndividualsArgs,
+  EntityListErrorProps,
+  EntityListLoadingProps,
   EntityListWidgetMeshTermsArgs,
   EntityListWidgetStoryArgTypes,
-  EntityListWidgetStoryArgs,
 } from "./EntityListWidgetStories";
 
 const meta: Meta = {
   title: "Search/EntityListWidget",
   component: WrappedEntityListWidget,
   argTypes: EntityListWidgetStoryArgTypes,
-  args: EntityListWidgetStoryArgs,
+  args: EntityListWidgetMeshTermsArgs,
   parameters: {
     layout: "centered",
     docs: {
@@ -26,10 +27,19 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Classes: Story = {
-  args: EntityListWidgetMeshTermsArgs,
+export const Default: Story = {};
+
+/**
+ * The state stories show the widget in one state, without a server.
+ * The args of the widget have no effect here, so the controls are hidden.
+ */
+export const Loading: Story = {
+  render: () => <WrappedEntityListPresentation {...EntityListLoadingProps} />,
+  parameters: { controls: { disable: true } },
 };
 
-export const Individuals: Story = {
-  args: EntityListWidgetIndividualsArgs,
+export const ErrorState: Story = {
+  name: "Error",
+  render: () => <WrappedEntityListPresentation {...EntityListErrorProps} />,
+  parameters: { controls: { disable: true } },
 };

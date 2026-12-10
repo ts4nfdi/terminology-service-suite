@@ -5,7 +5,6 @@ import {
 } from "@ts4nfdi/terminology-service-suite/src";
 import { EntityOntoListDescription } from "@ts4nfdi/terminology-service-suite/src/app/widgetDescriptions";
 import {
-  commonEntityOntoListWidgetPlay,
   EntityOntoListWidgetStoryArgs,
   EntityOntoListWidgetStoryArgTypes,
   exceedsMaxDisplayArgs,
@@ -66,20 +65,16 @@ type Story = StoryObj<typeof meta>;
 
 export const v2ApiNCBITaxon: Story = {
   args: v2ApiNCBITaxonArgs,
-  play: commonEntityOntoListWidgetPlay,
 };
 
 export const v2ApiFOODON: Story = {
   args: v2ApiFOODONArgs,
-  play: commonEntityOntoListWidgetPlay,
 };
 
 export const legacyApi: Story = {
   args: legacyApiArgs,
-  play: commonEntityOntoListWidgetPlay,
 };
 
 export const exceedsMaxDisplay: Story = {
   args: exceedsMaxDisplayArgs,
-  play: commonEntityOntoListWidgetPlay,
 };

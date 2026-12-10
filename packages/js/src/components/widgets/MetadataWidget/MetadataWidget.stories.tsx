@@ -5,7 +5,6 @@ import {
 } from "@ts4nfdi/terminology-service-suite/src";
 import { MetadataDescription } from "@ts4nfdi/terminology-service-suite/src/app/widgetDescriptions";
 import {
-  commonMetadataWidgetPlay,
   DefinedByAlsoAppearsInWidgetsArgs,
   DefiningOntologyUnavailableArgs,
   HiddenTabsArgs,
@@ -95,25 +94,21 @@ type Story = StoryObj<typeof meta>;
 export const MetadataWidget1: Story = {
   name: "Metadata Widget",
   args: { ...MetadataWidget1Args, className: "ts4nfdi-metadata-style" },
-  play: commonMetadataWidgetPlay,
 };
 
 export const OLS3: Story = {
   name: "OLS3",
   args: { ...OLS3Args, className: "ts4nfdi-metadata-style" },
-  play: commonMetadataWidgetPlay,
 };
 
 export const OLS4V1: Story = {
   name: "OLS4 V1",
   args: { ...OLS4V1Args, className: "ts4nfdi-metadata-style" },
-  play: commonMetadataWidgetPlay,
 };
 
 export const OLS4V2: Story = {
   name: "OLS4 V2",
   args: { ...OLS4V2Args, className: "ts4nfdi-metadata-style" },
-  play: commonMetadataWidgetPlay,
 };
 
 export const SelectingDefiningOntology: Story = {
@@ -121,7 +116,6 @@ export const SelectingDefiningOntology: Story = {
     ...SelectingDefiningOntologyArgs,
     className: "ts4nfdi-metadata-style",
   },
-  play: commonMetadataWidgetPlay,
 };
 
 export const DefiningOntologyUnavailable: Story = {
@@ -129,7 +123,6 @@ export const DefiningOntologyUnavailable: Story = {
     ...DefiningOntologyUnavailableArgs,
     className: "ts4nfdi-metadata-style",
   },
-  play: commonMetadataWidgetPlay,
 };
 
 export const DefinedByAlsoAppearsInWidgets: Story = {
@@ -137,18 +130,15 @@ export const DefinedByAlsoAppearsInWidgets: Story = {
     ...DefinedByAlsoAppearsInWidgetsArgs,
     className: "ts4nfdi-metadata-style",
   },
-  play: commonMetadataWidgetPlay,
 };
 
 export const HiddenTabs: Story = {
   name: "Hidden Tabs",
   args: { ...HiddenTabsArgs, className: "ts4nfdi-metadata-style" },
-  play: commonMetadataWidgetPlay,
 };
 
 export const TermAsLink: Story = {
   args: { ...TermAsLinkArgs, className: "ts4nfdi-metadata-style" },
-  play: commonMetadataWidgetPlay,
 };
 
 export const ShowComparisonInputField: Story = {
@@ -157,5 +147,4 @@ export const ShowComparisonInputField: Story = {
     ...ShowComparisonInputFieldArgs,
     className: "ts4nfdi-metadata-style",
   },
-  play: commonMetadataWidgetPlay,
 };

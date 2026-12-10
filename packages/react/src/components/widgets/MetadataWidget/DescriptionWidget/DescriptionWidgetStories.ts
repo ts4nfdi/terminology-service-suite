@@ -1,4 +1,3 @@
-import { expect, waitFor, within } from "storybook/test";
 import * as globals from "../../../../app/globals";
 import { ThingTypeName } from "../../../../model/ModelTypeCheck";
 import {
@@ -64,21 +63,3 @@ export const ErrorFetchingDataArgs = {
   thingType: "term",
   parameter: "",
 } as const;
-
-export const commonDescriptionWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("description");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
-};

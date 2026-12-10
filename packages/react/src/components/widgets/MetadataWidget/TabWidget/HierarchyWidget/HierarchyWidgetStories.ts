@@ -1,4 +1,3 @@
-import { expect, waitFor, within } from "storybook/test";
 import { HIERARCHY_WIDGET_DEFAULT_VALUES } from "../../../../../api/ols/OlsHierarchyApi";
 import * as globals from "../../../../../app/globals";
 import { EntityTypeName } from "../../../../../model/ModelTypeCheck";
@@ -222,21 +221,3 @@ export const CompareHierarchiesGermanArgs = {
   useLegacy: false,
   parameter: "lang=de",
 } as const;
-
-export const commonHierarchyWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("hierarchy");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
-};

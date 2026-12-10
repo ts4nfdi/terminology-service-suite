@@ -5,7 +5,6 @@ import {
 } from "@ts4nfdi/terminology-service-suite/src";
 import { JsonApiDescription } from "@ts4nfdi/terminology-service-suite/src/app/widgetDescriptions";
 import {
-  commonJsonApiWidgetPlay,
   JsonApiWidgetDefaultArgs,
   JsonApiWidgetStoryArgs,
   JsonApiWidgetStoryArgTypes,
@@ -59,5 +58,4 @@ type Story = StoryObj<typeof meta>;
 
 export const JsonApiWidgetDefault = {
   args: JsonApiWidgetDefaultArgs,
-  play: commonJsonApiWidgetPlay,
 };

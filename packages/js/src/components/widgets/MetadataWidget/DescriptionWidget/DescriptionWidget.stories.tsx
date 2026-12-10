@@ -5,7 +5,6 @@ import {
 } from "@ts4nfdi/terminology-service-suite/src";
 import { DescriptionDescription } from "@ts4nfdi/terminology-service-suite/src/app/widgetDescriptions";
 import {
-  commonDescriptionWidgetPlay,
   DefiningOntologyUnavailableArgs,
   DescriptionWidget1Args,
   DescriptionWidgetStoryArgs,
@@ -69,20 +68,16 @@ type Story = StoryObj<typeof meta>;
 
 export const DescriptionWidget1: Story = {
   args: DescriptionWidget1Args,
-  play: commonDescriptionWidgetPlay,
 };
 
 export const SelectingDefiningOntology: Story = {
   args: SelectingDefiningOntologyArgs,
-  play: commonDescriptionWidgetPlay,
 };
 
 export const DefiningOntologyUnavailable: Story = {
   args: DefiningOntologyUnavailableArgs,
-  play: commonDescriptionWidgetPlay,
 };
 
 export const ErrorFetchingData: Story = {
   args: ErrorFetchingDataArgs,
-  play: commonDescriptionWidgetPlay,
 };

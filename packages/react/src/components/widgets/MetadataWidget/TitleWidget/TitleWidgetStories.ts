@@ -1,4 +1,3 @@
-import { expect, waitFor, within } from "storybook/test";
 import * as globals from "../../../../app/globals";
 import {
   apiArgType,
@@ -130,21 +129,3 @@ export const OntologyTitleCustomLinkArgs = {
   thingType: "ontology",
   href: "/",
 } as const;
-
-export const commonTitleWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("title");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
-};

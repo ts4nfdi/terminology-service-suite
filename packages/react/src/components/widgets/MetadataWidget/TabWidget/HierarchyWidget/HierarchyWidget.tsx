@@ -398,7 +398,7 @@ function HierarchyWidget(props: HierarchyWidgetProps): React.JSX.Element {
               paddingSize={"m"}
             >
               <EuiFlexGroup alignItems={"center"} justifyContent="spaceBetween">
-                <EuiFlexItem grow={7} alignItems={"center"}>
+                <EuiFlexItem grow={7}>
                   <EuiFlexGroup>
                     <EuiFlexItem>
                       {finalIri &&
@@ -491,13 +491,15 @@ function HierarchyWidget(props: HierarchyWidgetProps): React.JSX.Element {
               <EuiText
                 style={{ whiteSpace: hierarchyWrap ? "wrap" : "nowrap" }}
               >
-                {hierarchy.roots.map((rootNode, idx) =>
-                  renderTreeNode(
-                    hierarchy,
-                    rootNode,
-                    idx < hierarchy.roots.length - 1,
-                  ),
-                )}
+                {hierarchy.roots.map((rootNode, idx) => (
+                  <React.Fragment key={`${rootNode.entityData.iri}-${idx}`}>
+                    {renderTreeNode(
+                      hierarchy,
+                      rootNode,
+                      idx < hierarchy.roots.length - 1,
+                    )}
+                  </React.Fragment>
+                ))}
               </EuiText>
             </span>
           </EuiPanel>

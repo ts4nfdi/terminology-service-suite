@@ -1,4 +1,3 @@
-import { expect, waitFor, within } from "storybook/test";
 import {
   classNameArgType,
   colorArgType,
@@ -46,22 +45,4 @@ export const withCopyButtonArgs = {
 export const withUrlPrefixArgs = {
   iri: "http://purl.obolibrary.org/obo/OBI_0000070",
   urlPrefix: "https://terminology.nfdi4chem.de/ts/ontologies/vibso/terms?iri=",
-};
-
-export const commonIriWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("iri");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
 };

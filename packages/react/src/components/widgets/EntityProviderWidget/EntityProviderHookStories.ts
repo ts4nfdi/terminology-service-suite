@@ -1,4 +1,3 @@
-import { expect, waitFor, within } from "storybook/test";
 import * as globals from "../../../app/globals";
 import { iriArgType, ontologyIdArgType } from "../../../stories/storyArgs";
 
@@ -61,7 +60,6 @@ export const entityProviderArgs = {
   api: globals.GATEWAY_API_OLS_ENDPOINT,
   ontologyId: "agrovoc",
   iri: "http://aims.fao.org/aos/agrovoc/c_12332",
-  parameter: "collectionId=ff5491d1-d0a9-481e-ac90-0fad065fa097",
 } as const;
 
 /**
@@ -70,7 +68,6 @@ export const entityProviderArgs = {
 export const ontologyProviderArgs = {
   api: globals.GATEWAY_API_OLS_ENDPOINT,
   ontologyId: "agrovoc",
-  parameter: "collectionId=ff5491d1-d0a9-481e-ac90-0fad065fa097",
 } as const;
 
 /**
@@ -94,23 +91,3 @@ export const disabledArgs = {
   iri: "https://w3id.org/nfdi4cat/voc4cat_0000151",
   enabled: false,
 } as const;
-
-export const commonEntityProviderWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("entity-provider");
-      await expect(content).toBeInTheDocument();
-      // The demo marks itself as settled once the hook is no longer loading.
-      await expect(content.getAttribute("data-loading")).toBe("false");
-    },
-    {
-      timeout: 5000,
-    },
-  );
-};

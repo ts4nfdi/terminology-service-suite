@@ -10,7 +10,7 @@ import {
   EuiSpacer,
   EuiText,
 } from "@elastic/eui";
-import { ReactElement } from "react";
+import { Fragment, ReactElement } from "react";
 import { QueryClient, QueryClientProvider } from "react-query";
 import { EntityInfoPresentationProps } from "../../../app";
 import {
@@ -708,8 +708,8 @@ function EntityInfoPresentation(
                 &nbsp;
                 {isReifiedAssertion(v, useLegacy) ? (
                   <>
-                    {asArray(v.axioms).map((axiom) => (
-                      <ul style={{ listStyleType: "circle" }}>
+                    {asArray(v.axioms).map((axiom, axiomIdx) => (
+                      <ul key={axiomIdx} style={{ listStyleType: "circle" }}>
                         {Object.keys(axiom).map((axiomIri) => (
                           <li key={randomString()}>
                             <ClassExpression
@@ -874,32 +874,34 @@ function EntityInfoPresentation(
   function getAnnotationSection(thing: Thing): ReactElement {
     return (
       <>
-        {thing.getAnnotationPredicates().map((annoKey, index, arr) => {
+        {thing.getAnnotationPredicates().map((annoKey) => {
           const annos = thing.getAnnotationById(annoKey);
-          if (annos.length == 0) return <></>;
+          if (annos.length == 0) return null;
 
           if (annos.length && "value" in annos[0] && isMathML(annos[0].value)) {
             return (
-              <EuiFlexItem grow={false} key={annoKey}>
-                <span>
-                  <b>
-                    {capitalize(
-                      deUnderscore(
-                        deCamelCase(thing.getAnnotationTitleById(annoKey)),
-                      ),
-                    )}
-                    :
-                  </b>
-                  {getIriTooltip(annoKey)}
-                </span>
-                {renderMathFormulaIfMathMl(annoKey)}
-              </EuiFlexItem>
+              <Fragment key={annoKey}>
+                <EuiFlexItem grow={false} key={annoKey}>
+                  <span>
+                    <b>
+                      {capitalize(
+                        deUnderscore(
+                          deCamelCase(thing.getAnnotationTitleById(annoKey)),
+                        ),
+                      )}
+                      :
+                    </b>
+                    {getIriTooltip(annoKey)}
+                  </span>
+                  {renderMathFormulaIfMathMl(annoKey)}
+                </EuiFlexItem>
+              </Fragment>
             );
           }
 
           return (
-            <>
-              <EuiFlexItem grow={false} key={annoKey}>
+            <Fragment key={annoKey}>
+              <EuiFlexItem grow={false}>
                 <span>
                   <b>
                     {capitalize(
@@ -931,7 +933,7 @@ function EntityInfoPresentation(
                   </>
                 )}
               </EuiFlexItem>
-            </>
+            </Fragment>
           );
         })}
       </>

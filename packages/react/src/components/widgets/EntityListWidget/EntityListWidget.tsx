@@ -82,6 +82,9 @@ function EntityListWidget(props: EntityListWidgetProps): React.JSX.Element {
      */
     const t = setTimeout(() => {
       const normalizedSearchValue = normalizeSearchText(searchText);
+      // This effect also runs on the first render. Without a new search
+      // text, keep the page, so a quick click on "Next page" is not undone.
+      if (normalizedSearchValue === debouncedSearchText) return;
       setPageIndex(0);
       setDebouncedSearchText(normalizedSearchValue);
     }, 300);

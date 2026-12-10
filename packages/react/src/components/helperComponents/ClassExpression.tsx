@@ -1,4 +1,4 @@
-import { ReactElement } from "react";
+import { Fragment, ReactElement } from "react";
 import { OnNavigates } from "../../app";
 import { DEFAULT_SHOW_BADGES } from "../../app/globals";
 import { asArray, randomString } from "../../app/util";
@@ -151,8 +151,8 @@ export default function ClassExpression({
 
       result = (
         <>
-          {elements.map((elem) => (
-            <>{elem}</> // TODO test without <>{}</>
+          {elements.map((elem, i) => (
+            <Fragment key={i}>{elem}</Fragment> // TODO test without <>{}</>
           ))}
         </>
       );
@@ -219,8 +219,8 @@ export default function ClassExpression({
       elements.push(<span className="text-neutral-default">&#41;</span>);
       result = (
         <span>
-          {elements.map((elem) => (
-            <>{elem}</>
+          {elements.map((elem, i) => (
+            <Fragment key={i}>{elem}</Fragment>
           ))}
         </span>
       );
