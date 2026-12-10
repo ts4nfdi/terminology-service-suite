@@ -1,4 +1,4 @@
-import { OlsGraphEdge, OlsGraphNode } from '../../../app/types';
+import { GraphEntity, GraphRelation } from './GraphModel';
 export declare const hierarchicalConfig: {
     enabled: boolean;
     direction: string;
@@ -55,7 +55,7 @@ export declare class GraphNode {
         color: string;
     };
     label?: string;
-    constructor(node: OlsGraphNode, bgColor?: string, color?: string);
+    constructor(node: GraphEntity, bgColor?: string, color?: string);
 }
 export declare class GraphEdge {
     id?: string;
@@ -74,5 +74,5 @@ export declare class GraphEdge {
         size?: number;
     };
     dashes?: boolean;
-    constructor(edge: OlsGraphEdge, edgeLabel?: string);
+    constructor(edge: GraphRelation, edgeLabel?: string);
 }
