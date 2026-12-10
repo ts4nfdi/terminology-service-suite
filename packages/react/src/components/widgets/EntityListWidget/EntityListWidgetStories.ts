@@ -1,5 +1,6 @@
 import type { StoryContext } from "@storybook/react-vite";
 import { expect, screen, waitFor, within } from "storybook/test";
+import type { EntityListPresentationProps } from "../../../app";
 import * as globals from "../../../app/globals";
 import { SERVER_TIMEOUT_MS } from "../../../stories/serverCheck";
 import {
@@ -36,6 +37,35 @@ export const EntityListWidgetMeshTermsArgs = {
   entityType: "term",
   parameter: "",
 } as const;
+
+/**
+ * Props for the state stories (Loading and Error). They show the presentation
+ * of the widget directly, so the state does not depend on a server.
+ */
+const entityListStateProps: EntityListPresentationProps = {
+  totalItemCount: 0,
+  searchText: "",
+  onSearchTextChange: () => undefined,
+  onTableChange: () => undefined,
+  pageIndex: 0,
+  pageSize: 10,
+  sortField: "name",
+  sortDirection: "asc",
+  entityType: "class",
+  rows: [],
+};
+
+/** The widget while the first page of data is loading. */
+export const EntityListLoadingProps: EntityListPresentationProps = {
+  ...entityListStateProps,
+  isLoading: true,
+};
+
+/** The widget after the request to the server failed. */
+export const EntityListErrorProps: EntityListPresentationProps = {
+  ...entityListStateProps,
+  error: new Error("Request failed"),
+};
 
 /**
  * The Individuals story loads real data from the EBI OLS API,
