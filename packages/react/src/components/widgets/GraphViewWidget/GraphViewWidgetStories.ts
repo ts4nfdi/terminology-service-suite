@@ -1,4 +1,3 @@
-import { expect, waitFor, within } from "storybook/test";
 import * as globals from "../../../app/globals";
 import {
   apiArgType,
@@ -166,24 +165,6 @@ export const GraphWithGermanLabelWithComparisonArgs = {
   hierarchy: true,
   parameter: "lang=de",
   edgeLabel: "OhdAB-Kategorie",
-};
-
-export const commonGraphViewWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("graph-widget");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
 };
 
 export const BioPortalGraphArgs = {
