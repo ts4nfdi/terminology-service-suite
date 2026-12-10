@@ -29,6 +29,3 @@ export declare const withUrlPrefixArgs: {
     iri: string;
     urlPrefix: string;
 };
-export declare const commonIriWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

@@ -29,9 +29,6 @@ export declare const TermDepictionWidgetExample: {
         ontologyId: string;
         useLegacy: boolean;
     };
-    play: ({ canvasElement, }: {
-        canvasElement: HTMLElement;
-    }) => Promise<void>;
 };
 export declare const TermDepictionWidget3D: {
     args: {
@@ -40,9 +37,6 @@ export declare const TermDepictionWidget3D: {
         ontologyId: string;
         useLegacy: boolean;
     };
-    play: ({ canvasElement, }: {
-        canvasElement: HTMLElement;
-    }) => Promise<void>;
 };
 export declare const ColiConcAPIGatewayDepiction: {
     args: {
@@ -51,9 +45,6 @@ export declare const ColiConcAPIGatewayDepiction: {
         ontologyId: string;
         useLegacy: boolean;
     };
-    play: ({ canvasElement, }: {
-        canvasElement: HTMLElement;
-    }) => Promise<void>;
 };
 export declare const IconclassAPIGatewayDepiction: {
     args: {
@@ -62,7 +53,4 @@ export declare const IconclassAPIGatewayDepiction: {
         ontologyId: string;
         useLegacy: boolean;
     };
-    play: ({ canvasElement, }: {
-        canvasElement: HTMLElement;
-    }) => Promise<void>;
 };

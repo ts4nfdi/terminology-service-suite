@@ -64,7 +64,6 @@ export declare const WithDefaultsArgs: {};
 export declare const TeSSArgs: AutocompleteWidgetProps;
 export declare const WithDefaultsCompactArgs: AutocompleteWidgetProps;
 export declare const WithPreselectedValueOLS4v2Args: AutocompleteWidgetProps;
-export declare const WithPreselectedValueAndUnresolvedIriOLS3Args: AutocompleteWidgetProps;
 export declare const WithPreselectedMultipleValuesOLS4Args: AutocompleteWidgetProps;
 export declare const WithCustomValueArgs: AutocompleteWidgetProps;
 export declare const WithInvalidValueArgs: AutocompleteWidgetProps;
@@ -79,6 +78,3 @@ export declare const TibDataPlantArgs: AutocompleteWidgetProps;
 export declare const SubtreeDirectSubtypesArgs: AutocompleteWidgetProps;
 export declare const SubtreeDirectAndIndirectSubtypesArgs: AutocompleteWidgetProps;
 export declare const InitialSearchQueryArgs: AutocompleteWidgetProps;
-export declare const commonAutocompleteWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

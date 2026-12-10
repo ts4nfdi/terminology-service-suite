@@ -11,9 +11,6 @@ export declare const ResourcesWidget1: {
         initialSortDir: "asc";
         onNavigate: string;
     };
-    play: ({ canvasElement, }: {
-        canvasElement: HTMLElement;
-    }) => Promise<void>;
 };
 export declare const WithActions: {
     args: {
@@ -33,9 +30,6 @@ export declare const WithActions: {
         initialSortDir: "asc";
         onNavigate: string;
     };
-    play: ({ canvasElement, }: {
-        canvasElement: HTMLElement;
-    }) => Promise<void>;
 };
 export declare const ResourcesWidgetLogos: {
     args: {
@@ -44,11 +38,7 @@ export declare const ResourcesWidgetLogos: {
         pageSizeOptions: number[];
         initialSortField: string;
         initialSortDir: "asc";
-        targetLink: string;
         parameter: string;
         useLegacy: boolean;
     };
-    play: ({ canvasElement, }: {
-        canvasElement: HTMLElement;
-    }) => Promise<void>;
 };

@@ -8,7 +8,4 @@ export declare const JsonApiWidgetDefault: {
         buttonText: string;
         buttonSize: string;
     };
-    play: ({ canvasElement, }: {
-        canvasElement: HTMLElement;
-    }) => Promise<void>;
 };

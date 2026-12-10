@@ -37,7 +37,6 @@ export declare const ResourcesWidgetLogosArgs: {
     pageSizeOptions: number[];
     initialSortField: string;
     initialSortDir: "asc";
-    targetLink: string;
     parameter: string;
     useLegacy: boolean;
 };
@@ -51,6 +50,3 @@ export declare const FAIRagroCollectionArgs: {
     initialSortDir: "asc";
     onNavigate: string;
 };
-export declare const commonResourcesWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

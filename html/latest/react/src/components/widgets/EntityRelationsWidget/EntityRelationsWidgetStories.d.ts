@@ -106,6 +106,3 @@ export declare const NavigateToEBIPageArgs: {
     readonly onNavigateToOntology: "Navigate to EBI page";
     readonly onNavigateToDisambiguate: "Navigate to EBI page";
 };
-export declare const commonEntityRelationsWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

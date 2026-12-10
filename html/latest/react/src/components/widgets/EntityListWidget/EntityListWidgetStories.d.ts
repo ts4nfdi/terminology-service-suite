@@ -1,3 +1,5 @@
+import { StoryContext } from '@storybook/react-vite';
+import { EntityListPresentationProps } from '../../../app';
 export declare const EntityListWidgetStoryArgTypes: {
     entityType: {
         required: boolean;
@@ -43,3 +45,15 @@ export declare const EntityListWidgetMeshTermsArgs: {
     readonly entityType: "term";
     readonly parameter: "";
 };
+/** The widget while the first page of data is loading. */
+export declare const EntityListLoadingProps: EntityListPresentationProps;
+/** The widget after the request to the server failed. */
+export declare const EntityListErrorProps: EntityListPresentationProps;
+/**
+ * The play function of the Individuals story.
+ * It runs the small play functions below, one after another.
+ * Each one tests one behaviour and reads the data it needs from the page,
+ * so they share no data. Each one also works alone on a freshly loaded story.
+ * They share the widget, so each one starts with 10 rows per page.
+ */
+export declare const entityListIndividualsPlay: (context: StoryContext) => Promise<void>;

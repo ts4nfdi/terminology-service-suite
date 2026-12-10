@@ -63,6 +63,3 @@ export declare const RequestFailedArgs: {
     readonly ontologyId: "rxno";
     readonly parameter: "";
 };
-export declare const commonCrossRefWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

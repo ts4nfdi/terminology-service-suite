@@ -31,6 +31,3 @@ export declare const IconclassAPIGatewayDepictionArgs: {
     ontologyId: string;
     useLegacy: boolean;
 };
-export declare const commonTermDepictionWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

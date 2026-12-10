@@ -60,7 +60,6 @@ type Story = StoryObj<typeof meta>;
 export declare const WithDefaults: Story;
 export declare const WithDefaultsCompact: Story;
 export declare const WithPreselectedValueOLS4v2: Story;
-export declare const WithPreselectedValueAndUnresolvedIriOLS3: Story;
 export declare const WithPreselectedMultipleValuesOLS4: Story;
 export declare const WithCustomValue: Story;
 export declare const WithInvalidValue: Story;

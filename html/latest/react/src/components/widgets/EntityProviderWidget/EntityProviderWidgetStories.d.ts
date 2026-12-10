@@ -85,14 +85,12 @@ export declare const WithOntologyIdArgs: {
     readonly api: "https://terminology.services.base4nfdi.de/api-gateway/ols4/api/";
     readonly ontologyId: "agrovoc";
     readonly iri: "http://aims.fao.org/aos/agrovoc/c_12332";
-    readonly parameter: "collectionId=ff5491d1-d0a9-481e-ac90-0fad065fa097";
 };
 export declare const WithoutRawArgs: {
     readonly showRaw: false;
     readonly api: "https://terminology.services.base4nfdi.de/api-gateway/ols4/api/";
     readonly ontologyId: "agrovoc";
     readonly iri: "http://aims.fao.org/aos/agrovoc/c_12332";
-    readonly parameter: "collectionId=ff5491d1-d0a9-481e-ac90-0fad065fa097";
 };
 export declare const NotFoundArgs: {
     readonly api: "https://terminology.services.base4nfdi.de/api-gateway/ols4/api/";

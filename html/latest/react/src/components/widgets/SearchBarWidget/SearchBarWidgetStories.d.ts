@@ -41,6 +41,3 @@ export declare const TibDataPlantArgs: {
     query: string;
     selectionChangedEvent: import('storybook/actions').HandlerFunction;
 };
-export declare const commonSearchBartWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

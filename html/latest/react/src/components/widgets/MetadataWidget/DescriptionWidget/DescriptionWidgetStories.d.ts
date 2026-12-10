@@ -48,6 +48,3 @@ export declare const ErrorFetchingDataArgs: {
     readonly thingType: "term";
     readonly parameter: "";
 };
-export declare const commonDescriptionWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

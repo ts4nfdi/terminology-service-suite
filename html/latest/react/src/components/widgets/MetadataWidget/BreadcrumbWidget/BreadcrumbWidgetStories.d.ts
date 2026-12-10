@@ -96,6 +96,3 @@ export declare const EntityInputArgs: {
         };
     };
 };
-export declare const commonBreadcrumbWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;
