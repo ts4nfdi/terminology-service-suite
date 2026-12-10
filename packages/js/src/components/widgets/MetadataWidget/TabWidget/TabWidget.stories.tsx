@@ -5,10 +5,12 @@ import {
 } from "@ts4nfdi/terminology-service-suite/src";
 import { TabDescription } from "@ts4nfdi/terminology-service-suite/src/app/widgetDescriptions";
 import {
+  CustomTabNamesArgs,
   DefaultArgs,
   DefiningOntologyUnavailableArgs,
   HiddenTabsArgs,
   SelectingDefiningOntologyArgs,
+  serializeTabNames,
   TabWidgetLargeArgs,
   TabWidgetOLS3Args,
   TabWidgetOLS4V1Args,
@@ -65,6 +67,7 @@ window['ts4nfdiWidgets'].createTab(
         onNavigateToEntity:${args.onNavigateToEntity},
         onNavigateToOntology:${args.onNavigateToOntology},
         onNavigateToDisambiguate:${args.onNavigateToDisambiguate},
+        tabNames:${serializeTabNames(args.tabNames)},
         className:"${args.className}"
     },
     document.querySelector('#tab_widget_container_${num}')
@@ -113,4 +116,8 @@ export const TabWidgetLarge: Story = {
 
 export const HiddenTabs: Story = {
   args: HiddenTabsArgs,
+};
+
+export const CustomTabNames: Story = {
+  args: CustomTabNamesArgs,
 };

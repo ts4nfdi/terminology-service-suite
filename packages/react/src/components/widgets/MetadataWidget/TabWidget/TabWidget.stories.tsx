@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { TabDescription } from "../../../../app/widgetDescriptions";
 import { TabWidget } from "./TabWidget";
 import {
+  CustomTabNamesArgs,
   DefaultArgs,
   DefiningOntologyUnavailableArgs,
   HiddenTabsArgs,
@@ -66,4 +67,8 @@ export const TabWidgetLarge: Story = {
 
 export const HiddenTabs: Story = {
   args: HiddenTabsArgs,
+};
+
+export const CustomTabNames: Story = {
+  args: CustomTabNamesArgs,
 };

@@ -1,3 +1,4 @@
+import { TabId, TabName, TabNameContext } from "../../../../app";
 import * as globals from "../../../../app/globals";
 import { EntityTypeName } from "../../../../model/ModelTypeCheck";
 import {
@@ -9,6 +10,7 @@ import {
   onNavigateToOntologyArgType,
   ontologyIdArgType,
   parameterArgType,
+  tabNamesArgType,
 } from "../../../../stories/storyArgs";
 
 import { HIERARCHY_WIDGET_DEFAULT_VALUES } from "../../../../api/ols/OlsHierarchyApi";
@@ -21,6 +23,7 @@ export const TabWidgetStoryArgTypes = {
   ...onNavigateToEntityArgType,
   ...onNavigateToOntologyArgType,
   ...onNavigateToDisambiguateArgType,
+  ...tabNamesArgType,
 };
 
 export const TabWidgetStoryArgs = {
@@ -111,3 +114,35 @@ export const HiddenTabsArgs = {
   entityRelationTab: false,
   entityInfoTab: false,
 } as const;
+
+export const CustomTabNamesArgs = {
+  api: globals.ZBMED_OLS4_API,
+  ontologyId: "hp",
+  iri: "http://purl.obolibrary.org/obo/HP_0000819",
+  useLegacy: true,
+  parameter: "",
+  tabNames: {
+    synonyms: "Synonyms",
+    hierarchy: "Tree",
+    crossref: "Mappings",
+    ontology: ({ ontologyId }: TabNameContext) =>
+      `Info: ${ontologyId?.toUpperCase()}`,
+  },
+};
+
+/**
+ * Serializes `tabNames` into a JS object literal for the HTML-string stories of the js package.
+ * JSON.stringify drops functions, therefore function values are inlined via toString().
+ */
+export const serializeTabNames = (
+  tabNames?: Partial<Record<TabId, TabName>>,
+): string => {
+  if (!tabNames) return "undefined";
+  const entries = Object.entries(tabNames).map(
+    ([id, name]) =>
+      `${JSON.stringify(id)}: ${
+        typeof name === "function" ? name.toString() : JSON.stringify(name)
+      }`,
+  );
+  return `{ ${entries.join(", ")} }`;
+};

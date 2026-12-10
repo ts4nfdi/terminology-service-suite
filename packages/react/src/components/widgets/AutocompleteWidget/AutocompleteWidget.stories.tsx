@@ -10,6 +10,7 @@ import {
   InitialSearchQueryArgs,
   SubtreeDirectAndIndirectSubtypesArgs,
   SubtreeDirectSubtypesArgs,
+  TeSSArgs,
   TibDataPlantArgs,
   TibNFDI4CHEMArgs,
   WithCustomValueArgs,
@@ -109,4 +110,9 @@ export const SubtreeDirectAndIndirectSubtypes: Story = {
 
 export const InitialSearchQuery: Story = {
   args: InitialSearchQueryArgs,
+};
+
+export const TeSS: Story = {
+  name: "TeSS",
+  args: TeSSArgs,
 };

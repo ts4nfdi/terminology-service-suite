@@ -9,6 +9,7 @@ import {
   EuiFlexItem,
   EuiHealth,
   EuiHighlight,
+  EuiIcon,
   euiPaletteColorBlind,
   EuiProvider,
   EuiToolTip,
@@ -109,6 +110,8 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
     initialSearchQuery,
     onNavigateToOntology,
     showApiRequestButton = true,
+    showEntityLinkIcon = false,
+    showTypeDot = true,
     ...rest
   } = props;
 
@@ -182,6 +185,13 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
 
     const dotColor = visColors[dotColorIndex];
 
+    const withTypeDot = (children: React.ReactNode) =>
+      showTypeDot ? (
+        <EuiHealth color={dotColor}>{children}</EuiHealth>
+      ) : (
+        children
+      );
+
     if (allowCustomTerms && value.iri == "") {
       // if we have a custom term, just show the label
       return label;
@@ -210,7 +220,7 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
     const renderOntology = () => {
       return (
         <span className={finalClassName}>
-          <EuiHealth color={dotColor}>
+          {withTypeDot(
             <div
               style={{
                 display: "flex",
@@ -236,8 +246,8 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
                   {value.description}
                 </span>
               )}
-            </div>
-          </EuiHealth>
+            </div>,
+          )}
         </span>
       );
     };
@@ -259,7 +269,7 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
               gap: "8px",
             }}
           >
-            <EuiHealth color={dotColor}>
+            {withTypeDot(
               <span>
                 <EuiHighlight search={searchValue}>{value.label}</EuiHighlight>
 
@@ -272,8 +282,8 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
                     {")"}
                   </>
                 )}
-              </span>
-            </EuiHealth>
+              </span>,
+            )}
 
             <BreadcrumbPresentation
               shortForm={value.short_form}
@@ -284,7 +294,19 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
               onNavigateToOntology={onNavigateToOntology}
             />
 
-            <Tooltip text={hoverText} />
+            {showEntityLinkIcon ? (
+              <a
+                href={value.iri}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open entity in a new tab"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <EuiIcon type="popout" />
+              </a>
+            ) : (
+              <Tooltip text={hoverText} />
+            )}
           </div>
 
           {!singleSuggestionRow && value.description && (
@@ -294,7 +316,8 @@ function AutocompleteWidget(props: AutocompleteWidgetProps): React.JSX.Element {
                 textOverflow: "ellipsis",
                 whiteSpace: "nowrap",
                 display: "block",
-                marginTop: "4px",
+                marginTop: "0px",
+                paddingLeft: "16px",
                 color: "#666",
               }}
             >
@@ -699,6 +722,8 @@ function WrappedAutocompleteWidget(
           className={props.className}
           useLegacy={props.useLegacy}
           initialSearchQuery={props.initialSearchQuery}
+          showEntityLinkIcon={props.showEntityLinkIcon}
+          showTypeDot={props.showTypeDot}
         />
       </QueryClientProvider>
     </EuiProvider>

@@ -8,7 +8,7 @@ import {
 } from "@elastic/eui";
 import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "react-query";
-import { TabPresentationProps } from "../../../../app";
+import { TabId, TabNameContext, TabPresentationProps } from "../../../../app";
 import { Entity } from "../../../../model/interfaces";
 import {
   isEntity,
@@ -31,6 +31,28 @@ function TabPresentation(props: TabPresentationProps): React.JSX.Element {
   function render(data: Entity) {
     const finalClassName = props.className || "ts4nfdi-tab-style";
     const tabs = [];
+
+    const tabNameContext: TabNameContext = {
+      ontologyId: props.ontologyId,
+      iri: props.iri,
+      entityType: props.entityType,
+    };
+    const defaultTabNames: Record<TabId, string> = {
+      synonyms: "Alternative Names",
+      hierarchy: "Hierarchy",
+      crossref: "Cross References",
+      ontology: `About ${props.ontologyId?.toUpperCase()}`,
+      graphview: "Graph View",
+      depiction: "Depiction",
+      entityinfo: "Entity Info",
+      entityrelations: "Entity Relations",
+    };
+    const tabName = (id: TabId): string => {
+      const custom = props.tabNames?.[id];
+      if (typeof custom === "function") return custom(tabNameContext);
+      return custom ?? defaultTabNames[id];
+    };
+
     /**
      * The default behavior is to show the tabs. Therefore, undefined gets treated as truthy.
      */
@@ -47,7 +69,7 @@ function TabPresentation(props: TabPresentationProps): React.JSX.Element {
           />
         ),
         id: "synonyms",
-        name: "Alternative Names",
+        name: tabName("synonyms"),
       });
     }
 
@@ -122,7 +144,7 @@ function TabPresentation(props: TabPresentationProps): React.JSX.Element {
           </>
         ),
         id: "hierarchy",
-        name: "Hierarchy",
+        name: tabName("hierarchy"),
       });
     }
 
@@ -143,7 +165,7 @@ function TabPresentation(props: TabPresentationProps): React.JSX.Element {
           />
         ),
         id: "crossref",
-        name: "Cross References",
+        name: tabName("crossref"),
       });
     }
 
@@ -160,7 +182,7 @@ function TabPresentation(props: TabPresentationProps): React.JSX.Element {
           />
         ),
         id: "ontology",
-        name: `About ${props.ontologyId?.toUpperCase()}`,
+        name: tabName("ontology"),
       });
     }
 
@@ -212,7 +234,7 @@ function TabPresentation(props: TabPresentationProps): React.JSX.Element {
           </EuiFlexGroup>
         ),
         id: "graphview",
-        name: "Graph View",
+        name: tabName("graphview"),
       });
     }
 
@@ -227,7 +249,7 @@ function TabPresentation(props: TabPresentationProps): React.JSX.Element {
           />
         ),
         id: "depiction",
-        name: "Depiction",
+        name: tabName("depiction"),
       });
     }
 
@@ -249,7 +271,7 @@ function TabPresentation(props: TabPresentationProps): React.JSX.Element {
           />
         ),
         id: "entityinfo",
-        name: "Entity Info",
+        name: tabName("entityinfo"),
       });
     }
 
@@ -270,7 +292,7 @@ function TabPresentation(props: TabPresentationProps): React.JSX.Element {
           />
         ),
         id: "entityrelations",
-        name: "Entity Relations",
+        name: tabName("entityrelations"),
       });
     }
 

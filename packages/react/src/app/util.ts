@@ -240,6 +240,8 @@ export function inferTypeFromTypeArray(types: string[]) {
       | "objectProperty"
       | "ontology"
       | "http://www.w3.org/2004/02/skos/core#Concept"
+      | "http://www.w3.org/2002/07/owl#Class"
+      | "http://www.w3.org/2002/07/owl#NamedIndividual"
     >(res),
   ]; // remove duplicates
 
