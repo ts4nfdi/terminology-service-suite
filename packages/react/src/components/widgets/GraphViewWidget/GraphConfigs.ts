@@ -1,4 +1,4 @@
-import { OlsGraphEdge, OlsGraphNode } from "../../../app/types";
+import { GraphEntity, GraphRelation } from "./GraphModel";
 
 export const hierarchicalConfig = {
   enabled: true,
@@ -61,7 +61,7 @@ export class GraphNode {
   };
   label?: string;
 
-  constructor(node: OlsGraphNode, bgColor = "#455469", color = "white") {
+  constructor(node: GraphEntity, bgColor = "#455469", color = "white") {
     /**
      * for more options have a look at: https://visjs.github.io/vis-network/docs/network/nodes.html
      */
@@ -99,7 +99,7 @@ export class GraphEdge {
   };
   dashes?: boolean;
 
-  constructor(edge: OlsGraphEdge, edgeLabel = "is a") {
+  constructor(edge: GraphRelation, edgeLabel = "is a") {
     if (edge["source"] && edge["target"] && edge["uri"]) {
       /**
        * for more options have a look at: https://visjs.github.io/vis-network/docs/network/edges.html

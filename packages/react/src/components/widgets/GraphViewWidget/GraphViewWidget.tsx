@@ -1,38 +1,32 @@
 "use client";
 
 import { EuiProvider } from "@elastic/eui";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { QueryClient, QueryClientProvider, useQuery } from "react-query";
 import { DataSet } from "vis-data";
 import { Network } from "vis-network";
-import { GraphViewWidgetProps, OlsGraphEdge, OlsGraphNode } from "../../../app";
+import { GraphViewWidgetProps } from "../../../app";
 import "../../../style/ts4nfdiStyles/ts4nfdiGraphStyle.css";
-import { JSTreeNode } from "../../../utils/olsApiTypes";
 import {
   GraphEdge,
   graphNetworkConfig,
   GraphNode,
   hierarchicalConfig,
 } from "./GraphConfigs";
+import { createGraphDriver, getGraphDriverId } from "./GraphDrivers";
+import { GraphEntity, GraphRelation, SUBCLASS_OF_URIS } from "./GraphModel";
 import { GraphViewPresentation } from "./GraphViewPresentation";
 import { GraphFetchData, VisGraphData } from "./types";
-import {
-  convertFlatListToTreeStructure,
-  fetchHierarchyModeData,
-  fetchNormalModeData,
-  fetchRootWalkModeData,
-} from "./utils";
+import { fetchGraphData } from "./utils";
 
-const SUBCLASS_OF_URIS = [
-  "http://www.w3.org/2000/01/rdf-schema#subClassOf",
-  "hierarchicalParent",
-  "directParent",
-];
 const HAS_PART_EDGE_LABEL = "has part";
 
 function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
   const {
     api,
+    backendType,
+    apiKey,
+    graphDriver,
     iri,
     ontologyId,
     rootWalk,
@@ -45,6 +39,13 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
     stopFullWidth,
     hideLegend,
   } = props;
+
+  const driver = useMemo(
+    () => graphDriver ?? createGraphDriver(api, backendType, apiKey),
+    [graphDriver, api, backendType, apiKey],
+  );
+  const apiKeyMissing =
+    backendType === "ontoportal" && !graphDriver && !apiKey?.trim();
 
   const [selectedIri, setSelectedIri] = useState(iri);
   const [firstLoad, setFirstLoad] = useState(true);
@@ -90,46 +91,36 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
   const commonNodesBgColor = "#ff991c";
   const nodeTextColor = "white";
   const { data, isLoading, isError, error } = useQuery(
-    ["termGraph", api, ontologyId, rootWalk, hierarchy, dbclicked, counter],
+    [
+      "termGraph",
+      getGraphDriverId(driver),
+      iri,
+      selectedIri,
+      targetIri,
+      ontologyId,
+      parameter,
+      rootWalk,
+      hierarchy,
+      subClassEdgeLabel,
+      dbclicked,
+      counter,
+    ],
     async () => {
-      let sourceIri = iri;
-      if (dbclicked) {
-        sourceIri = selectedIri;
-      }
-      if (rootWalk && (firstLoad || dbclicked) && !hierarchy) {
-        // this is for rootWalk mode wihtout hierarchy view
-        // only use this call on load. Double ckicking on a node should call the normal getTermRelations function.
-        return await fetchRootWalkModeData({
-          api: api,
-          iri: sourceIri,
-          ontologyId: ontologyId,
-          targetIri: targetIri,
-          dbClicked: dbclicked,
-          parameter: parameter,
-        });
-      } else if (rootWalk && (firstLoad || dbclicked) && hierarchy) {
-        // hierarchy mode: we need the term tree data and it's relation (for "has part" relation that is not part of the tree data )
-        return await fetchHierarchyModeData({
-          api: api,
-          iri: sourceIri,
-          ontologyId: ontologyId,
-          targetIri: targetIri,
-          dbClicked: dbclicked,
-          parameter: parameter,
-        });
-      } else if (firstLoad || dbclicked) {
-        // normal mode graph and,
-        // when user double-clicks a node --> fetch the clicked node relation
-        return await fetchNormalModeData({
-          api: api,
-          iri: sourceIri,
-          ontologyId: ontologyId,
-          targetIri: targetIri,
-          dbClicked: dbclicked,
-          parameter: parameter,
-        });
+      if (firstLoad || dbclicked) {
+        return fetchGraphData(
+          {
+            driver,
+            iri: dbclicked ? selectedIri : iri,
+            ontologyId,
+            targetIri,
+            dbClicked: dbclicked,
+            parameter,
+          },
+          rootWalk ? (hierarchy ? "hierarchy" : "rootWalk") : "normal",
+        );
       }
     },
+    { enabled: !apiKeyMissing },
   );
 
   const nodes = useRef(new DataSet([]));
@@ -143,36 +134,15 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
     graphNetworkConfig["layout"]["hierarchical"] = hierarchicalConfig;
   }
 
-  if (data && (firstLoad || dbclicked)) {
+  if (!apiKeyMissing && data && (firstLoad || dbclicked)) {
     let gDataForDownload: VisGraphData = { ...graphRawData };
-    let gData: VisGraphData = { nodes: [], edges: [] };
-    gData = data.termRelations ?? gData;
-    if (data.treeData && rootWalk && (firstLoad || dbclicked) && !hierarchy) {
-      gData = convertToOlsGraphFormat(
-        data.treeData,
-        data.termRelations,
-        data.targetTreeData,
-        data.targetTermRelations,
-      );
-    } else if (
-      data.termRelations &&
-      data.treeData &&
-      rootWalk &&
-      (firstLoad || dbclicked) &&
-      hierarchy
-    ) {
-      gData = convertToOlsGraphFormat(
-        data.treeData,
-        data.termRelations,
-        data?.targetTreeData,
-        data?.targetTermRelations,
-      );
-    }
-    if (!rootWalk && !hierarchy) {
-      gData.nodes = addTermRelationsNodesToGraph(data);
-      gData.edges = addTermRelationsEdgesToGraph(data);
-      setGraphDataIsCalculated(true);
-    }
+    const gData: VisGraphData = { nodes: [], edges: [] };
+    gData.nodes = addTermRelationsNodesToGraph(data);
+    gData.edges = addTermRelationsEdgesToGraph(data).map((edge) =>
+      rootWalk && SUBCLASS_OF_URIS.includes(edge.uri ?? "")
+        ? { ...edge, label: subClassEdgeLabel }
+        : edge,
+    );
 
     if (firstLoad) {
       gDataForDownload = { nodes: [], edges: [] };
@@ -198,7 +168,7 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
       for (let sn of graphData.targetTermRelations.nodes) {
         if (
           graphData?.termRelations?.nodes.find(
-            (n: OlsGraphNode) => n.iri === sn.iri,
+            (n: GraphEntity) => n.iri === sn.iri,
           )
         ) {
           addNewNodeToGraph(sn, true);
@@ -221,7 +191,7 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
 
   function addTermRelationsEdgesToGraph(graphData: GraphFetchData) {
     for (let e of graphData.termRelations?.edges ?? []) {
-      if (!SUBCLASS_OF_URIS.includes(e.uri)) {
+      if (!SUBCLASS_OF_URIS.includes(e.uri ?? "")) {
         addNewEdgeToGraph(e, e.label);
         continue;
       }
@@ -232,11 +202,16 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
       for (let se of graphData.targetTermRelations.edges) {
         if (
           !graphData.termRelations?.edges.find(
-            (e: OlsGraphEdge) =>
+            (e: GraphRelation) =>
               e.source === se.source && e.target === se.target,
           )
         ) {
-          addNewEdgeToGraph(se);
+          addNewEdgeToGraph(
+            se,
+            SUBCLASS_OF_URIS.includes(se.uri ?? "")
+              ? subClassEdgeLabel
+              : se.label,
+          );
           targetEdges.push(se);
         }
       }
@@ -245,7 +220,7 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
   }
 
   function addNewNodeToGraph(
-    node: OlsGraphNode,
+    node: GraphEntity,
     isCommon = false,
     bgColor = "",
     color = "",
@@ -293,7 +268,7 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
     }
   }
 
-  function addNewEdgeToGraph(edge: OlsGraphEdge, label = subClassEdgeLabel) {
+  function addNewEdgeToGraph(edge: GraphRelation, label = subClassEdgeLabel) {
     let gEdge = new GraphEdge((edge = edge), label);
     let dashed =
       SUBCLASS_OF_URIS.includes(edge.uri ?? "") || rootWalk ? false : true;
@@ -307,158 +282,6 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
       //@ts-ignore
       edges.current.add(gEdge);
     }
-  }
-
-  function addTreeDataToGraphData(
-    graphData: VisGraphData,
-    treeData: JSTreeNode[],
-    istargetIri: boolean = false,
-  ) {
-    let q = [...treeData];
-    let layerq = [];
-    let height = 1;
-    let leftOverNodesFromtargetIri: OlsGraphNode[] = [];
-    let originalGraphNodesCount = nodes.current.length;
-    while (true) {
-      let node = q[0];
-      q = q.slice(1);
-      let gnode = { iri: node.iri, label: node.text, level: height };
-      if (!istargetIri) {
-        if (!graphData.nodes.find((n) => n.iri === gnode.iri)) {
-          graphData.nodes.push(gnode);
-        }
-        addNewNodeToGraph(gnode);
-      } else {
-        if (graphData.nodes.find((n) => n.iri === gnode.iri)) {
-          // in this case, the node is a common node: needs a common node color
-          addNewNodeToGraph(
-            gnode,
-            true,
-            exclusiveToTargetIriColor,
-            nodeTextColor,
-          );
-        } else {
-          // otherwise the node is exclusive to the target iri. we add it to the graph with it's own color but
-          // we do not add it at this point to graph data (we do it in the end of this funciton). reason is:
-          // in ols tree structure a node may appears multiple times --> it conflicts with this function logic in
-          // detecting the common nodes
-          addNewNodeToGraph(
-            gnode,
-            false,
-            exclusiveToTargetIriColor,
-            nodeTextColor,
-          );
-          if (!leftOverNodesFromtargetIri.find((n) => n.iri === gnode.iri)) {
-            leftOverNodesFromtargetIri.push(gnode);
-          }
-        }
-      }
-
-      if (node.parentList && node.parentList.length !== 0) {
-        node.parentList.forEach((pn) => {
-          let edge = {
-            source: node.iri,
-            target: pn.iri,
-            label: subClassEdgeLabel,
-            uri: SUBCLASS_OF_URIS[0],
-          };
-          if (
-            !graphData.edges.find(
-              (e) => e.source === edge.source && e.target === edge.target,
-            )
-          ) {
-            graphData.edges.push(edge);
-          }
-          addNewEdgeToGraph(edge);
-        });
-      }
-
-      if (node.childrenList && node.childrenList.length !== 0) {
-        layerq.push(...node.childrenList);
-      }
-      if (q.length === 0) {
-        if (layerq.length === 0) {
-          break;
-        }
-        height += 1;
-        q.push(...layerq);
-        layerq = [];
-      }
-    }
-
-    graphData.nodes = [...graphData.nodes, ...leftOverNodesFromtargetIri];
-    if (originalGraphNodesCount === nodes.current.length) {
-      setShowNothingToAddMessage(true);
-    }
-    return graphData;
-  }
-
-  function addHasPartRelationsToGraphData(
-    graphData: VisGraphData,
-    nodeRelations?: VisGraphData,
-    isTargetNode: boolean = false,
-  ) {
-    if (!nodeRelations) {
-      return;
-    }
-    let bgColor = "";
-    let color = "";
-    if (isTargetNode) {
-      bgColor = exclusiveToTargetIriColor;
-      color = nodeTextColor;
-    }
-    let onlyHasPartRelations: { nodes: any[]; edges: any[] } = {
-      nodes: [],
-      edges: [],
-    };
-    for (let edge of nodeRelations["edges"]) {
-      if (edge["label"] === HAS_PART_EDGE_LABEL) {
-        addNewEdgeToGraph(edge, HAS_PART_EDGE_LABEL);
-        addNewNodeToGraph(
-          nodeRelations.nodes.find((node) => node.iri === edge.source)!,
-          false,
-          bgColor,
-          color,
-        );
-        addNewNodeToGraph(
-          nodeRelations.nodes.find((node) => node.iri === edge.target)!,
-          false,
-          bgColor,
-          color,
-        );
-      }
-    }
-    graphData["nodes"] = graphData["nodes"].concat(
-      onlyHasPartRelations["nodes"],
-    );
-    graphData["edges"] = graphData["edges"].concat(
-      onlyHasPartRelations["edges"],
-    );
-  }
-
-  function convertToOlsGraphFormat(
-    listOfJsTreeNodes: Array<JSTreeNode>,
-    nodeRelations?: { nodes: any[]; edges: any[] },
-    targetListOfJsTreeNodes?: Array<JSTreeNode>,
-    targetNodeRelations?: { nodes: any[]; edges: any[] },
-  ) {
-    let graphData: VisGraphData = { nodes: [], edges: [] };
-    let treeData = convertFlatListToTreeStructure(listOfJsTreeNodes);
-    addTreeDataToGraphData(graphData, treeData);
-    if (!dbclicked) {
-      addHasPartRelationsToGraphData(graphData, nodeRelations);
-    }
-
-    if (targetIri && targetListOfJsTreeNodes) {
-      let targetTreeData = convertFlatListToTreeStructure(
-        targetListOfJsTreeNodes,
-      );
-      addTreeDataToGraphData(graphData, targetTreeData, true);
-      if (!dbclicked) {
-        addHasPartRelationsToGraphData(graphData, targetNodeRelations, true);
-      }
-    }
-    return graphData;
   }
 
   function downloadGraphData() {
@@ -576,13 +399,13 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
   }, [graphNetwork.current]);
 
   useEffect(() => {
-    if (props.targetIri && targetIri !== props.targetIri) {
+    if (targetIri !== (props.targetIri ?? "")) {
       setGraphDataIsCalculated(false);
       //@ts-ignore
-      graphNetwork.current.destroy();
+      (graphNetwork.current as Network).destroy?.();
       nodes.current.clear();
       edges.current.clear();
-      setTargetIri(props.targetIri);
+      setTargetIri(props.targetIri ?? "");
       setFirstLoad(true);
       setCounter(counter + 1);
     }
@@ -592,7 +415,7 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
     if (props.iri && selectedIri !== props.iri) {
       setGraphDataIsCalculated(false);
       //@ts-ignore
-      graphNetwork.current.destroy();
+      (graphNetwork.current as Network).destroy?.();
       nodes.current.clear();
       edges.current.clear();
       setSelectedIri(props.iri);
@@ -602,13 +425,20 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
   }, [props.iri]);
 
   useEffect(() => {
-    if (hierarchy) {
-      graphNetworkConfig["layout"]["hierarchical"] = hierarchicalConfig;
-    } else {
-      graphNetworkConfig["layout"]["hierarchical"] = { enabled: false };
+    graphNetworkConfig["layout"]["hierarchical"] = hierarchy
+      ? hierarchicalConfig
+      : { enabled: false };
+    if (graphDataIsCalculated) {
+      (graphNetwork.current as Network).destroy();
     }
-    setCounter(counter + 1);
-  }, [hierarchy]);
+    nodes.current.clear();
+    edges.current.clear();
+    setGraphDataIsCalculated(false);
+    setSelectedIri(iri);
+    setFirstLoad(true);
+    setDbclicked(false);
+    setCounter((value) => value + 1);
+  }, [driver, ontologyId, parameter, rootWalk, hierarchy, subClassEdgeLabel]);
 
   useEffect(() => {
     if (!dbclicked) {
@@ -635,6 +465,7 @@ function GraphViewWidget(props: GraphViewWidgetProps): React.JSX.Element {
 
   return (
     <GraphViewPresentation
+      apiKeyMissing={apiKeyMissing}
       downloadGraphData={downloadGraphData}
       reset={reset}
       isLoading={isLoading}
@@ -667,6 +498,9 @@ function WrappedGraphViewWidget(
       <QueryClientProvider client={queryClient}>
         <GraphViewWidget
           api={props.api}
+          backendType={props.backendType}
+          apiKey={props.apiKey}
+          graphDriver={props.graphDriver}
           iri={props.iri}
           ontologyId={props.ontologyId}
           rootWalk={props.rootWalk}

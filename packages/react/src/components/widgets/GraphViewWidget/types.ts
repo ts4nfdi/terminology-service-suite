@@ -1,23 +1,14 @@
-import { OlsGraphNode } from "../../../app";
-import { JSTreeNode } from "../../../utils/olsApiTypes";
+import { GraphData, GraphDriver, GraphRequest } from "./GraphModel";
 
 export type GraphFetchData = {
-  treeData: JSTreeNode[];
-  termRelations?: VisGraphData;
-  targetTreeData?: JSTreeNode[];
-  targetTermRelations?: VisGraphData;
+  termRelations: GraphData;
+  targetTermRelations?: GraphData;
 };
 
-export type VisGraphData = {
-  nodes: OlsGraphNode[];
-  edges: any[];
-};
+export type VisGraphData = GraphData;
 
-export type GraphFetchFunctionInput = {
-  api: string;
-  ontologyId: string;
-  iri: string;
+export type GraphFetchFunctionInput = Omit<GraphRequest, "mode"> & {
+  driver: GraphDriver;
   targetIri?: string;
   dbClicked?: boolean;
-  parameter?: string;
 };

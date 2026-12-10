@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { GraphViewWidget } from "./GraphViewWidget";
 import {
+  AgroPortalComparisonArgs,
+  BioPortalGraphArgs,
+  BiodivPortalComplexComparisonArgs,
   ChebiCaffeineHierarchyArgs,
   ChebiCaffeineHierarchyWithComparisonArgs,
   ChebiIonAndIonRadicalWithComparisonArgs,
@@ -117,4 +120,24 @@ export const GraphWithGermanLabelWithComparison: Story = {
       disable: true,
     },
   },
+};
+
+export const OntoPortal: Story = {
+  name: "BioPortal Hierarchy",
+  args: BioPortalGraphArgs,
+};
+
+export const BiodivPortalHierarchy: Story = {
+  name: "BiodivPortal Hierarchy",
+  args: { ...BioPortalGraphArgs, rootWalk: true, hierarchy: true },
+};
+
+export const AgroPortalComplexComparison: Story = {
+  name: "AgroPortal Comparison",
+  args: AgroPortalComparisonArgs,
+};
+
+export const BiodivPortalComplexComparison: Story = {
+  name: "BiodivPortal Complex Comparison",
+  args: BiodivPortalComplexComparisonArgs,
 };
