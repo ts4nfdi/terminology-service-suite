@@ -1,0 +1,120 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { GraphViewWidget } from "./GraphViewWidget";
+import {
+  ChebiCaffeineHierarchyArgs,
+  ChebiCaffeineHierarchyWithComparisonArgs,
+  ChebiIonAndIonRadicalWithComparisonArgs,
+  ChebiIonComparisonArgs,
+  ChebiIonRootWalkArgs,
+  ChebiWaterArgs,
+  ChebiWaterRootWalkArgs,
+  GraphViewWidgetStoryArgTypes,
+  GraphViewWidgetStoryArgs,
+  GraphWithGermanLabelArgs,
+  GraphWithGermanLabelWithComparisonArgs,
+  WithOnNodeDoubleClickCallbackArgs,
+} from "./GraphViewWidgetStories";
+
+const meta = {
+  title: "Hierarchy and Graph/GraphViewWidget/Use Cases",
+  tags: ["!autodocs"],
+  component: GraphViewWidget,
+  parameters: {
+    layout: "centered",
+  },
+  argTypes: GraphViewWidgetStoryArgTypes,
+  args: GraphViewWidgetStoryArgs,
+} satisfies Meta<typeof GraphViewWidget>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const ChebiIonComparison: Story = {
+  args: ChebiIonComparisonArgs,
+  parameters: {
+    docs: {
+      disable: true,
+    },
+  },
+};
+export const ChebiIonRootWalk: Story = {
+  args: ChebiIonRootWalkArgs,
+  parameters: {
+    docs: {
+      disable: true,
+    },
+  },
+};
+
+export const ChebiWater: Story = {
+  args: ChebiWaterArgs,
+  parameters: {
+    docs: {
+      disable: true,
+    },
+  },
+};
+
+export const ChebiWaterRootWalk: Story = {
+  args: ChebiWaterRootWalkArgs,
+  parameters: {
+    docs: {
+      disable: true,
+    },
+  },
+};
+
+export const ChebiCaffeineHierarchy: Story = {
+  args: ChebiCaffeineHierarchyArgs,
+  parameters: {
+    docs: {
+      disable: true,
+    },
+  },
+};
+
+export const WithOnNodeDoubleClickCallback: Story = {
+  args: WithOnNodeDoubleClickCallbackArgs,
+  parameters: {
+    docs: {
+      disable: true,
+    },
+  },
+};
+
+export const ChebiCaffeineHierarchyWithComparison: Story = {
+  args: ChebiCaffeineHierarchyWithComparisonArgs,
+  parameters: {
+    docs: {
+      disable: true,
+    },
+  },
+};
+
+export const ChebiIonAndIonRadicalWithComparison: Story = {
+  args: ChebiIonAndIonRadicalWithComparisonArgs,
+  parameters: {
+    docs: {
+      disable: true,
+    },
+  },
+};
+
+export const GraphWithGermanLabel: Story = {
+  args: GraphWithGermanLabelArgs,
+  parameters: {
+    docs: {
+      disable: true,
+    },
+  },
+};
+
+export const GraphWithGermanLabelWithComparison: Story = {
+  args: GraphWithGermanLabelWithComparisonArgs,
+  parameters: {
+    docs: {
+      disable: true,
+    },
+  },
+};
