@@ -7,7 +7,6 @@ import {
   CrossRefWidgetStoryArgTypes,
   DefiningOntologyUnavailableArgs,
   RequestFailedArgs,
-  SelectingDefiningOntologyArgs,
 } from "./CrossRefWidgetStories";
 
 const meta = {
@@ -31,10 +30,6 @@ type Story = StoryObj<typeof meta>;
 
 export const CrossRefTabWidget1: Story = {
   args: CrossRefTabWidget1Args,
-};
-
-export const SelectingDefiningOntology: Story = {
-  args: SelectingDefiningOntologyArgs,
 };
 
 export const DefiningOntologyUnavailable: Story = {
