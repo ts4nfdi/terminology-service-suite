@@ -123,6 +123,3 @@ export declare const CustomTabNamesArgs: {
  * JSON.stringify drops functions, therefore function values are inlined via toString().
  */
 export declare const serializeTabNames: (tabNames?: Partial<Record<TabId, TabName>>) => string;
-export declare const commonTabWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

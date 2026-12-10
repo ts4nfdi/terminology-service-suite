@@ -11,6 +11,3 @@ export declare const JsonApiWidgetDefaultArgs: {
     buttonText: string;
     buttonSize: string;
 };
-export declare const commonJsonApiWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

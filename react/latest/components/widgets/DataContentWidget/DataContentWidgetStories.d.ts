@@ -23,6 +23,3 @@ export declare const DataContentCollectionWithoutPropertiesArgs: {
     api: string;
     parameter: string;
 };
-export declare const commonDataContentWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

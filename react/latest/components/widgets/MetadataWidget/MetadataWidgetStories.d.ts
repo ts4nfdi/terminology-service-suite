@@ -170,6 +170,3 @@ export declare const ShowComparisonInputFieldArgs: {
     readonly rootWalk: true;
     readonly graphHierarchy: true;
 };
-export declare const commonMetadataWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

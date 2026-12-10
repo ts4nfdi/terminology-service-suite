@@ -60,6 +60,3 @@ export declare const exceedsMaxDisplayArgs: {
     readonly ontologyId: "hp";
     readonly useLegacy: true;
 };
-export declare const commonEntityOntoListWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

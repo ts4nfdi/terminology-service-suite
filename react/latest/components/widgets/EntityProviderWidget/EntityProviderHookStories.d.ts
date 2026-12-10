@@ -66,7 +66,6 @@ export declare const entityProviderArgs: {
     readonly api: "https://terminology.services.base4nfdi.de/api-gateway/ols4/api/";
     readonly ontologyId: "agrovoc";
     readonly iri: "http://aims.fao.org/aos/agrovoc/c_12332";
-    readonly parameter: "collectionId=ff5491d1-d0a9-481e-ac90-0fad065fa097";
 };
 /**
  * If no IRI is provided, the ontology provider information is displayed
@@ -74,7 +73,6 @@ export declare const entityProviderArgs: {
 export declare const ontologyProviderArgs: {
     readonly api: "https://terminology.services.base4nfdi.de/api-gateway/ols4/api/";
     readonly ontologyId: "agrovoc";
-    readonly parameter: "collectionId=ff5491d1-d0a9-481e-ac90-0fad065fa097";
 };
 /**
  * An IRI that does not exist in the requested ontology. The API answers with an
@@ -96,6 +94,3 @@ export declare const disabledArgs: {
     readonly iri: "https://w3id.org/nfdi4cat/voc4cat_0000151";
     readonly enabled: false;
 };
-export declare const commonEntityProviderWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

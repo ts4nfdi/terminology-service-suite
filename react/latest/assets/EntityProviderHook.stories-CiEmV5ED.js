@@ -1,0 +1,9 @@
+import{j as i}from"./iframe-bvCPfq2q.js";import{b as j}from"./widgetDescriptions-wA870Ppl.js";import{E as k,a as F,d as H,e as h,n as D,o as O,u as T}from"./useEntityProvider-CJy21rgJ.js";import"./preload-helper-Dp1pzeXC.js";import"./globals-BasEmmWc.js";import"./storyArgs-CDpxywxW.js";function _(E){const{provider:S,providers:f,isLoading:a,isSuccess:x,isError:b,error:t}=T(E);return i.jsx("div",{"data-testid":"entity-provider","data-loading":String(a),children:i.jsx("pre",{style:{margin:0},children:JSON.stringify({isLoading:a,isSuccess:x,isError:b,error:t==null?void 0:t.message,provider:S,providers:f},null,2)})})}const R={title:"API Gateway/EntityProviderHook",component:_,parameters:{layout:"centered",docs:{description:{component:j}}},argTypes:F,args:k},r={args:h},o={args:O},e={args:D},s={args:H};var n,d,c;r.parameters={...r.parameters,docs:{...(n=r.parameters)==null?void 0:n.docs,source:{originalSource:`{
+  args: entityProviderArgs
+}`,...(c=(d=r.parameters)==null?void 0:d.docs)==null?void 0:c.source}}};var p,g,m;o.parameters={...o.parameters,docs:{...(p=o.parameters)==null?void 0:p.docs,source:{originalSource:`{
+  args: ontologyProviderArgs
+}`,...(m=(g=o.parameters)==null?void 0:g.docs)==null?void 0:m.source}}};var u,y,l;e.parameters={...e.parameters,docs:{...(u=e.parameters)==null?void 0:u.docs,source:{originalSource:`{
+  args: notFoundArgs
+}`,...(l=(y=e.parameters)==null?void 0:y.docs)==null?void 0:l.source}}};var v,P,A;s.parameters={...s.parameters,docs:{...(v=s.parameters)==null?void 0:v.docs,source:{originalSource:`{
+  args: disabledArgs
+}`,...(A=(P=s.parameters)==null?void 0:P.docs)==null?void 0:A.source}}};const q=["entityProvider","ontologyProvider","notFound","disabled"];export{q as __namedExportsOrder,R as default,s as disabled,r as entityProvider,e as notFound,o as ontologyProvider};

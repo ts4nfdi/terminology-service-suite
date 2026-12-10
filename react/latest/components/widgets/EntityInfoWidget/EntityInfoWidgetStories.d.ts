@@ -195,6 +195,3 @@ export declare const MathFormularRepresentationArgs: {
     onNavigateToOntology: string;
     onNavigateToDisambiguate: string;
 };
-export declare const commonEntityInfoWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

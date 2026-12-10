@@ -77,6 +77,3 @@ export declare const OpenEnergyPlatformArgs: {
     parameter: string;
     useLegacy: boolean;
 };
-export declare const commonSearchResultsListWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

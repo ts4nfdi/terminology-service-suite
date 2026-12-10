@@ -478,6 +478,3 @@ export declare const CompareHierarchiesGermanArgs: {
     readonly showHeader: true;
     readonly showComparisonTitleInHeader: true;
 };
-export declare const commonHierarchyWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

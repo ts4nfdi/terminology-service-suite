@@ -95,6 +95,3 @@ export declare const OntologyTitleCustomLinkArgs: {
     readonly thingType: "ontology";
     readonly href: "/";
 };
-export declare const commonTitleWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

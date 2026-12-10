@@ -54,6 +54,3 @@ export declare const legacyApiArgs: {
     readonly ontologyId: "foodon";
     readonly useLegacy: true;
 };
-export declare const commonEntityDefinedByWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

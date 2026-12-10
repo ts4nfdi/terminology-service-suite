@@ -63,6 +63,3 @@ export declare const RequestFailedArgs: {
     readonly ontologyId: "ncit";
     readonly parameter: "";
 };
-export declare const commonAlternativeNameTabWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

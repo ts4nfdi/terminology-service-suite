@@ -23,6 +23,3 @@ export declare const MathmoddbDefiningFormulaStoryArgs: {
     iri: string;
     mathProperty: string;
 };
-export declare const commonMathFormulaWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;

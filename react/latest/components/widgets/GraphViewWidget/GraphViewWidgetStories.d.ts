@@ -101,6 +101,3 @@ export declare const GraphWithGermanLabelWithComparisonArgs: {
     parameter: string;
     edgeLabel: string;
 };
-export declare const commonGraphViewWidgetPlay: ({ canvasElement, }: {
-    canvasElement: HTMLElement;
-}) => Promise<void>;
