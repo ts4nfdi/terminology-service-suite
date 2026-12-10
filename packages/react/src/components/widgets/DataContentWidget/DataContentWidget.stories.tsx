@@ -2,8 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { DataContentDescription } from "../../../app/widgetDescriptions";
 import { DataContentWidget } from "./DataContentWidget";
 import {
-  DataContentCollectionWithoutPropertiesArgs,
-  DataContentFAIRagroCollectionArgs,
   DataContentWidgetStoryArgs,
   DataContentWidgetStoryArgTypes,
   ErrorDataContentWidgetArgs,
@@ -38,14 +36,4 @@ export const NFDI4HealthDataContentWidget: Story = {
 export const ErrorDataContentWidget: Story = {
   name: "Wrong API URL",
   args: ErrorDataContentWidgetArgs,
-};
-
-export const DataContentFAIRagroCollection: Story = {
-  name: "FAIRagro Collection",
-  args: DataContentFAIRagroCollectionArgs,
-};
-
-export const DataContentCollectionWithoutProperties: Story = {
-  name: "Collection without properties",
-  args: DataContentCollectionWithoutPropertiesArgs,
 };

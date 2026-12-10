@@ -3,15 +3,9 @@ import { manuallyEmbedOnNavigate } from "../../../app/util";
 import { OntologyInfoDescription } from "../../../app/widgetDescriptions";
 import { OntologyInfoWidget } from "./OntologyInfoWidget";
 import {
-  NavigateToEBIPageArgs,
-  ontologyInfoLinksPlay,
   OntologyInfoWidget1Args,
-  OntologyInfoWidget2Args,
-  OntologyInfoWidgetOhdab,
-  OntologyInfoWidgetOLS4APIArgs,
   OntologyInfoWidgetStoryArgs,
   OntologyInfoWidgetStoryArgTypes,
-  OntologyInfoWidgetUberon,
 } from "./OntologyInfoWidgetStories";
 
 const meta = {
@@ -38,25 +32,4 @@ type Story = StoryObj<typeof meta>;
 
 export const OntologyInfoWidget1: Story = {
   args: OntologyInfoWidget1Args,
-};
-
-export const OntologyInfoWidget2: Story = {
-  args: OntologyInfoWidget2Args,
-};
-
-export const OntologyInfoWidgetOLS4API: Story = {
-  args: OntologyInfoWidgetOLS4APIArgs,
-};
-
-export const NavigateToEBIPage: Story = {
-  args: NavigateToEBIPageArgs,
-};
-
-export const OntologyInfoUberon: Story = {
-  args: OntologyInfoWidgetUberon,
-  play: ontologyInfoLinksPlay,
-};
-
-export const OntologyInfoOhdab: Story = {
-  args: OntologyInfoWidgetOhdab,
 };
