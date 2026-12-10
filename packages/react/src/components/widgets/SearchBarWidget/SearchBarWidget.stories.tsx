@@ -5,8 +5,6 @@ import {
   SearchBarWidgetDefaultArgs,
   SearchBarWidgetStoryArgsReact,
   SearchBarWidgetStoryArgTypes,
-  TibDataPlantArgs,
-  TibNFDI4CHEMArgs,
 } from "./SearchBarWidgetStories";
 
 const meta = {
@@ -29,12 +27,4 @@ type Story = StoryObj<typeof meta>;
 
 export const SearchBarWidgetDefault: Story = {
   args: SearchBarWidgetDefaultArgs,
-};
-
-export const TibNFDI4CHEM: Story = {
-  args: TibNFDI4CHEMArgs,
-};
-
-export const TibDataPlant: Story = {
-  args: TibDataPlantArgs,
 };
