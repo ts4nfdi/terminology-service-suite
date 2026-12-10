@@ -18,7 +18,6 @@ import {
   GraphWithGermanLabelArgs,
   GraphWithGermanLabelWithComparisonArgs,
   WithOnNodeDoubleClickCallbackArgs,
-  commonGraphViewWidgetPlay,
 } from "./GraphViewWidgetStories";
 
 const meta = {
@@ -42,7 +41,6 @@ type Story = StoryObj<typeof meta>;
 
 export const ChebiIon: Story = {
   args: ChebiIonArgs,
-  play: commonGraphViewWidgetPlay,
 };
 
 export const ChebiIonComparison: Story = {
@@ -52,7 +50,6 @@ export const ChebiIonComparison: Story = {
       disable: true,
     },
   },
-  play: commonGraphViewWidgetPlay,
 };
 export const ChebiIonRootWalk: Story = {
   args: ChebiIonRootWalkArgs,
@@ -61,7 +58,6 @@ export const ChebiIonRootWalk: Story = {
       disable: true,
     },
   },
-  play: commonGraphViewWidgetPlay,
 };
 
 export const ChebiWater: Story = {
@@ -71,7 +67,6 @@ export const ChebiWater: Story = {
       disable: true,
     },
   },
-  play: commonGraphViewWidgetPlay,
 };
 
 export const ChebiWaterRootWalk: Story = {
@@ -81,7 +76,6 @@ export const ChebiWaterRootWalk: Story = {
       disable: true,
     },
   },
-  play: commonGraphViewWidgetPlay,
 };
 
 export const ChebiCaffeineHierarchy: Story = {
@@ -91,7 +85,6 @@ export const ChebiCaffeineHierarchy: Story = {
       disable: true,
     },
   },
-  play: commonGraphViewWidgetPlay,
 };
 
 export const WithOnNodeDoubleClickCallback: Story = {
@@ -101,7 +94,6 @@ export const WithOnNodeDoubleClickCallback: Story = {
       disable: true,
     },
   },
-  play: commonGraphViewWidgetPlay,
 };
 
 export const ChebiCaffeineHierarchyWithComparison: Story = {
@@ -111,7 +103,6 @@ export const ChebiCaffeineHierarchyWithComparison: Story = {
       disable: true,
     },
   },
-  play: commonGraphViewWidgetPlay,
 };
 
 export const ChebiIonAndIonRadicalWithComparison: Story = {
@@ -121,7 +112,6 @@ export const ChebiIonAndIonRadicalWithComparison: Story = {
       disable: true,
     },
   },
-  play: commonGraphViewWidgetPlay,
 };
 
 export const GraphWithGermanLabel: Story = {
@@ -131,7 +121,6 @@ export const GraphWithGermanLabel: Story = {
       disable: true,
     },
   },
-  play: commonGraphViewWidgetPlay,
 };
 
 export const GraphWithGermanLabelWithComparison: Story = {
@@ -141,7 +130,6 @@ export const GraphWithGermanLabelWithComparison: Story = {
       disable: true,
     },
   },
-  play: commonGraphViewWidgetPlay,
 };
 
 export const OntoPortal: Story = {

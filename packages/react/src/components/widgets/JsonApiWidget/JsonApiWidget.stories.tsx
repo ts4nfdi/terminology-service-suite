@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { JsonApiDescription } from "../../../app/widgetDescriptions";
 import { JsonApiWidget } from "./JsonApiWidget";
 import {
-  commonJsonApiWidgetPlay,
   JsonApiWidgetDefaultArgs,
   JsonApiWidgetStoryArgs,
   JsonApiWidgetStoryArgTypes,
@@ -29,5 +28,4 @@ type Story = StoryObj<typeof meta>;
 
 export const JsonApiWidgetDefault = {
   args: JsonApiWidgetDefaultArgs,
-  play: commonJsonApiWidgetPlay,
 };

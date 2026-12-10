@@ -7,7 +7,7 @@ import {
   EuiProvider,
   EuiText,
 } from "@elastic/eui";
-import { ReactElement } from "react";
+import { Children, ReactElement } from "react";
 import { EntityRelationsPresentationProps, OnNavigates } from "../../../app";
 import { DEFAULT_SHOW_BADGES } from "../../../app/globals";
 import {
@@ -544,7 +544,7 @@ function EntityRelationsPresentation(
     );
 
     if (sectionList.length > 0) {
-      return <EuiText {...rest}>{sectionList}</EuiText>;
+      return <EuiText {...rest}>{Children.toArray(sectionList)}</EuiText>;
     } else {
       return <EuiText {...rest}>No relations available.</EuiText>;
     }

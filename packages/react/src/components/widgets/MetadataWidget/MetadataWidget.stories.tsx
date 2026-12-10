@@ -33,6 +33,7 @@ import {
   showComparisonTitleInHeaderArgType,
   showHeaderArgType,
   stopFullWidthArgType,
+  tabNamesArgType,
   targetIriArgType,
   termLinkArgType,
   titleTextArgType,
@@ -42,7 +43,6 @@ import {
 import "../../../style/ts4nfdiStyles/ts4nfdiMetadataStyle.css";
 import { MetadataWidget } from "./MetadataWidget";
 import {
-  commonMetadataWidgetPlay,
   DefinedByAlsoAppearsInWidgetsArgs,
   DefiningOntologyUnavailableArgs,
   HiddenTabsArgs,
@@ -156,6 +156,10 @@ const meta: Meta<typeof MetadataWidget> = {
     termDepictionTab: { table: { category: "Tabs" } },
     entityInfoTab: { table: { category: "Tabs" } },
     entityRelationTab: { table: { category: "Tabs" } },
+    tabNames: {
+      ...tabNamesArgType.tabNames,
+      table: { ...tabNamesArgType.tabNames.table, category: "Tabs" },
+    },
     // Other
     useLegacy: { ...useLegacyArgType.useLegacy, table: { category: "Other" } },
     parameter: { ...parameterArgType.parameter, table: { category: "Other" } },
@@ -216,50 +220,41 @@ type Story = StoryObj<typeof meta>;
 export const MetadataWidget1: Story = {
   name: "Metadata Widget",
   args: { ...MetadataWidget1Args, className: "ts4nfdi-metadata-style" },
-  play: commonMetadataWidgetPlay,
 };
 
 export const OLS3: Story = {
   name: "OLS3",
   args: OLS3Args,
-  play: commonMetadataWidgetPlay,
 };
 
 export const OLS4V1: Story = {
   name: "OLS4 V1",
   args: OLS4V1Args,
-  play: commonMetadataWidgetPlay,
 };
 
 export const OLS4V2: Story = {
   name: "OLS4 V2",
   args: OLS4V2Args,
-  play: commonMetadataWidgetPlay,
 };
 
 export const SelectingDefiningOntology: Story = {
   args: SelectingDefiningOntologyArgs,
-  play: commonMetadataWidgetPlay,
 };
 
 export const DefiningOntologyUnavailable: Story = {
   args: DefiningOntologyUnavailableArgs,
-  play: commonMetadataWidgetPlay,
 };
 
 export const DefinedByAlsoAppearsInWidgets: Story = {
   args: DefinedByAlsoAppearsInWidgetsArgs,
-  play: commonMetadataWidgetPlay,
 };
 
 export const HiddenTabs: Story = {
   args: HiddenTabsArgs,
-  play: commonMetadataWidgetPlay,
 };
 
 export const TermAsLink: Story = {
   args: TermAsLinkArgs,
-  play: commonMetadataWidgetPlay,
 };
 
 export const ShowComparisonInputField: Story = {
@@ -268,5 +263,4 @@ export const ShowComparisonInputField: Story = {
     ...ShowComparisonInputFieldArgs,
     className: "ts4nfdi-metadata-style",
   },
-  play: commonMetadataWidgetPlay,
 };

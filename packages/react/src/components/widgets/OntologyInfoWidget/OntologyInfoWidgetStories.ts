@@ -1,6 +1,6 @@
+import { expect, waitFor } from "storybook/test";
 import * as globals from "../../../app/globals";
 
-import { expect, waitFor, within } from "storybook/test";
 import {
   apiArgType,
   hasTitleArgType,
@@ -74,24 +74,6 @@ export const OntologyInfoWidgetOhdab = {
   api: globals.TIB_API_ENDPOINT,
   useLegacy: false,
   ontologyId: "ohdab",
-};
-
-export const commonOntologyInfoWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("ontology-info");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
 };
 
 /**

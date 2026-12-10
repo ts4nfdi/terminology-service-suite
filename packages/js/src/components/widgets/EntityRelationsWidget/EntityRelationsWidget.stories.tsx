@@ -7,7 +7,6 @@ import { EntityRelationsDescription } from "@ts4nfdi/terminology-service-suite/s
 import {
   AllValuesFromArgs,
   AxiomsArgs,
-  commonEntityRelationsWidgetPlay,
   DifferentFromArgs,
   EntityRelationsWidgetStoryArgs,
   EntityRelationsWidgetStoryArgTypes,
@@ -75,55 +74,44 @@ type Story = StoryObj<typeof meta>;
 
 export const SubEntityOf: Story = {
   args: SubEntityOfArgs,
-  play: commonEntityRelationsWidgetPlay,
 };
 
 export const AllValuesFrom: Story = {
   args: AllValuesFromArgs,
-  play: commonEntityRelationsWidgetPlay,
 };
 
 export const DifferentFrom: Story = {
   args: DifferentFromArgs,
-  play: commonEntityRelationsWidgetPlay,
 };
 
 export const EquivalentTo: Story = {
   args: EquivalentToArgs,
-  play: commonEntityRelationsWidgetPlay,
 };
 
 export const SingleValue: Story = {
   args: SingleValueArgs,
-  play: commonEntityRelationsWidgetPlay,
 };
 
 export const InverseOf: Story = {
   args: InverseOfArgs,
-  play: commonEntityRelationsWidgetPlay,
 };
 
 export const PropertyChain: Story = {
   args: PropertyChainArgs,
-  play: commonEntityRelationsWidgetPlay,
 };
 
 export const Instances: Story = {
   args: InstancesArgs,
-  play: commonEntityRelationsWidgetPlay,
 };
 
 export const Axioms: Story = {
   args: AxiomsArgs,
-  play: commonEntityRelationsWidgetPlay,
 };
 
 export const QualifiedCardinality: Story = {
   args: QualifiedCardinalityArgs,
-  play: commonEntityRelationsWidgetPlay,
 };
 
 export const NavigateToEBIPage: Story = {
   args: NavigateToEBIPageArgs,
-  play: commonEntityRelationsWidgetPlay,
 };

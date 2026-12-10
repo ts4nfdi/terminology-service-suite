@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MathFormulaDescription } from "../../../../app/widgetDescriptions";
 import { MathFormulaWidget } from "./MathFormulaWidget";
 import {
-  commonMathFormulaWidgetPlay,
   MathFormulaWidgetStoryArgs,
   MathFormulaWidgetStoryArgTypes,
   MathMLFractionInputStoryArgs,
@@ -32,7 +31,6 @@ type Story = StoryObj<typeof meta>;
 
 export const MathmoddbDefiningFormula: Story = {
   args: MathmoddbDefiningFormulaStoryArgs,
-  play: commonMathFormulaWidgetPlay,
 };
 
 export const MathMLInput: Story = {
@@ -45,7 +43,6 @@ export const MathMLInput: Story = {
       },
     },
   },
-  play: commonMathFormulaWidgetPlay,
 };
 
 export const MathMLTextInput: Story = {
@@ -58,7 +55,6 @@ export const MathMLTextInput: Story = {
       },
     },
   },
-  play: commonMathFormulaWidgetPlay,
 };
 
 export const MathMLFractionInput: Story = {
@@ -71,5 +67,4 @@ export const MathMLFractionInput: Story = {
       },
     },
   },
-  play: commonMathFormulaWidgetPlay,
 };

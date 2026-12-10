@@ -1168,3 +1168,54 @@ export const showApiRequestButton: ArgTypes = {
     },
   },
 };
+
+export const showEntityLinkIconArgType: ArgTypes = {
+  showEntityLinkIcon: {
+    required: false,
+    description:
+      "If true, shows a link icon (pointing to the entity IRI) instead of the info icon in the suggestion list.",
+    table: {
+      defaultValue: { summary: "false" },
+      type: { summary: "boolean" },
+    },
+  },
+};
+
+export const showTypeDotArgType: ArgTypes = {
+  showTypeDot: {
+    required: false,
+    description:
+      "If true, shows the colored dot indicating the entity type in the suggestion list.",
+    table: {
+      defaultValue: { summary: "true" },
+      type: { summary: "boolean" },
+    },
+  },
+};
+
+export const tabNamesArgType: ArgTypes = {
+  tabNames: {
+    required: false,
+    control: "object",
+    description:
+      "Custom tab names, keyed by tab id. Tabs not listed keep their default name. " +
+      "A value can be a string or a function receiving `{ ontologyId, iri, entityType }`.<br><br>" +
+      "**Available keys (default name):**<br>" +
+      "`synonyms` (Alternative Names)<br>" +
+      "`hierarchy` (Hierarchy)<br>" +
+      "`crossref` (Cross References)<br>" +
+      "`ontology` (About {ONTOLOGY_ID})<br>" +
+      "`graphview` (Graph View)<br>" +
+      "`depiction` (Depiction)<br>" +
+      "`entityinfo` (Entity Info)<br>" +
+      "`entityrelations` (Entity Relations)<br><br>" +
+      'Example: `{ synonyms: "Synonyms", ontology: ({ ontologyId }) => "Info: " + ontologyId }`',
+    table: {
+      defaultValue: { summary: "-" },
+      type: {
+        summary:
+          "Partial<Record<TabId, string | ((context: TabNameContext) => string)>>",
+      },
+    },
+  },
+};

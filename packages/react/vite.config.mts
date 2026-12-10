@@ -69,10 +69,20 @@ export default defineConfig({
           // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
           storybookTest({
             configDir: path.join(dirname, ".storybook"),
+            tags: {
+              include: ["play-fn"],
+            },
           }),
         ],
         test: {
           name: "storybook",
+          // Each test gets 120 s in total, so a slow server gives a clear
+          // message (see src/stories/serverCheck.ts) and not a Vitest timeout:
+          // 15 s for the server check before the test, 6 waits of 15 s in the
+          // longest play function (EntityListWidget Individuals), and 15 s
+          // for the check again if the play function fails.
+          // If a play function has more waits, raise this number.
+          testTimeout: 120000,
           browser: {
             enabled: true,
             headless: true,

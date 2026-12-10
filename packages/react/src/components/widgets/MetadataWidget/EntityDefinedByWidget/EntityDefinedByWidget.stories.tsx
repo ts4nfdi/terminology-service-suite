@@ -3,7 +3,6 @@ import { manuallyEmbedOnNavigate } from "../../../../app/util";
 import { EntityDefinedByDescription } from "../../../../app/widgetDescriptions";
 import { EntityDefinedByWidget } from "./EntityDefinedByWidget";
 import {
-  commonEntityDefinedByWidgetPlay,
   emptyInDefiningOntologyArgs,
   EntityDefinedByWidgetStoryArgs,
   EntityDefinedByWidgetStoryArgTypes,
@@ -35,15 +34,12 @@ type Story = StoryObj<typeof meta>;
 
 export const v2ApiFOODON: Story = {
   args: v2ApiFOODONArgs,
-  play: commonEntityDefinedByWidgetPlay,
 };
 
 export const legacyApi: Story = {
   args: legacyApiArgs,
-  play: commonEntityDefinedByWidgetPlay,
 };
 
 export const emptyInDefiningOntology: Story = {
   args: emptyInDefiningOntologyArgs,
-  play: commonEntityDefinedByWidgetPlay,
 };

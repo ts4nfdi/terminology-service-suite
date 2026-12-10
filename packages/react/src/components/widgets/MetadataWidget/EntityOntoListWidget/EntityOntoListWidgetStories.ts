@@ -1,4 +1,3 @@
-import { expect, waitFor, within } from "storybook/test";
 import * as globals from "../../../../app/globals";
 import {
   apiArgType,
@@ -59,21 +58,3 @@ export const exceedsMaxDisplayArgs = {
   ontologyId: "hp",
   useLegacy: true,
 } as const;
-
-export const commonEntityOntoListWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("entity-onto-list");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
-};

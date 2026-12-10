@@ -5,7 +5,6 @@ import {
 } from "@ts4nfdi/terminology-service-suite/src";
 import { DataContentDescription } from "@ts4nfdi/terminology-service-suite/src/app/widgetDescriptions";
 import {
-  commonDataContentWidgetPlay,
   DataContentCollectionWithoutPropertiesArgs,
   DataContentFAIRagroCollectionArgs,
   DataContentWidgetStoryArgs,
@@ -62,23 +61,19 @@ type Story = StoryObj<typeof meta>;
 export const NFDI4HealthDataContentWidget: Story = {
   name: "SemLookP NFDI4Health",
   args: NFDI4HealthDataContentWidgetArgs,
-  play: commonDataContentWidgetPlay,
 };
 
 export const ErrorDataContentWidget: Story = {
   name: "Wrong API URL",
   args: ErrorDataContentWidgetArgs,
-  play: commonDataContentWidgetPlay,
 };
 
 export const DataContentFAIRagroCollection: Story = {
   name: "FAIRagro Collection",
   args: DataContentFAIRagroCollectionArgs,
-  play: commonDataContentWidgetPlay,
 };
 
 export const DataContentCollectionWithoutProperties: Story = {
   name: "Collection without properties",
   args: DataContentCollectionWithoutPropertiesArgs,
-  play: commonDataContentWidgetPlay,
 };

@@ -80,6 +80,7 @@ function createModelObjectWithEntityTypeWithUseLegacy(
     case "term":
     case "skos:Concept":
     case "http://www.w3.org/2004/02/skos/core#Concept":
+    case "http://www.w3.org/2002/07/owl#Class":
     case "class": // allow BOTH, even if it should actually be "term"
       return useLegacy
         ? new OLS3Class(
@@ -105,6 +106,7 @@ function createModelObjectWithEntityTypeWithUseLegacy(
           );
 
     case "individual":
+    case "http://www.w3.org/2002/07/owl#NamedIndividual":
       return useLegacy
         ? new OLS3Individual(
             getPreferredOntologyJSON(

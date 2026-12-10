@@ -12,6 +12,7 @@ import {
   InitialSearchQueryArgs,
   SubtreeDirectAndIndirectSubtypesArgs,
   SubtreeDirectSubtypesArgs,
+  TeSSArgs,
   TibDataPlantArgs,
   TibNFDI4CHEMArgs,
   WithCustomValueArgs,
@@ -23,7 +24,6 @@ import {
   WithLongFormArgs,
   WithMultipleValuesArgs,
   WithPreselectedMultipleValuesOLS4Args,
-  WithPreselectedValueAndUnresolvedIriOLS3Args,
   WithPreselectedValueOLS4v2Args,
 } from "@ts4nfdi/terminology-service-suite/src/components/widgets/AutocompleteWidget/AutocompleteWidgetStories";
 import "./index";
@@ -76,7 +76,9 @@ const meta = {
         className: "${args.className}",
         initialSearchQuery: "${args.initialSearchQuery}",
         onNavigateToOntology:${args.onNavigateToOntology},
-        useLegacy:${args.useLegacy}
+        useLegacy:${args.useLegacy},
+        showEntityLinkIcon:${args.showEntityLinkIcon},
+        showTypeDot:${args.showTypeDot}
     },
     document.querySelector('#autocomplete_widget_container_${num}')
   )
@@ -101,10 +103,6 @@ export const WithDefaultsCompact: Story = {
 
 export const WithPreselectedValueOLS4v2: Story = {
   args: WithPreselectedValueOLS4v2Args,
-};
-
-export const WithPreselectedValueAndUnresolvedIriOLS3: Story = {
-  args: WithPreselectedValueAndUnresolvedIriOLS3Args,
 };
 
 export const WithPreselectedMultipleValuesOLS4: Story = {
@@ -161,4 +159,9 @@ export const SubtreeDirectAndIndirectSubtypes: Story = {
 
 export const InitialSearchQuery: Story = {
   args: InitialSearchQueryArgs,
+};
+
+export const TeSS: Story = {
+  name: "TeSS",
+  args: TeSSArgs,
 };

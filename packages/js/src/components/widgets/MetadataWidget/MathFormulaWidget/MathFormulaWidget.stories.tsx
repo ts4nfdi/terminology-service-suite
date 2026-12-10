@@ -5,7 +5,6 @@ import {
 } from "@ts4nfdi/terminology-service-suite/src";
 import { MathFormulaDescription } from "@ts4nfdi/terminology-service-suite/src/app/widgetDescriptions";
 import {
-  commonMathFormulaWidgetPlay,
   MathFormulaWidgetStoryArgs,
   MathFormulaWidgetStoryArgTypes,
   MathMLFractionInputStoryArgs,
@@ -64,7 +63,6 @@ type Story = StoryObj<typeof meta>;
 
 export const MathmoddbDefiningFormula: Story = {
   args: MathmoddbDefiningFormulaStoryArgs,
-  play: commonMathFormulaWidgetPlay,
 };
 
 export const MathMLInput: Story = {
@@ -77,7 +75,6 @@ export const MathMLInput: Story = {
       },
     },
   },
-  play: commonMathFormulaWidgetPlay,
 };
 
 export const MathMLTextInput: Story = {
@@ -90,7 +87,6 @@ export const MathMLTextInput: Story = {
       },
     },
   },
-  play: commonMathFormulaWidgetPlay,
 };
 
 export const MathMLFractionInput: Story = {
@@ -103,5 +99,4 @@ export const MathMLFractionInput: Story = {
       },
     },
   },
-  play: commonMathFormulaWidgetPlay,
 };

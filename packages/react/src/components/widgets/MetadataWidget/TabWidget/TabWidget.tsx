@@ -107,6 +107,7 @@ function WrappedTabWidget(props: TabWidgetProps): React.JSX.Element {
           hierarchyTab={props.hierarchyTab}
           crossRefTab={props.crossRefTab}
           terminologyInfoTab={props.terminologyInfoTab}
+          tabNames={props.tabNames}
           onNavigateToEntity={props.onNavigateToEntity}
           onNavigateToOntology={props.onNavigateToOntology}
           onNavigateToDisambiguate={props.onNavigateToDisambiguate}
