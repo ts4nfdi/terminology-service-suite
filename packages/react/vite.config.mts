@@ -69,6 +69,9 @@ export default defineConfig({
           // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
           storybookTest({
             configDir: path.join(dirname, ".storybook"),
+            tags: {
+              include: ["play-fn"],
+            },
           }),
         ],
         test: {

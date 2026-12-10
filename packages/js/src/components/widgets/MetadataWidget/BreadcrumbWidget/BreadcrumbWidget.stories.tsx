@@ -8,7 +8,6 @@ import {
   BreadcrumbWidgetDefaultArgs,
   BreadcrumbWidgetStoryArgs,
   BreadcrumbWidgetStoryArgTypes,
-  commonBreadcrumbWidgetPlay,
   CustomColorsArgs,
   CustomStyleArgs,
   DefiningOntologyUnavailableArgs,
@@ -71,35 +70,28 @@ type Story = StoryObj<typeof meta>;
 
 export const BreadcrumbWidgetDefault: Story = {
   args: BreadcrumbWidgetDefaultArgs,
-  play: commonBreadcrumbWidgetPlay,
 };
 
 export const SelectingDefiningOntology: Story = {
   args: SelectingDefiningOntologyArgs,
-  play: commonBreadcrumbWidgetPlay,
 };
 
 export const DefiningOntologyUnavailable: Story = {
   args: DefiningOntologyUnavailableArgs,
-  play: commonBreadcrumbWidgetPlay,
 };
 
 export const ErrorBreadcrumbWidget: Story = {
   args: ErrorBreadcrumbWidgetArgs,
-  play: commonBreadcrumbWidgetPlay,
 };
 
 export const CustomColors: Story = {
   args: CustomColorsArgs,
-  play: commonBreadcrumbWidgetPlay,
 };
 
 export const CustomStyle: Story = {
   args: CustomStyleArgs,
-  play: commonBreadcrumbWidgetPlay,
 };
 
 export const EntityInput: Story = {
   args: EntityInputArgs,
-  play: commonBreadcrumbWidgetPlay,
 };

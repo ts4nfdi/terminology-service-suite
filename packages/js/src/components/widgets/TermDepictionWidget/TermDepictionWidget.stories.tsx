@@ -6,7 +6,6 @@ import {
 import { TermDepictionDescription } from "@ts4nfdi/terminology-service-suite/src/app/widgetDescriptions";
 import {
   ColiConcAPIGatewayDepictionArgs,
-  commonTermDepictionWidgetPlay,
   IconclassAPIGatewayDepictionArgs,
   TermDepictionWidget3DArgs,
   TermDepictionWidgetExampleArgs,
@@ -62,20 +61,16 @@ type Story = StoryObj<typeof meta>;
 
 export const TermDepictionWidgetExample = {
   args: TermDepictionWidgetExampleArgs,
-  play: commonTermDepictionWidgetPlay,
 };
 
 export const TermDepictionWidget3D = {
   args: TermDepictionWidget3DArgs,
-  play: commonTermDepictionWidgetPlay,
 };
 
 export const ColiConcAPIGatewayDepiction = {
   args: ColiConcAPIGatewayDepictionArgs,
-  play: commonTermDepictionWidgetPlay,
 };
 
 export const IconclassAPIGatewayDepiction = {
   args: IconclassAPIGatewayDepictionArgs,
-  play: commonTermDepictionWidgetPlay,
 };

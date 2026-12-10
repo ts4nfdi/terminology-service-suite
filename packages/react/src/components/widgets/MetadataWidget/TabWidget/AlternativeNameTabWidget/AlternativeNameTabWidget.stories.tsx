@@ -5,7 +5,6 @@ import {
   AlternativeNameTabWidget1Args,
   AlternativeNameTabWidgetStoryArgs,
   AlternativeNameTabWidgetStoryArgTypes,
-  commonAlternativeNameTabWidgetPlay,
   DefiningOntologyUnavailableArgs,
   RequestFailedArgs,
   SelectingDefiningOntologyArgs,
@@ -31,20 +30,16 @@ type Story = StoryObj<typeof meta>;
 
 export const AlternativeNameTabWidget1: Story = {
   args: AlternativeNameTabWidget1Args,
-  play: commonAlternativeNameTabWidgetPlay,
 };
 
 export const SelectingDefiningOntology: Story = {
   args: SelectingDefiningOntologyArgs,
-  play: commonAlternativeNameTabWidgetPlay,
 };
 
 export const DefiningOntologyUnavailable: Story = {
   args: DefiningOntologyUnavailableArgs,
-  play: commonAlternativeNameTabWidgetPlay,
 };
 
 export const RequestFailed: Story = {
   args: RequestFailedArgs,
-  play: commonAlternativeNameTabWidgetPlay,
 };

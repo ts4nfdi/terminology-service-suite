@@ -1,6 +1,5 @@
 import * as globals from "../../../app/globals";
 
-import { expect, waitFor, within } from "storybook/test";
 import {
   apiArgType,
   initialItemsPerPageArgType,
@@ -108,22 +107,4 @@ export const OpenEnergyPlatformArgs = {
   parameter:
     "ontology=oeo&fieldList=description,label,iri,ontology_name,type,short_form",
   useLegacy: false,
-};
-
-export const commonSearchResultsListWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("search-result");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
 };

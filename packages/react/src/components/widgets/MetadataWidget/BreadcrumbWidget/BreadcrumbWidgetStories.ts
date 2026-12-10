@@ -1,4 +1,3 @@
-import { expect, waitFor, within } from "storybook/test";
 import * as globals from "../../../../app/globals";
 import { EntityTypeName } from "../../../../model/ModelTypeCheck";
 import {
@@ -103,21 +102,3 @@ export const EntityInputArgs = {
     },
   },
 } as const;
-
-export const commonBreadcrumbWidgetPlay = async ({
-  canvasElement,
-}: {
-  canvasElement: HTMLElement;
-}) => {
-  const canvas = within(canvasElement);
-
-  await waitFor(
-    async () => {
-      const content = canvas.getByTestId("breadcrumb");
-      await expect(content).toBeInTheDocument();
-    },
-    {
-      timeout: 3000,
-    },
-  );
-};

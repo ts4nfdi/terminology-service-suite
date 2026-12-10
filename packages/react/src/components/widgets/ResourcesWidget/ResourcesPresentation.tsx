@@ -31,8 +31,26 @@ function ResourcesPresentation(
     useLegacy,
     actions,
     className,
+    initialEntriesPerPage,
+    pageSizeOptions,
+    initialSortField,
+    initialSortDir,
     ...rest
   } = props;
+
+  const pagination = {
+    initialPageSize: initialEntriesPerPage,
+    pageSizeOptions: pageSizeOptions,
+  };
+
+  const sorting = initialSortField
+    ? {
+        sort: {
+          field: initialSortField,
+          direction: initialSortDir ?? ("asc" as const),
+        },
+      }
+    : true;
 
   const [itemIdToExpandedRowMap, setItemIdToExpandedRowMap] = useState<
     Record<string, ReactNode>
@@ -63,13 +81,13 @@ function ResourcesPresentation(
         ) : (
           <></>
         ),
-      width: "7%",
+      width: "80px",
       sortable: false,
     },
     {
       name: "Resource Name",
       field: "config.title",
-      width: "15%",
+      width: "14em",
       sortable: true,
     },
     {
@@ -90,7 +108,7 @@ function ResourcesPresentation(
         </EuiLink>
       ),
 
-      width: "10%",
+      width: "9em",
       sortable: true,
     },
     {
@@ -105,12 +123,12 @@ function ResourcesPresentation(
     {
       name: "Version",
       field: "config.version",
-      width: "7%",
+      width: "7em",
     },
     {
       name: "Loaded on",
       field: "loaded",
-      width: "8%",
+      width: "8em",
       dataType: "date" as const,
       sortable: true,
     },
@@ -119,7 +137,7 @@ function ResourcesPresentation(
       field: "numberOfTerms",
       render: (value?: number) =>
         Number.isFinite(value) ? <>{value!.toLocaleString()}</> : <></>,
-      width: "7%",
+      width: "7em",
       sortable: true,
     },
     {
@@ -127,7 +145,7 @@ function ResourcesPresentation(
       field: "numberOfProperties",
       render: (value?: number) =>
         Number.isFinite(value) ? <>{value!.toLocaleString()}</> : <></>,
-      width: "7%",
+      width: "7em",
       sortable: true,
     },
     {
@@ -135,11 +153,11 @@ function ResourcesPresentation(
       field: "numberOfIndividuals",
       render: (value?: number) =>
         Number.isFinite(value) ? <>{value!.toLocaleString()}</> : <></>,
-      width: "7%",
+      width: "7em",
       sortable: true,
     },
     {
-      width: "2%",
+      width: "40px",
       actions: [
         ...(actions || []),
         {
@@ -308,8 +326,8 @@ function ResourcesPresentation(
           <EuiInMemoryTable
             columns={columnsWithExpandingRowToggle}
             items={filteredOntos}
-            pagination={true}
-            sorting={true}
+            pagination={pagination}
+            sorting={sorting}
             search={search}
             itemIdToExpandedRowMap={itemIdToExpandedRowMap}
             itemId={"ontologyId"}
@@ -321,8 +339,8 @@ function ResourcesPresentation(
         <EuiInMemoryTable
           columns={columnsWithExpandingRowToggle}
           items={filteredOntos}
-          pagination={true}
-          sorting={true}
+          pagination={pagination}
+          sorting={sorting}
           search={search}
           loading
           {...rest}
@@ -332,8 +350,8 @@ function ResourcesPresentation(
         <EuiInMemoryTable
           columns={columns}
           items={filteredOntos}
-          pagination={true}
-          sorting={true}
+          pagination={pagination}
+          sorting={sorting}
           search={search}
           {...rest}
           /*

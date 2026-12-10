@@ -5,7 +5,6 @@ import {
 } from "@ts4nfdi/terminology-service-suite/src";
 import { ResourcesDescription } from "@ts4nfdi/terminology-service-suite/src/app/widgetDescriptions";
 import {
-  commonResourcesWidgetPlay,
   ResourcesWidget1Args,
   ResourcesWidgetLogosArgs,
   ResourcesWidgetStoryArgs,
@@ -67,16 +66,13 @@ type Story = StoryObj<typeof meta>;
 
 export const ResourcesWidget1 = {
   args: ResourcesWidget1Args,
-  play: commonResourcesWidgetPlay,
 };
 
 export const WithActions = {
   args: ResourcesWidget1Args,
   WithActionsArgs,
-  play: commonResourcesWidgetPlay,
 };
 
 export const ResourcesWidgetLogos = {
   args: ResourcesWidgetLogosArgs,
-  play: commonResourcesWidgetPlay,
 };

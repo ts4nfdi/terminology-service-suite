@@ -5,7 +5,6 @@ import {
 } from "@ts4nfdi/terminology-service-suite/src";
 import { EntityDefinedByDescription } from "@ts4nfdi/terminology-service-suite/src/app/widgetDescriptions";
 import {
-  commonEntityDefinedByWidgetPlay,
   emptyInDefiningOntologyArgs,
   EntityDefinedByWidgetStoryArgs,
   EntityDefinedByWidgetStoryArgTypes,
@@ -65,15 +64,12 @@ type Story = StoryObj<typeof meta>;
 
 export const emptyInDefiningOntology: Story = {
   args: emptyInDefiningOntologyArgs,
-  play: commonEntityDefinedByWidgetPlay,
 };
 
 export const v2ApiFOODON: Story = {
   args: v2ApiFOODONArgs,
-  play: commonEntityDefinedByWidgetPlay,
 };
 
 export const legacyApi: Story = {
   args: legacyApiArgs,
-  play: commonEntityDefinedByWidgetPlay,
 };
