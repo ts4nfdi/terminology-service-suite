@@ -5,6 +5,9 @@ import {
 } from "@ts4nfdi/terminology-service-suite/src";
 import { GraphViewDescription } from "@ts4nfdi/terminology-service-suite/src/app/widgetDescriptions";
 import {
+  AgroPortalComparisonArgs,
+  BioPortalGraphArgs,
+  BiodivPortalComplexComparisonArgs,
   ChebiCaffeineHierarchyArgs,
   ChebiCaffeineHierarchyWithComparisonArgs,
   ChebiIonAndIonRadicalWithComparisonArgs,
@@ -50,11 +53,13 @@ window['ts4nfdiWidgets'].createGraphView(
     {
         iri:"${args.iri}",
         ontologyId:"${args.ontologyId}",
-        api:"${args.api}",                
+        api:"${args.api}",
+        backendType: ${JSON.stringify(args.backendType)},
+        apiKey: ${JSON.stringify(args.apiKey)},
         rootWalk: ${args.rootWalk},
         className:${args.className},
         hierarchy: ${args.hierarchy},
-        targetIri: "${args.targetIri}",
+        targetIri: ${JSON.stringify(args.targetIri)},
         onNodeClick: ${args.onNodeClick},
         edgeLabel: ${JSON.stringify(args.edgeLabel)},
         parameter: "${args.parameter}",
@@ -165,4 +170,24 @@ export const GraphWithGermanLabelWithComparison: Story = {
       disable: true,
     },
   },
+};
+
+export const OntoPortal: Story = {
+  name: "BioPortal Hierarchy",
+  args: BioPortalGraphArgs,
+};
+
+export const BiodivPortalHierarchy: Story = {
+  name: "BiodivPortal Hierarchy",
+  args: { ...BioPortalGraphArgs, rootWalk: true, hierarchy: true },
+};
+
+export const AgroPortalComplexComparison: Story = {
+  name: "AgroPortal Comparison",
+  args: AgroPortalComparisonArgs,
+};
+
+export const BiodivPortalComplexComparison: Story = {
+  name: "BiodivPortal Complex Comparison",
+  args: BiodivPortalComplexComparisonArgs,
 };
