@@ -14,3 +14,7 @@ export declare const ChebiCaffeineHierarchyWithComparison: Story;
 export declare const ChebiIonAndIonRadicalWithComparison: Story;
 export declare const GraphWithGermanLabel: Story;
 export declare const GraphWithGermanLabelWithComparison: Story;
+export declare const OntoPortal: Story;
+export declare const BiodivPortalHierarchy: Story;
+export declare const AgroPortalComplexComparison: Story;
+export declare const BiodivPortalComplexComparison: Story;

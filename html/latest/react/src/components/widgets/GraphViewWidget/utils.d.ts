@@ -1,6 +1,3 @@
-import { JSTreeNode } from '../../../utils/olsApiTypes';
+import { GraphRequest } from './GraphModel';
 import { GraphFetchData, GraphFetchFunctionInput } from './types';
-export declare function fetchRootWalkModeData(props: GraphFetchFunctionInput): Promise<GraphFetchData>;
-export declare function fetchHierarchyModeData(props: GraphFetchFunctionInput): Promise<GraphFetchData>;
-export declare function fetchNormalModeData(props: GraphFetchFunctionInput): Promise<GraphFetchData>;
-export declare function convertFlatListToTreeStructure(listOfJsTreeNodes: JSTreeNode[]): JSTreeNode[];
+export declare function fetchGraphData(props: GraphFetchFunctionInput, mode: GraphRequest["mode"]): Promise<GraphFetchData>;
