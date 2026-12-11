@@ -1,3 +1,4 @@
+import type { DescriptionPresentationProps } from "../../../../app";
 import * as globals from "../../../../app/globals";
 import { ThingTypeName } from "../../../../model/ModelTypeCheck";
 import {
@@ -63,3 +64,12 @@ export const ErrorFetchingDataArgs = {
   thingType: "term",
   parameter: "",
 } as const;
+
+/**
+ * Props for the Loading state story. It shows the presentation of the widget
+ * directly, so the state does not depend on a server.
+ */
+export const DescriptionLoadingProps: DescriptionPresentationProps = {
+  description: "",
+  isLoading: true,
+};
