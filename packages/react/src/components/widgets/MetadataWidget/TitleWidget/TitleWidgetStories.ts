@@ -1,3 +1,4 @@
+import type { TitlePresentationProps } from "../../../../app";
 import * as globals from "../../../../app/globals";
 import {
   apiArgType,
@@ -129,3 +130,11 @@ export const OntologyTitleCustomLinkArgs = {
   thingType: "ontology",
   href: "/",
 } as const;
+
+/**
+ * Props for the Loading state story. It shows the presentation of the widget
+ * directly, so the state does not depend on a server.
+ */
+export const TitleLoadingProps: TitlePresentationProps = {
+  isLoading: true,
+};
