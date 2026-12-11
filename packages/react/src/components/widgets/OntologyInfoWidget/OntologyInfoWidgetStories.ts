@@ -1,4 +1,5 @@
 import { expect, waitFor } from "storybook/test";
+import type { OntologyInfoPresentationProps } from "../../../app";
 import * as globals from "../../../app/globals";
 
 import {
@@ -100,4 +101,22 @@ export const ontologyInfoLinksPlay = async ({
   if (versionIri) {
     await expect(versionIri).toHaveClass("clickable");
   }
+};
+
+/**
+ * Props for the state stories (Loading and Error). They show the presentation
+ * of the widget directly, so the state does not depend on a server.
+ */
+const ontologyInfoStateProps: OntologyInfoPresentationProps = {};
+
+/** The widget while the data is loading. */
+export const OntologyInfoLoadingProps: OntologyInfoPresentationProps = {
+  ...ontologyInfoStateProps,
+  isLoading: true,
+};
+
+/** The widget after the request to the server failed. */
+export const OntologyInfoErrorProps: OntologyInfoPresentationProps = {
+  ...ontologyInfoStateProps,
+  error: new Error("Request failed"),
 };

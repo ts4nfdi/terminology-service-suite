@@ -1,5 +1,6 @@
 import { EuiButton, EuiButtonIcon } from "@elastic/eui";
 import { Action } from "@elastic/eui/src/components/basic_table/action_types";
+import type { ResourcesPresentationProps } from "../../../app";
 import { OlsResource } from "../../../app/";
 import * as globals from "../../../app/globals";
 import {
@@ -96,4 +97,24 @@ export const FAIRagroCollectionArgs = {
   api: globals.GATEWAY_API_OLS_ENDPOINT,
   useLegacy: false,
   parameter: "collectionId=ff5491d1-d0a9-481e-ac90-0fad065fa097",
+};
+
+/**
+ * Props for the state stories (Loading and Error). They show the presentation
+ * of the widget directly, so the state does not depend on a server.
+ */
+const resourcesStateProps: ResourcesPresentationProps = {
+  resources: [],
+};
+
+/** The widget while the data is loading. */
+export const ResourcesLoadingProps: ResourcesPresentationProps = {
+  ...resourcesStateProps,
+  isLoading: true,
+};
+
+/** The widget after the request to the server failed. */
+export const ResourcesErrorProps: ResourcesPresentationProps = {
+  ...resourcesStateProps,
+  isError: true,
 };
