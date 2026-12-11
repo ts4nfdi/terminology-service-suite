@@ -2,9 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { TermDepictionDescription } from "../../../app/widgetDescriptions";
 import { TermDepictionWidget } from "./TermDepictionWidget";
 import {
-  ColiConcAPIGatewayDepictionArgs,
-  IconclassAPIGatewayDepictionArgs,
-  TermDepictionWidget3DArgs,
   TermDepictionWidgetExampleArgs,
   TermDepictionWidgetStoryArgs,
   TermDepictionWidgetStoryArgTypes,
@@ -31,16 +28,4 @@ type Story = StoryObj<typeof meta>;
 
 export const TermDepictionWidgetExample: Story = {
   args: TermDepictionWidgetExampleArgs,
-};
-
-export const TermDepictionWidget3D: Story = {
-  args: TermDepictionWidget3DArgs,
-};
-
-export const ColiConcAPIGatewayDepiction: Story = {
-  args: ColiConcAPIGatewayDepictionArgs,
-};
-
-export const IconclassAPIGatewayDepiction: Story = {
-  args: IconclassAPIGatewayDepictionArgs,
 };

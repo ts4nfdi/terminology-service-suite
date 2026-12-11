@@ -5,9 +5,6 @@ import {
   IriWidget1Args,
   IriWidgetStoryArgs,
   IriWidgetStoryArgTypes,
-  withCopyButtonArgs,
-  withoutExternalIconArgs,
-  withUrlPrefixArgs,
 } from "./IriWidgetStories";
 
 const meta = {
@@ -31,16 +28,4 @@ type Story = StoryObj<typeof meta>;
 
 export const IriWidget1: Story = {
   args: IriWidget1Args,
-};
-
-export const withoutExternalIcon: Story = {
-  args: withoutExternalIconArgs,
-};
-
-export const withCopyButton: Story = {
-  args: withCopyButtonArgs,
-};
-
-export const withUrlPrefix: Story = {
-  args: withUrlPrefixArgs,
 };

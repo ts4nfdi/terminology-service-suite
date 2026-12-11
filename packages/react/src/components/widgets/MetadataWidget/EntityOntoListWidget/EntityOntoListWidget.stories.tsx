@@ -5,9 +5,6 @@ import { EntityOntoListWidget } from "./EntityOntoListWidget";
 import {
   EntityOntoListWidgetStoryArgs,
   EntityOntoListWidgetStoryArgTypes,
-  exceedsMaxDisplayArgs,
-  legacyApiArgs,
-  v2ApiFOODONArgs,
   v2ApiNCBITaxonArgs,
 } from "./EntityOntoListWidgetStories";
 
@@ -35,16 +32,4 @@ type Story = StoryObj<typeof meta>;
 
 export const v2ApiNCBITaxon: Story = {
   args: v2ApiNCBITaxonArgs,
-};
-
-export const v2ApiFOODON: Story = {
-  args: v2ApiFOODONArgs,
-};
-
-export const legacyApi: Story = {
-  args: legacyApiArgs,
-};
-
-export const exceedsMaxDisplay: Story = {
-  args: exceedsMaxDisplayArgs,
 };

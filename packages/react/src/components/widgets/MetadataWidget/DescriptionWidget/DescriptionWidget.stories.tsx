@@ -7,7 +7,6 @@ import {
   DescriptionWidgetStoryArgs,
   DescriptionWidgetStoryArgTypes,
   ErrorFetchingDataArgs,
-  SelectingDefiningOntologyArgs,
 } from "./DescriptionWidgetStories";
 
 const meta = {
@@ -31,10 +30,6 @@ type Story = StoryObj<typeof meta>;
 
 export const DescriptionWidget1: Story = {
   args: DescriptionWidget1Args,
-};
-
-export const SelectingDefiningOntology: Story = {
-  args: SelectingDefiningOntologyArgs,
 };
 
 export const DefiningOntologyUnavailable: Story = {

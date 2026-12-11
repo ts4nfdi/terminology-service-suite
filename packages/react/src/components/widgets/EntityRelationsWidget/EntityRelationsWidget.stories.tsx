@@ -3,18 +3,8 @@ import { manuallyEmbedOnNavigate } from "../../../app/util";
 import { EntityRelationsDescription } from "../../../app/widgetDescriptions";
 import { EntityRelationsWidget } from "./EntityRelationsWidget";
 import {
-  AllValuesFromArgs,
-  AxiomsArgs,
-  DifferentFromArgs,
   EntityRelationsWidgetStoryArgs,
   EntityRelationsWidgetStoryArgTypes,
-  EquivalentToArgs,
-  InstancesArgs,
-  InverseOfArgs,
-  NavigateToEBIPageArgs,
-  PropertyChainArgs,
-  QualifiedCardinalityArgs,
-  SingleValueArgs,
   SubEntityOfArgs,
 } from "./EntityRelationsWidgetStories";
 
@@ -42,44 +32,4 @@ type Story = StoryObj<typeof meta>;
 
 export const SubEntityOf: Story = {
   args: SubEntityOfArgs,
-};
-
-export const AllValuesFrom: Story = {
-  args: AllValuesFromArgs,
-};
-
-export const DifferentFrom: Story = {
-  args: DifferentFromArgs,
-};
-
-export const EquivalentTo: Story = {
-  args: EquivalentToArgs,
-};
-
-export const SingleValue: Story = {
-  args: SingleValueArgs,
-};
-
-export const InverseOf: Story = {
-  args: InverseOfArgs,
-};
-
-export const PropertyChain: Story = {
-  args: PropertyChainArgs,
-};
-
-export const Instances: Story = {
-  args: InstancesArgs,
-};
-
-export const Axioms: Story = {
-  args: AxiomsArgs,
-};
-
-export const QualifiedCardinality: Story = {
-  args: QualifiedCardinalityArgs,
-};
-
-export const NavigateToEBIPage: Story = {
-  args: NavigateToEBIPageArgs,
 };
