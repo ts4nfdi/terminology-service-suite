@@ -1,3 +1,4 @@
+import type { DataContentPresentationProps } from "../../../app";
 import * as globals from "../../../app/globals";
 
 import {
@@ -35,4 +36,12 @@ export const DataContentCollectionWithoutPropertiesArgs = {
   ...DataContentWidgetStoryArgs,
   collectionId:
     "https://w3id.org/ts4nfdi/collection/c2832af3-c7ac-4c95-ba5c-eb31d7cdf8db",
+};
+
+/**
+ * Props for the Loading state story. It shows the presentation of the widget
+ * directly, so the state does not depend on a server.
+ */
+export const DataContentLoadingProps: DataContentPresentationProps = {
+  isLoading: true,
 };
