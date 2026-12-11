@@ -42,7 +42,10 @@ import {
   useLegacyArgType,
 } from "../../../stories/storyArgs";
 import "../../../style/ts4nfdiStyles/ts4nfdiMetadataStyle.css";
-import { TeSSArgs } from "../MetadataWidget/MetadataWidgetStories";
+import {
+  OntoPortalArgs,
+  TeSSArgs,
+} from "../MetadataWidget/MetadataWidgetStories";
 import { MetadataWidget } from "./MetadataWidget";
 import {
   DefinedByAlsoAppearsInWidgetsArgs,
@@ -271,4 +274,9 @@ export const ShowComparisonInputField: Story = {
 export const TeSS: Story = {
   name: "TeSS",
   args: TeSSArgs,
+};
+
+export const OntoPortal: Story = {
+  name: "OntoPortal",
+  args: OntoPortalArgs,
 };

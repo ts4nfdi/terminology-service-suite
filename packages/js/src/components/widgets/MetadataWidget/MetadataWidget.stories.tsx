@@ -14,9 +14,11 @@ import {
   OLS3Args,
   OLS4V1Args,
   OLS4V2Args,
+  OntoPortalArgs,
   SelectingDefiningOntologyArgs,
   ShowComparisonInputFieldArgs,
   TermAsLinkArgs,
+  TeSSArgs,
 } from "@ts4nfdi/terminology-service-suite/src/components/widgets/MetadataWidget/MetadataWidgetStories";
 import { serializeTabNames } from "@ts4nfdi/terminology-service-suite/src/components/widgets/MetadataWidget/TabWidget/TabWidgetStories";
 import "../../../../../react/src/style/ts4nfdiStyles/ts4nfdiAutocompleteStyle.css";
@@ -147,4 +149,14 @@ export const ShowComparisonInputField: Story = {
     ...ShowComparisonInputFieldArgs,
     className: "ts4nfdi-metadata-style",
   },
+};
+
+export const TeSS: Story = {
+  name: "TeSS",
+  args: TeSSArgs,
+};
+
+export const OntoPortal: Story = {
+  name: "OntoPortal",
+  args: OntoPortalArgs,
 };

@@ -179,3 +179,12 @@ export const TeSSArgs = {
     entityrelations: "Relations",
   },
 } as const;
+
+export const OntoPortalArgs = {
+  api: globals.GATEWAY_API_OLS_ENDPOINT,
+  ontologyId: "edam",
+  iri: "http://edamontology.org/topic_2229",
+  useLegacy: false,
+  parameter:
+    "collectionId=https://w3id.org/ts4nfdi/collection/4f7df6cc-a6b2-45b7-a15e-7e8a577d70c2",
+} as const;
