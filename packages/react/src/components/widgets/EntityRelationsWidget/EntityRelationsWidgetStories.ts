@@ -1,3 +1,4 @@
+import type { EntityRelationsPresentationProps } from "../../../app";
 import * as globals from "../../../app/globals";
 import {
   apiArgType,
@@ -117,3 +118,21 @@ export const NavigateToEBIPageArgs = {
   onNavigateToOntology: "Navigate to EBI page",
   onNavigateToDisambiguate: "Navigate to EBI page",
 } as const;
+
+/**
+ * Props for the state stories (Loading and Error). They show the presentation
+ * of the widget directly, so the state does not depend on a server.
+ */
+const entityRelationsStateProps: EntityRelationsPresentationProps = {};
+
+/** The widget while the data is loading. */
+export const EntityRelationsLoadingProps: EntityRelationsPresentationProps = {
+  ...entityRelationsStateProps,
+  isLoading: true,
+};
+
+/** The widget after the request to the server failed. */
+export const EntityRelationsErrorProps: EntityRelationsPresentationProps = {
+  ...entityRelationsStateProps,
+  isError: true,
+};

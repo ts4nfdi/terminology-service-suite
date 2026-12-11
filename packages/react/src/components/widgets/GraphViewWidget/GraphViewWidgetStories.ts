@@ -1,3 +1,4 @@
+import type { GraphViewPresentationProps } from "../../../app";
 import * as globals from "../../../app/globals";
 import {
   apiArgType,
@@ -205,3 +206,38 @@ export const BiodivPortalComplexComparisonArgs = {
   rootWalk: true,
   hierarchy: true,
 } as const;
+
+/**
+ * Props for the state stories (Loading and Error). They show the presentation
+ * of the widget directly, so the state does not depend on a server.
+ */
+const graphViewStateProps: GraphViewPresentationProps = {
+  downloadGraphData: () => undefined,
+  reset: () => undefined,
+  removeNodeFromGraph: () => undefined,
+  isLoading: false,
+  isError: false,
+  sourceLabel: "",
+  targetLabel: "",
+  targetIri: "",
+  sourceNodeBgColor: "#139ec4",
+  targetNodeBgColor: "#00a86b",
+  commonNodesBgColor: "#ff991c",
+  exclusiveToTargetIriColor: "#708238",
+  showNothingToAddMessage: false,
+  showNodeNotSelectedMessage: false,
+  container: { current: null },
+};
+
+/** The widget while the data is loading. */
+export const GraphViewLoadingProps: GraphViewPresentationProps = {
+  ...graphViewStateProps,
+  isLoading: true,
+};
+
+/** The widget after the request to the server failed. */
+export const GraphViewErrorProps: GraphViewPresentationProps = {
+  ...graphViewStateProps,
+  isError: true,
+  error: new Error("Request failed"),
+};
