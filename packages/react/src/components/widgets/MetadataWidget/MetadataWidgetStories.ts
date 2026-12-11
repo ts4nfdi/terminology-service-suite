@@ -161,3 +161,21 @@ export const ShowComparisonInputFieldArgs = {
   rootWalk: true,
   graphHierarchy: true,
 } as const;
+
+export const TeSSArgs = {
+  api: globals.GATEWAY_API_OLS_ENDPOINT,
+  ontologyId: "panet",
+  iri: "http://purl.org/pan-science/PaNET/PaNET01106",
+  entityType: "term",
+  useLegacy: false,
+  parameter:
+    "collectionId=https://w3id.org/ts4nfdi/collection/ea173467-aeda-47d2-bda2-aace2feae246",
+  tabNames: {
+    synonyms: "Alt-label",
+    hierarchy: "Tree",
+    crossref: "Cross-refs",
+    graphview: "Graph",
+    entityinfo: "Details",
+    entityrelations: "Relations",
+  },
+} as const;

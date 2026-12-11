@@ -8,6 +8,7 @@ import { TabWidgetProps } from "../../../../app/";
 import { getErrorMessageToDisplay } from "../../../../app/util";
 import { Entity } from "../../../../model/interfaces";
 import { EntityTypeName, isEntity } from "../../../../model/ModelTypeCheck";
+import { useEntityProvider } from "../../EntityProviderWidget/useEntityProvider";
 import { TabPresentation } from "./TabPresentation";
 
 function TabWidget(props: TabWidgetProps): React.JSX.Element {
@@ -42,6 +43,15 @@ function TabWidget(props: TabWidgetProps): React.JSX.Element {
     },
   );
 
+  const hasCollectionId = !!parameter?.includes("collectionId");
+  const { provider, isLoading: isProviderLoading } = useEntityProvider({
+    iri,
+    ontologyId,
+    api,
+    parameter,
+    enabled: hasCollectionId,
+  });
+
   const [targetIri, setTargetIri] = useState<string | undefined>(
     props.targetIri,
   );
@@ -75,6 +85,14 @@ function TabWidget(props: TabWidgetProps): React.JSX.Element {
           onTargetIriChange={setTargetIri}
           enableComparisonMode={props.enableComparisonMode}
           className={finalClassName}
+          providerApiUrl={provider?.api}
+          providerBackendType={
+            provider?.type &&
+            ["ols", "skosmos", "ontoportal"].includes(provider.type)
+              ? provider.type
+              : "ols"
+          }
+          apiKey={props.apiKey}
         />
       </div>
     );
@@ -82,11 +100,13 @@ function TabWidget(props: TabWidgetProps): React.JSX.Element {
 
   return (
     <>
-      {isLoading && <EuiLoadingSpinner />}
+      {(isLoading || isProviderLoading) && <EuiLoadingSpinner />}
       {isError && (
         <EuiText>{getErrorMessageToDisplay(error, "description")}</EuiText>
       )}
-      {isSuccess && data && <>{isEntity(data) ? render(data) : null}</>}
+      {isSuccess && data && !isProviderLoading && (
+        <>{isEntity(data) ? render(data) : null}</>
+      )}
     </>
   );
 }
@@ -99,6 +119,7 @@ function WrappedTabWidget(props: TabWidgetProps): React.JSX.Element {
         <TabWidget
           iri={props.iri}
           api={props.api}
+          apiKey={props.apiKey}
           ontologyId={props.ontologyId}
           entityType={props.entityType}
           parameter={props.parameter}

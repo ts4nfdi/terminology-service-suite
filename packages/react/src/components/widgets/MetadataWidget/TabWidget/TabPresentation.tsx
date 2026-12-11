@@ -114,8 +114,9 @@ function TabPresentation(props: TabPresentationProps): React.JSX.Element {
               <EuiFlexItem>
                 <div style={{ overflow: "auto", width: "100%" }}>
                   <HierarchyWidget
-                    // backend_type and apiKey missing here. If TabWidget/ MetadataWidget shall be used for other backend types later, this has to be provided
-                    apiUrl={props.api}
+                    apiUrl={props.providerApiUrl || props.api}
+                    backendType={props.providerBackendType}
+                    apiKey={props.apiKey}
                     iri={props.iri}
                     ontologyId={
                       props.ontologyId ||
@@ -219,7 +220,13 @@ function TabPresentation(props: TabPresentationProps): React.JSX.Element {
             {/* TODO: Is overflow: "auto" wanted? */}
             <EuiFlexItem>
               <GraphViewWidget
-                api={props.api}
+                api={props.providerApiUrl || props.api}
+                backendType={
+                  props.providerBackendType === "ontoportal"
+                    ? "ontoportal"
+                    : "ols"
+                }
+                apiKey={props.apiKey}
                 ontologyId={props.ontologyId || data.getOntologyId()}
                 iri={props.iri}
                 rootWalk={props.rootWalk}

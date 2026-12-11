@@ -135,6 +135,7 @@ function WrappedMetadataWidget(props: MetadataWidgetProps): React.JSX.Element {
           iri={props.iri}
           ontologyId={props.ontologyId}
           api={props.api}
+          apiKey={props.apiKey}
           entityType={props.entityType}
           parameter={props.parameter}
           useLegacy={props.useLegacy}

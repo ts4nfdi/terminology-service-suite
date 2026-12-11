@@ -547,6 +547,10 @@ export type TabWidgetProps = TabSubwidgetsProps &
     hideLegend?: boolean;
     className?: string;
     targetIri?: string;
+    /**
+     * API key passed on to the hierarchy and graph tabs, required for OntoPortal providers.
+     */
+    apiKey?: string;
   };
 
 export type TabPresentationProps = TabWidgetProps & {
@@ -554,6 +558,11 @@ export type TabPresentationProps = TabWidgetProps & {
   isLoading?: boolean;
   error?: string | unknown;
   onTargetIriChange?: (iri: string | undefined) => void;
+  /**
+   * API URL and backend type of the entity provider, used by the hierarchy and graph view tabs.
+   */
+  providerApiUrl?: string;
+  providerBackendType?: string;
 };
 
 export type EntityOntoListWidgetProps = TabSubwidgetsProps &

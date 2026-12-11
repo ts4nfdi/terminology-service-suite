@@ -5,6 +5,7 @@ import { manuallyEmbedOnNavigate } from "../../../app/util";
 import { MetadataDescription } from "../../../app/widgetDescriptions";
 import {
   apiArgType,
+  apiKeyArgType,
   classNameArgType,
   colorFirstArgType,
   colorSecondArgType,
@@ -41,6 +42,7 @@ import {
   useLegacyArgType,
 } from "../../../stories/storyArgs";
 import "../../../style/ts4nfdiStyles/ts4nfdiMetadataStyle.css";
+import { TeSSArgs } from "../MetadataWidget/MetadataWidgetStories";
 import { MetadataWidget } from "./MetadataWidget";
 import {
   DefinedByAlsoAppearsInWidgetsArgs,
@@ -75,6 +77,7 @@ const meta: Meta<typeof MetadataWidget> = {
     ...MetadataWidgetStoryArgTypes,
     // API & Entity group
     api: { ...apiArgType.api, table: { category: "API & Entity" } },
+    apiKey: { ...apiKeyArgType.apiKey, table: { category: "API & Entity" } },
     iri: { ...iriArgType.iri, table: { category: "API & Entity" } },
     entityType: {
       ...entityTypeArgType.entityType,
@@ -263,4 +266,9 @@ export const ShowComparisonInputField: Story = {
     ...ShowComparisonInputFieldArgs,
     className: "ts4nfdi-metadata-style",
   },
+};
+
+export const TeSS: Story = {
+  name: "TeSS",
+  args: TeSSArgs,
 };
