@@ -4,6 +4,7 @@ import * as globals from "../../../app/globals";
 import {
   apiArgType,
   hasTitleArgType,
+  hiddenSectionsArgType,
   onNavigateToDisambiguateArgType,
   onNavigateToEntityArgType,
   onNavigateToOntologyArgType,
@@ -16,6 +17,7 @@ import {
 export const OntologyInfoWidgetStoryArgTypes = {
   ...apiArgType,
   ...hasTitleArgType,
+  ...hiddenSectionsArgType,
   ...ontologyIdReqArgType,
   ...parameterArgType,
   ...showBadgesArgType,
@@ -35,6 +37,7 @@ export const OntologyInfoWidgetStoryArgs = {
   onNavigateToEntity: "Console message",
   onNavigateToOntology: "Console message",
   onNavigateToDisambiguate: "Console message",
+  hiddenSections: [],
 };
 
 export const OntologyInfoWidget1Args = {
@@ -99,5 +102,55 @@ export const ontologyInfoLinksPlay = async ({
   const versionIri = canvasElement.querySelector("#versionIri");
   if (versionIri) {
     await expect(versionIri).toHaveClass("clickable");
+  }
+};
+
+export const OntologyInfoHiddenSectionsArgs = {
+  api: globals.EBI_API_ENDPOINT,
+  useLegacy: false,
+  ontologyId: "mp",
+  // mixes the ways a section can be named: shown title, title with colon,
+  // id of a fixed section and last part of an annotation IRI
+  hiddenSections: [
+    "Contributor",
+    "Last loaded:",
+    "versionIri",
+    "logo",
+    "description",
+  ],
+};
+
+/**
+ * Checks that the sections listed in hiddenSections are not rendered,
+ * while the other sections still are.
+ */
+export const ontologyInfoHiddenSectionsPlay = async ({
+  canvasElement,
+}: {
+  canvasElement: HTMLElement;
+}) => {
+  const titles = () =>
+    Array.from(canvasElement.querySelectorAll(".ontology-info-content b")).map(
+      (b) => b.textContent,
+    );
+
+  await waitFor(
+    async () => {
+      await expect(titles()).toContain("Creator:");
+    },
+    { timeout: 5000 },
+  );
+
+  for (const hidden of [
+    "Contributor:",
+    "Last loaded:",
+    "Version IRI:",
+    "Logo:",
+    "Description:",
+  ]) {
+    await expect(titles()).not.toContain(hidden);
+  }
+  for (const shown of ["Ontology IRI:", "Version:", "Number of classes:"]) {
+    await expect(titles()).toContain(shown);
   }
 };

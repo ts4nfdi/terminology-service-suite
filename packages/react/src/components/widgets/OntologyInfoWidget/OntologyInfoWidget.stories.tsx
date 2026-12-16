@@ -4,6 +4,8 @@ import { OntologyInfoDescription } from "../../../app/widgetDescriptions";
 import { OntologyInfoWidget } from "./OntologyInfoWidget";
 import {
   NavigateToEBIPageArgs,
+  OntologyInfoHiddenSectionsArgs,
+  ontologyInfoHiddenSectionsPlay,
   ontologyInfoLinksPlay,
   OntologyInfoWidget1Args,
   OntologyInfoWidget2Args,
@@ -59,4 +61,9 @@ export const OntologyInfoUberon: Story = {
 
 export const OntologyInfoOhdab: Story = {
   args: OntologyInfoWidgetOhdab,
+};
+
+export const OntologyInfoHiddenSections: Story = {
+  args: OntologyInfoHiddenSectionsArgs,
+  play: ontologyInfoHiddenSectionsPlay,
 };

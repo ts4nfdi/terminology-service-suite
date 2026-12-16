@@ -331,6 +331,23 @@ export const showBadgesArgType: ArgTypes = {
     },
   },
 };
+export const hiddenSectionsArgType: ArgTypes = {
+  hiddenSections: {
+    required: false,
+    control: "object",
+    description:
+      "Sections that should not be shown. If empty, all sections are shown.<br><br>" +
+      'A section can be named by the title shown in the widget (e.g. `"Contributor"`, `"Number of classes"`) ' +
+      'or by its id (e.g. `"contributor"`, `"versionIri"`). Upper/lower case, spaces and the colon are ignored.<br><br>' +
+      "**Ids of the fixed sections:** `ontologyIri`, `versionIri`, `lastLoaded`, `ontologyId`, `version`, " +
+      "`numberOfClasses`, `logo`. All other sections come from the ontology's annotations; for those, the " +
+      "annotation IRI or its last part (e.g. `contributor`) can be used.",
+    table: {
+      type: { summary: "string[]" },
+      defaultValue: { summary: "[]" },
+    },
+  },
+};
 export const apiQueryArgType: ArgTypes = {
   apiQuery: {
     required: true,
