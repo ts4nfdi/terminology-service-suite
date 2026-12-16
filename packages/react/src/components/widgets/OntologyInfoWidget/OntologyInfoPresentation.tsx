@@ -240,8 +240,13 @@ function OntologyInfoPresentation(
                 )}
                 :
               </b>
-              {annos.length > 1 ? (
-                <>
+              {/* Annotation values can be long (e.g. many contributors or a
+                  long description), so they scroll after a few lines. */}
+              <div
+                className="ontology-info-scrollable"
+                data-testid={`ontology-info-section-${annoKey}`}
+              >
+                {annos.length > 1 ? (
                   <ul>
                     {annos.map((annotation) => {
                       return (
@@ -256,18 +261,17 @@ function OntologyInfoPresentation(
                       );
                     })}
                   </ul>
-                  <p></p>
-                </>
-              ) : (
-                <p key={randomString()}>
-                  <RenderedReified
-                    parentEntity={thing}
-                    reified={annos[0]}
-                    showBadges={showBadges}
-                    onNavigates={onNavigates}
-                  />
-                </p>
-              )}
+                ) : (
+                  <p>
+                    <RenderedReified
+                      parentEntity={thing}
+                      reified={annos[0]}
+                      showBadges={showBadges}
+                      onNavigates={onNavigates}
+                    />
+                  </p>
+                )}
+              </div>
             </EuiFlexItem>
           );
         })}
@@ -284,7 +288,7 @@ function OntologyInfoPresentation(
       >
         {isLoading && <EuiLoadingSpinner size={"s"} />}
         {ontology !== undefined && (
-          <EuiText {...rest}>
+          <EuiText className="ontology-info-content" {...rest}>
             {getOntologyIriSection(ontology)}
             {getVersionIriSection(ontology)}
             {getLastLoadSection(ontology)}
