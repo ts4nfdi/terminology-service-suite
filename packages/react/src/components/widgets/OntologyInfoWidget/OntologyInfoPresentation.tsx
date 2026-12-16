@@ -25,6 +25,27 @@ import RenderedReified from "../../helperComponents/RenderedReified";
 
 const DEFAULT_HAS_TITLE = true;
 
+/**
+ * Normalizes a section name so that users can refer to a section loosely:
+ * case, spaces, punctuation and the trailing colon are ignored, e.g.
+ * "Contributor:", "contributor" and "CONTRIBUTOR" all become "contributor",
+ * and "Ontology IRI" and "ontologyIri" both become "ontologyiri".
+ */
+function normalizeSectionName(name: string): string {
+  return name.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+}
+
+/**
+ * The names a section can be referred to by in `hiddenSections`: its id
+ * (for annotations the full annotation IRI and its last path segment, e.g.
+ * "contributor" for http://purl.org/dc/elements/1.1/contributor) and the
+ * title shown in the widget.
+ */
+function getSectionNames(id: string, title: string): string[] {
+  const localName = id.split(/[/#]/).pop() ?? id;
+  return [id, localName, title].map(normalizeSectionName);
+}
+
 function OntologyInfoPresentation(
   props: OntologyInfoPresentationProps,
 ): React.JSX.Element {
@@ -39,6 +60,7 @@ function OntologyInfoPresentation(
     onNavigateToEntity,
     onNavigateToOntology,
     onNavigateToDisambiguate,
+    hiddenSections,
     ...rest
   } = props;
 
@@ -47,6 +69,17 @@ function OntologyInfoPresentation(
     onNavigateToOntology,
     onNavigateToDisambiguate,
   };
+
+  const hiddenSectionNames = new Set(
+    (hiddenSections ?? []).map(normalizeSectionName).filter(Boolean),
+  );
+
+  function isSectionHidden(id: string, title: string): boolean {
+    if (hiddenSectionNames.size === 0) return false;
+    return getSectionNames(id, title).some((name) =>
+      hiddenSectionNames.has(name),
+    );
+  }
 
   const finalClassName = className || "ts4nfdi-ontologyy-info-style";
 
@@ -228,18 +261,17 @@ function OntologyInfoPresentation(
       <>
         {thing.getAnnotationPredicates().map((annoKey) => {
           const annos = thing.getAnnotationById(annoKey);
-          if (annos.length == 0) return <></>;
+          // null instead of <></>: null entries in a list need no key
+          if (annos.length == 0) return null;
+
+          const title = capitalize(
+            deUnderscore(deCamelCase(thing.getAnnotationTitleById(annoKey))),
+          );
+          if (isSectionHidden(annoKey, title)) return null;
 
           return (
             <EuiFlexItem grow={false} key={annoKey}>
-              <b>
-                {capitalize(
-                  deUnderscore(
-                    deCamelCase(thing.getAnnotationTitleById(annoKey)),
-                  ),
-                )}
-                :
-              </b>
+              <b>{title}:</b>
               {/* Annotation values can be long (e.g. many contributors or a
                   long description), so they scroll after a few lines. */}
               <div
@@ -289,17 +321,23 @@ function OntologyInfoPresentation(
         {isLoading && <EuiLoadingSpinner size={"s"} />}
         {ontology !== undefined && (
           <EuiText className="ontology-info-content" {...rest}>
-            {getOntologyIriSection(ontology)}
-            {getVersionIriSection(ontology)}
-            {getLastLoadSection(ontology)}
+            {!isSectionHidden("ontologyIri", "Ontology IRI") &&
+              getOntologyIriSection(ontology)}
+            {!isSectionHidden("versionIri", "Version IRI") &&
+              getVersionIriSection(ontology)}
+            {!isSectionHidden("lastLoaded", "Last loaded") &&
+              getLastLoadSection(ontology)}
             {
               /* TODO: Do we want the following on the information widget?
                                     Ebi does not have them there, but on other parts of the entity page */
               <>
-                {getOntologyIdSection(ontology)}
-                {getVersionSection(ontology)}
-                {getNumClassesSection(ontology)}
-                {getLogoSection(ontology)}
+                {!isSectionHidden("ontologyId", "Ontology ID") &&
+                  getOntologyIdSection(ontology)}
+                {!isSectionHidden("version", "Version") &&
+                  getVersionSection(ontology)}
+                {!isSectionHidden("numberOfClasses", "Number of classes") &&
+                  getNumClassesSection(ontology)}
+                {!isSectionHidden("logo", "Logo") && getLogoSection(ontology)}
                 {/*{getCreatorsSection(entityInfo)}*/
                 /* redundant as it's listed in annotations anyway */}
               </>

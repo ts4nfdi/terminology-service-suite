@@ -837,10 +837,29 @@ export type MetadataWidgetProps = TabWidgetProps &
     showComparisonTitleInHeader?: boolean;
   };
 
+type OntologyInfoHiddenSectionsObj = {
+  /**
+   * Sections of the widget that should not be shown. If empty or not set, all sections are shown.
+   *
+   * A section can be named by the title shown in the widget, e.g. `"Contributor"`, `"Number of classes"`
+   * or `"Version IRI"`, or by its id, e.g. `"contributor"` or `"versionIri"`. Upper/lower case, spaces
+   * and the colon are ignored.
+   *
+   * Ids of the fixed sections: `ontologyIri`, `versionIri`, `lastLoaded`, `ontologyId`, `version`,
+   * `numberOfClasses`, `logo`. All other sections come from the ontology's annotations (e.g. contributor,
+   * creator, description, license, source); for those, the annotation's IRI or its last part
+   * (e.g. `contributor` for `http://purl.org/dc/elements/1.1/contributor`) can be used as the id.
+   *
+   * Example: `["Contributor", "Last loaded", "logo"]`
+   */
+  hiddenSections?: string[];
+};
+
 export type OntologyInfoPresentationProps = HasTitleObj &
   ShowBadgesObj &
   ContainerWidthObj &
   OnNavigates &
+  OntologyInfoHiddenSectionsObj &
   CssClassNameObj & {
     ontology?: Ontology;
     isLoading?: boolean;
@@ -855,6 +874,7 @@ export type OntologyInfoWidgetProps = ApiObj &
   UseLegacyObj &
   ContainerWidthObj &
   OnNavigates &
+  OntologyInfoHiddenSectionsObj &
   CssClassNameObj;
 
 export type ResourcesWidgetProps = ApiObj &
