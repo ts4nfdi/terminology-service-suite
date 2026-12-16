@@ -6,6 +6,7 @@ import {
 import { OntologyInfoDescription } from "@ts4nfdi/terminology-service-suite/src/app/widgetDescriptions";
 import {
   NavigateToEBIPageArgs,
+  OntologyInfoHiddenSectionsArgs,
   OntologyInfoWidget1Args,
   OntologyInfoWidget2Args,
   OntologyInfoWidgetOhdab,
@@ -53,6 +54,7 @@ window['ts4nfdiWidgets'].createOntologyInfo(
         onNavigateToEntity:${args.onNavigateToEntity},
         onNavigateToOntology:${args.onNavigateToOntology},
         onNavigateToDisambiguate:${args.onNavigateToDisambiguate},
+        hiddenSections:${JSON.stringify(args.hiddenSections ?? [])},
         className:${args.className}
     },
     document.querySelector('#ontology_info_widget_container_${num}')
@@ -90,4 +92,8 @@ export const OntologyInfoUberon: Story = {
 
 export const OntologyInfoOhdab: Story = {
   args: OntologyInfoWidgetOhdab,
+};
+
+export const OntologyInfoHiddenSections: Story = {
+  args: OntologyInfoHiddenSectionsArgs,
 };
