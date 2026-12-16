@@ -359,9 +359,13 @@ The OLS4 API version provides enhanced data structure, more information, and gre
 Includes a list of annotations and creators related to the ontology, allowing users to view and interact with additional 
 details about the ontology.
 
-- **Interactive Links**: 
-The widget provides clickable links for the ontology's IRI, version IRI, and creators, allowing users to easily navigate 
+- **Interactive Links**:
+The widget provides clickable links for the ontology's IRI, version IRI, and creators, allowing users to easily navigate
 to related entities or resources.
+
+- **Configurable Sections**:
+Sections that are not needed can be hidden with \`hiddenSections\`, e.g. \`["Contributor", "Last loaded"]\`.
+By default, all sections are shown.
 `.trim();
 
 export const ResourcesDescription = `
