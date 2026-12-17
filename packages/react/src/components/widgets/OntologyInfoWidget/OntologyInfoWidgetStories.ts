@@ -166,7 +166,7 @@ export const OntologyInfoRightColumnSectionsArgs = {
   useLegacy: false,
   ontologyId: "oeo",
   // section titles as they are shown in the widget
-  rightColumnSections: "Contributor, Creator",
+  rightColumnSections: "Contributor, Creator, Description",
 };
 
 /**
@@ -192,15 +192,17 @@ export const ontologyInfoRightColumnSectionsPlay = async ({
     { timeout: 5000 },
   );
 
-  // sorted, because the right column keeps the widget's order
-  // (Contributor before Creator), not the order of rightColumnSections
+  // sorted, because the right column keeps the widget's order,
+  // not the order of rightColumnSections
   await expect(titles(".ontology-info-column-right").sort()).toEqual([
     "Contributor:",
     "Creator:",
+    "Description:",
   ]);
 
   const mainTitles = titles(".ontology-info-column-main");
   await expect(mainTitles).toContain("Ontology IRI:");
   await expect(mainTitles).not.toContain("Contributor:");
   await expect(mainTitles).not.toContain("Creator:");
+  await expect(mainTitles).not.toContain("Description:");
 };
