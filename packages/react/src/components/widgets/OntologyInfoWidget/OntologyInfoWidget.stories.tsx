@@ -7,6 +7,8 @@ import {
   OntologyInfoHiddenSectionsArgs,
   ontologyInfoHiddenSectionsPlay,
   ontologyInfoLinksPlay,
+  OntologyInfoRightColumnSectionsArgs,
+  ontologyInfoRightColumnSectionsPlay,
   OntologyInfoUberonHiddenSectionsArgs,
   OntologyInfoWidget1Args,
   OntologyInfoWidget2Args,
@@ -71,4 +73,9 @@ export const OntologyInfoHiddenSections: Story = {
 
 export const OntologyInfoUberonHiddenSections: Story = {
   args: OntologyInfoUberonHiddenSectionsArgs,
+};
+
+export const OntologyInfoRightColumnSections: Story = {
+  args: OntologyInfoRightColumnSectionsArgs,
+  play: ontologyInfoRightColumnSectionsPlay,
 };

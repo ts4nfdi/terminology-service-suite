@@ -334,16 +334,35 @@ export const showBadgesArgType: ArgTypes = {
 export const hiddenSectionsArgType: ArgTypes = {
   hiddenSections: {
     required: false,
-    control: "object",
+    control: "text",
     description:
       "Sections that should not be shown. If empty, all sections are shown.<br><br>" +
+      'Given as a list (e.g. `["Contributor", "Logo"]`) or as one comma-separated string (e.g. `"Contributor, Logo"`). ' +
+      "In the Controls panel, type the names separated by commas.<br><br>" +
       'A section can be named by the title shown in the widget (e.g. `"Contributor"`, `"Number of classes"`) ' +
       'or by its id (e.g. `"contributor"`, `"versionIri"`). Upper/lower case, spaces and the colon are ignored.<br><br>' +
       "**Ids of the fixed sections:** `ontologyIri`, `versionIri`, `lastLoaded`, `ontologyId`, `version`, " +
       "`numberOfClasses`, `logo`. All other sections come from the ontology's annotations; for those, the " +
       "annotation IRI or its last part (e.g. `contributor`) can be used.",
     table: {
-      type: { summary: "string[]" },
+      type: { summary: "string[] | string" },
+      defaultValue: { summary: "[]" },
+    },
+  },
+};
+export const rightColumnSectionsArgType: ArgTypes = {
+  rightColumnSections: {
+    required: false,
+    control: "text",
+    description:
+      "Sections that should be shown in a second column on the right, e.g. a long list of contributors. " +
+      "If empty, all sections are shown in one column. On narrow screens the right column moves below the other sections.<br><br>" +
+      'Given as a list (e.g. `["Contributor", "Creator"]`) or as one comma-separated string (e.g. `"Contributor, Creator"`). ' +
+      "In the Controls panel, type the names separated by commas.<br><br>" +
+      "Sections are named in the same way as in `hiddenSections` (shown title or id). " +
+      "A section that is also listed in `hiddenSections` is not shown.",
+    table: {
+      type: { summary: "string[] | string" },
       defaultValue: { summary: "[]" },
     },
   },
