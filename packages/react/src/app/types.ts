@@ -850,9 +850,10 @@ type OntologyInfoHiddenSectionsObj = {
    * creator, description, license, source); for those, the annotation's IRI or its last part
    * (e.g. `contributor` for `http://purl.org/dc/elements/1.1/contributor`) can be used as the id.
    *
-   * Example: `["Contributor", "Last loaded", "logo"]`
+   * Given as a list or as one comma-separated string.
+   * Example: `["Contributor", "Last loaded", "logo"]` or `"Contributor, Last loaded, logo"`
    */
-  hiddenSections?: string[];
+  hiddenSections?: string[] | string;
 };
 
 type OntologyInfoRightColumnSectionsObj = {
@@ -864,9 +865,10 @@ type OntologyInfoRightColumnSectionsObj = {
    * Sections are named in the same way as in `hiddenSections` (shown title or id). A section that is
    * also listed in `hiddenSections` is not shown.
    *
-   * Example: `["Contributor", "Creator"]`
+   * Given as a list or as one comma-separated string.
+   * Example: `["Contributor", "Creator"]` or `"Contributor, Creator"`
    */
-  rightColumnSections?: string[];
+  rightColumnSections?: string[] | string;
 };
 
 export type OntologyInfoPresentationProps = HasTitleObj &

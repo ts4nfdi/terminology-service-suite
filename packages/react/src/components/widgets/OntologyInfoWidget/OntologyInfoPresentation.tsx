@@ -47,8 +47,24 @@ function getSectionNames(id: string, title: string): string[] {
   return [id, localName, title].map(normalizeSectionName);
 }
 
-function toSectionNameSet(names?: string[]): Set<string> {
-  return new Set((names ?? []).map(normalizeSectionName).filter(Boolean));
+/**
+ * Section names can be given as a list or as one comma-separated string
+ * (e.g. "Contributor, Creator"). The values come from users (e.g. the JS
+ * package or Storybook controls, without type checks), so invalid input must
+ * not break the widget: entries that are not strings are ignored.
+ */
+function toSectionNameSet(names?: string[] | string): Set<string> {
+  const list: unknown[] = Array.isArray(names)
+    ? names
+    : typeof names === "string"
+      ? names.split(",")
+      : [];
+  return new Set(
+    list
+      .filter((name): name is string => typeof name === "string")
+      .map(normalizeSectionName)
+      .filter(Boolean),
+  );
 }
 
 function sectionMatches(
