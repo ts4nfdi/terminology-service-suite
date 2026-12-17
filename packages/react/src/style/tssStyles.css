@@ -90,6 +90,32 @@ button {
 }
 
 /*
+ * Two-column layout, used when rightColumnSections is set. The right column
+ * is narrower; when the widget is too narrow for both columns, it wraps
+ * below the main column. Override the space between the columns with
+ * --tss-ontology-info-column-gap on the widget's container.
+ */
+.ontology-info-columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--tss-ontology-info-column-gap, 2rem);
+  row-gap: var(--tss-ontology-info-section-gap, 0.75rem);
+  /* long URLs (e.g. version IRI) break instead of overflowing a column */
+  overflow-wrap: anywhere;
+}
+
+.ontology-info-column-main {
+  flex: 2 1 18rem;
+  min-width: 0;
+}
+
+.ontology-info-column-right {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+/*
  * Container for metadata values that can get long (e.g. contributors,
  * creators, description, source). Shows at most
  * --tss-ontology-info-max-lines lines (default 5) and scrolls the rest.
@@ -112,6 +138,8 @@ button {
   );
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* long URLs break instead of adding a horizontal scrollbar */
+  overflow-wrap: anywhere;
   border-block: var(--tss-ontology-info-gap-y) solid transparent;
   padding-right: 0.5rem;
   margin-bottom: 2px;

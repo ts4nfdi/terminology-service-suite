@@ -20,6 +20,7 @@ function OntologyInfoWidget(props: OntologyInfoWidgetProps): React.JSX.Element {
     onNavigateToDisambiguate,
     width,
     hiddenSections,
+    rightColumnSections,
   } = props;
   const olsApi = new OlsOntologyApi(api);
 
@@ -30,7 +31,7 @@ function OntologyInfoWidget(props: OntologyInfoWidgetProps): React.JSX.Element {
     error: errorOntology,
   } = useQuery(
     // only the values the request depends on, so that display-only props
-    // (e.g. hiddenSections) don't trigger a new request
+    // (e.g. hiddenSections, rightColumnSections) don't trigger a new request
     ["ontologyInfo", api, ontologyId, parameter, useLegacy],
     () => {
       return olsApi.getOntologyObject(ontologyId, parameter, useLegacy);
@@ -50,6 +51,7 @@ function OntologyInfoWidget(props: OntologyInfoWidgetProps): React.JSX.Element {
       onNavigateToOntology={onNavigateToOntology}
       onNavigateToDisambiguate={onNavigateToDisambiguate}
       hiddenSections={hiddenSections}
+      rightColumnSections={rightColumnSections}
     />
   );
 }
@@ -72,6 +74,7 @@ function WrappedOntologyInfoWidget(
           onNavigateToOntology={props.onNavigateToOntology}
           onNavigateToDisambiguate={props.onNavigateToDisambiguate}
           hiddenSections={props.hiddenSections}
+          rightColumnSections={props.rightColumnSections}
         />
       </QueryClientProvider>
     </EuiProvider>

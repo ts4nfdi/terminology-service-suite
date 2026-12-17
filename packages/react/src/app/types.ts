@@ -855,11 +855,26 @@ type OntologyInfoHiddenSectionsObj = {
   hiddenSections?: string[];
 };
 
+type OntologyInfoRightColumnSectionsObj = {
+  /**
+   * Sections of the widget that should be shown in a second column on the right, e.g. a long list of
+   * contributors. If empty or not set, all sections are shown in one column. On narrow screens the right
+   * column moves below the other sections.
+   *
+   * Sections are named in the same way as in `hiddenSections` (shown title or id). A section that is
+   * also listed in `hiddenSections` is not shown.
+   *
+   * Example: `["Contributor", "Creator"]`
+   */
+  rightColumnSections?: string[];
+};
+
 export type OntologyInfoPresentationProps = HasTitleObj &
   ShowBadgesObj &
   ContainerWidthObj &
   OnNavigates &
   OntologyInfoHiddenSectionsObj &
+  OntologyInfoRightColumnSectionsObj &
   CssClassNameObj & {
     ontology?: Ontology;
     isLoading?: boolean;
@@ -875,6 +890,7 @@ export type OntologyInfoWidgetProps = ApiObj &
   ContainerWidthObj &
   OnNavigates &
   OntologyInfoHiddenSectionsObj &
+  OntologyInfoRightColumnSectionsObj &
   CssClassNameObj;
 
 export type ResourcesWidgetProps = ApiObj &
