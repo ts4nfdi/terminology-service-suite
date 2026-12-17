@@ -1,3 +1,4 @@
+import type { EntityInfoPresentationProps } from "../../../app";
 import * as globals from "../../../app/globals";
 import { TIB_API_ENDPOINT } from "../../../app/globals";
 import { EntityTypeName } from "../../../model/ModelTypeCheck";
@@ -141,4 +142,25 @@ export const MathFormularRepresentationArgs = {
   useLegacy: false,
   iri: "https://portal.mardi4nfdi.de/entity/Q6674140",
   ontologyId: "mathmoddb",
+};
+
+/**
+ * Props for the state stories (Loading and Error). They show the presentation
+ * of the widget directly, so the state does not depend on a server.
+ */
+const entityInfoStateProps: EntityInfoPresentationProps = {
+  api: globals.EBI_API_ENDPOINT,
+  iri: "",
+};
+
+/** The widget while the data is loading. */
+export const EntityInfoLoadingProps: EntityInfoPresentationProps = {
+  ...entityInfoStateProps,
+  isLoading: true,
+};
+
+/** The widget after the request to the server failed. */
+export const EntityInfoErrorProps: EntityInfoPresentationProps = {
+  ...entityInfoStateProps,
+  error: new Error("Request failed"),
 };

@@ -1,9 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { TitleDescription } from "../../../../app/widgetDescriptions";
+import { TitlePresentation } from "./TitlePresentation";
 import { TitleWidget } from "./TitleWidget";
 import {
   DefiningOntologyUnavailableArgs,
   IncorrectIriWithoutDefaultValueArgs,
+  TitleLoadingProps,
   TitleWidgetDefaultArgs,
   TitleWidgetStoryArgTypes,
   TitleWidgetStoryArgs,
@@ -42,4 +44,13 @@ export const IncorrectIriWithoutDefaultValue: Story = {
 
 export const DefiningOntologyUnavailable: Story = {
   args: DefiningOntologyUnavailableArgs,
+};
+
+/**
+ * The state stories show the widget in one state, without a server.
+ * The args of the widget have no effect here, so the controls are hidden.
+ */
+export const Loading: Story = {
+  render: () => <TitlePresentation {...TitleLoadingProps} />,
+  parameters: { controls: { disable: true } },
 };
