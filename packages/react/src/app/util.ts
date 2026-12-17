@@ -30,7 +30,7 @@ export function asReified<T>(obj: T | Reified<T>): Reified<T> {
   }
 }
 
-const DEFAULT_USE_LEGACY = true;
+const DEFAULT_USE_LEGACY = false;
 /**
  * Returns `useLegacy` if undefined, otherwise returns default value for useLegacy
  * @param useLegacy
