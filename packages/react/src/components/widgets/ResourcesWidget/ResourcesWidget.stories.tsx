@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ResourcesDescription } from "../../../app/widgetDescriptions";
+import { WrappedResourcesPresentation } from "./ResourcesPresentation";
 import { ResourcesWidget } from "./ResourcesWidget";
 import {
-  FAIRagroCollectionArgs,
+  ResourcesErrorProps,
+  ResourcesLoadingProps,
   ResourcesWidget1Args,
-  ResourcesWidgetLogosArgs,
   ResourcesWidgetStoryArgs,
   ResourcesWidgetStoryArgTypes,
-  WithActionsArgs,
 } from "./ResourcesWidgetStories";
 
 const meta = {
@@ -34,17 +34,17 @@ export const ResourcesWidget1 = {
   args: ResourcesWidget1Args,
 };
 
-export const WithActions = {
-  name: "With Actions",
-  args: WithActionsArgs,
+/**
+ * The state stories show the widget in one state, without a server.
+ * The args of the widget have no effect here, so the controls are hidden.
+ */
+export const Loading: Story = {
+  render: () => <WrappedResourcesPresentation {...ResourcesLoadingProps} />,
+  parameters: { controls: { disable: true } },
 };
 
-export const ResourcesWidgetLogos = {
-  name: "With Logos",
-  args: ResourcesWidgetLogosArgs,
-};
-
-export const FAIRagroCollection = {
-  name: "FAIRagro Collection",
-  args: FAIRagroCollectionArgs,
+export const ErrorState: Story = {
+  name: "Error",
+  render: () => <WrappedResourcesPresentation {...ResourcesErrorProps} />,
+  parameters: { controls: { disable: true } },
 };

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { TermDepictionDescription } from "../../../app/widgetDescriptions";
+import { WrappedTermDepictionPresentation } from "./TermDepictionPresentation";
 import { TermDepictionWidget } from "./TermDepictionWidget";
 import {
-  ColiConcAPIGatewayDepictionArgs,
-  IconclassAPIGatewayDepictionArgs,
-  TermDepictionWidget3DArgs,
+  TermDepictionErrorProps,
+  TermDepictionLoadingProps,
   TermDepictionWidgetExampleArgs,
   TermDepictionWidgetStoryArgs,
   TermDepictionWidgetStoryArgTypes,
@@ -33,14 +33,21 @@ export const TermDepictionWidgetExample: Story = {
   args: TermDepictionWidgetExampleArgs,
 };
 
-export const TermDepictionWidget3D: Story = {
-  args: TermDepictionWidget3DArgs,
+/**
+ * The state stories show the widget in one state, without a server.
+ * The args of the widget have no effect here, so the controls are hidden.
+ */
+export const Loading: Story = {
+  render: () => (
+    <WrappedTermDepictionPresentation {...TermDepictionLoadingProps} />
+  ),
+  parameters: { controls: { disable: true } },
 };
 
-export const ColiConcAPIGatewayDepiction: Story = {
-  args: ColiConcAPIGatewayDepictionArgs,
-};
-
-export const IconclassAPIGatewayDepiction: Story = {
-  args: IconclassAPIGatewayDepictionArgs,
+export const ErrorState: Story = {
+  name: "Error",
+  render: () => (
+    <WrappedTermDepictionPresentation {...TermDepictionErrorProps} />
+  ),
+  parameters: { controls: { disable: true } },
 };

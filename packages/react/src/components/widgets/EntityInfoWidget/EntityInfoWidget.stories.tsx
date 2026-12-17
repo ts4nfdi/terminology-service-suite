@@ -1,20 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { EntityInfoDescription } from "../../../app/widgetDescriptions";
+import { WrappedEntityInfoPresentation } from "./EntityInfoPresentation";
 import { EntityInfoWidget } from "./EntityInfoWidget";
 import {
+  EntityInfoErrorProps,
+  EntityInfoLoadingProps,
   EntityInfoWidgetStoryArgs,
   EntityInfoWidgetStoryArgTypes,
-  IndividualInfoWidgetArgs,
-  InfoWidgetBadgesArgs,
-  InfoWidgetDomainArgs,
-  InfoWidgetPropertyAssertionArgs,
-  InfoWidgetPropertyCharacteristicsArgs,
-  InfoWidgetRangeArgs,
-  MathFormularRepresentationArgs,
-  NavigateToEBIPageArgs,
-  OptionalEntityTypeLegacyAPIArgs,
-  PropertyInfoWidgetArgs,
-  SkosmosImportArgs,
   TermInfoWidgetArgs,
 } from "./EntityInfoWidgetStories";
 
@@ -42,46 +34,17 @@ export const TermInfoWidget: Story = {
   args: TermInfoWidgetArgs,
 };
 
-export const PropertyInfoWidget: Story = {
-  args: PropertyInfoWidgetArgs,
+/**
+ * The state stories show the widget in one state, without a server.
+ * The args of the widget have no effect here, so the controls are hidden.
+ */
+export const Loading: Story = {
+  render: () => <WrappedEntityInfoPresentation {...EntityInfoLoadingProps} />,
+  parameters: { controls: { disable: true } },
 };
 
-export const IndividualInfoWidget: Story = {
-  args: IndividualInfoWidgetArgs,
-};
-
-export const InfoWidgetBadges: Story = {
-  args: InfoWidgetBadgesArgs,
-};
-
-export const OptionalEntityTypeLegacyAPI: Story = {
-  args: OptionalEntityTypeLegacyAPIArgs,
-};
-
-export const InfoWidgetDomain: Story = {
-  args: InfoWidgetDomainArgs,
-};
-
-export const InfoWidgetRange: Story = {
-  args: InfoWidgetRangeArgs,
-};
-
-export const InfoWidgetPropertyAssertion: Story = {
-  args: InfoWidgetPropertyAssertionArgs,
-};
-
-export const InfoWidgetPropertyCharacteristics: Story = {
-  args: InfoWidgetPropertyCharacteristicsArgs,
-};
-
-export const NavigateToEBIPage: Story = {
-  args: NavigateToEBIPageArgs,
-};
-
-export const SkosmosImport: Story = {
-  args: SkosmosImportArgs,
-};
-
-export const MathFormularRepresentation: Story = {
-  args: MathFormularRepresentationArgs,
+export const ErrorState: Story = {
+  name: "Error",
+  render: () => <WrappedEntityInfoPresentation {...EntityInfoErrorProps} />,
+  parameters: { controls: { disable: true } },
 };

@@ -1,13 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { DescriptionDescription } from "../../../../app/widgetDescriptions";
+import { WrappedDescriptionPresentation } from "./DescriptionPresentation";
 import { DescriptionWidget } from "./DescriptionWidget";
 import {
   DefiningOntologyUnavailableArgs,
+  DescriptionLoadingProps,
   DescriptionWidget1Args,
   DescriptionWidgetStoryArgs,
   DescriptionWidgetStoryArgTypes,
   ErrorFetchingDataArgs,
-  SelectingDefiningOntologyArgs,
 } from "./DescriptionWidgetStories";
 
 const meta = {
@@ -33,14 +34,19 @@ export const DescriptionWidget1: Story = {
   args: DescriptionWidget1Args,
 };
 
-export const SelectingDefiningOntology: Story = {
-  args: SelectingDefiningOntologyArgs,
-};
-
 export const DefiningOntologyUnavailable: Story = {
   args: DefiningOntologyUnavailableArgs,
 };
 
 export const ErrorFetchingData: Story = {
   args: ErrorFetchingDataArgs,
+};
+
+/**
+ * The state stories show the widget in one state, without a server.
+ * The args of the widget have no effect here, so the controls are hidden.
+ */
+export const Loading: Story = {
+  render: () => <WrappedDescriptionPresentation {...DescriptionLoadingProps} />,
+  parameters: { controls: { disable: true } },
 };

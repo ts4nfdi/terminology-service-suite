@@ -6,7 +6,6 @@ import {
   emptyInDefiningOntologyArgs,
   EntityDefinedByWidgetStoryArgs,
   EntityDefinedByWidgetStoryArgTypes,
-  legacyApiArgs,
   v2ApiFOODONArgs,
 } from "./EntityDefinedByWidgetStories";
 
@@ -34,10 +33,6 @@ type Story = StoryObj<typeof meta>;
 
 export const v2ApiFOODON: Story = {
   args: v2ApiFOODONArgs,
-};
-
-export const legacyApi: Story = {
-  args: legacyApiArgs,
 };
 
 export const emptyInDefiningOntology: Story = {

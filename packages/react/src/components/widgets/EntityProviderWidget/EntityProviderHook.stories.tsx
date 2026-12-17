@@ -7,7 +7,6 @@ import {
   EntityProviderHookStoryArgs,
   EntityProviderHookStoryArgTypes,
   notFoundArgs,
-  ontologyProviderArgs,
 } from "./EntityProviderHookStories";
 import { useEntityProvider } from "./useEntityProvider";
 
@@ -63,10 +62,6 @@ type Story = StoryObj<typeof meta>;
 
 export const entityProvider: Story = {
   args: entityProviderArgs,
-};
-
-export const ontologyProvider: Story = {
-  args: ontologyProviderArgs,
 };
 
 export const notFound: Story = {

@@ -9,13 +9,8 @@ import {
   errorPlay,
   loadingArgs,
   loadingPlay,
-  missingFieldsArgs,
-  missingFieldsPlay,
-  multipleProvidersArgs,
   singleProviderArgs,
   singleProviderPlay,
-  withoutRawArgs,
-  withoutRawPlay,
 } from "./EntityProviderPresentationStories";
 
 const meta = {
@@ -50,20 +45,6 @@ type Story = StoryObj<typeof meta>;
 export const SingleProvider: Story = {
   args: singleProviderArgs,
   play: singleProviderPlay,
-};
-
-export const MultipleProviders: Story = {
-  args: multipleProvidersArgs,
-};
-
-export const WithoutRawData: Story = {
-  args: withoutRawArgs,
-  play: withoutRawPlay,
-};
-
-export const MissingFields: Story = {
-  args: missingFieldsArgs,
-  play: missingFieldsPlay,
 };
 
 export const Loading: Story = {

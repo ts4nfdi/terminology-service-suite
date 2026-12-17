@@ -1,13 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CrossRefTabDescription } from "../../../../../app/widgetDescriptions";
+import { WrappedCrossRefTabPresentation } from "./CrossRefTabPresentation";
 import { CrossRefTabWidget } from "./CrossRefTabWidget";
 import {
+  CrossRefTabLoadingProps,
   CrossRefTabWidget1Args,
   CrossRefWidgetStoryArgs,
   CrossRefWidgetStoryArgTypes,
   DefiningOntologyUnavailableArgs,
   RequestFailedArgs,
-  SelectingDefiningOntologyArgs,
 } from "./CrossRefWidgetStories";
 
 const meta = {
@@ -33,14 +34,19 @@ export const CrossRefTabWidget1: Story = {
   args: CrossRefTabWidget1Args,
 };
 
-export const SelectingDefiningOntology: Story = {
-  args: SelectingDefiningOntologyArgs,
-};
-
 export const DefiningOntologyUnavailable: Story = {
   args: DefiningOntologyUnavailableArgs,
 };
 
 export const RequestFailed: Story = {
   args: RequestFailedArgs,
+};
+
+/**
+ * The state stories show the widget in one state, without a server.
+ * The args of the widget have no effect here, so the controls are hidden.
+ */
+export const Loading: Story = {
+  render: () => <WrappedCrossRefTabPresentation {...CrossRefTabLoadingProps} />,
+  parameters: { controls: { disable: true } },
 };

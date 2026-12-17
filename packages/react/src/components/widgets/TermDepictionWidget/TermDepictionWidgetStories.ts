@@ -1,3 +1,4 @@
+import type { TermDepictionPresentationProps } from "../../../app";
 import * as globals from "../../../app/globals";
 import {
   apiArgType,
@@ -46,4 +47,22 @@ export const IconclassAPIGatewayDepictionArgs = {
   iri: "https://iconclass.org/25F",
   ontologyId: "https://test.iconclass.org/",
   useLegacy: true,
+};
+
+/**
+ * Props for the state stories (Loading and Error). They show the presentation
+ * of the widget directly, so the state does not depend on a server.
+ */
+const termDepictionStateProps: TermDepictionPresentationProps = {};
+
+/** The widget while the data is loading. */
+export const TermDepictionLoadingProps: TermDepictionPresentationProps = {
+  ...termDepictionStateProps,
+  isLoading: true,
+};
+
+/** The widget after the request to the server failed. */
+export const TermDepictionErrorProps: TermDepictionPresentationProps = {
+  ...termDepictionStateProps,
+  error: new Error("Request failed"),
 };

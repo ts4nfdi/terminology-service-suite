@@ -1,0 +1,59 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { TabWidget } from "./TabWidget";
+import {
+  CustomTabNamesArgs,
+  HiddenTabsArgs,
+  SelectingDefiningOntologyArgs,
+  TabWidgetLargeArgs,
+  TabWidgetOLS3Args,
+  TabWidgetOLS4V1Args,
+  TabWidgetOLS4V2Args,
+  TabWidgetStoryArgs,
+  TabWidgetStoryArgTypes,
+} from "./TabWidgetStories";
+
+const meta = {
+  title: "Additional Entity Metadata/TabWidget/Use Cases",
+  tags: ["!autodocs"],
+  component: TabWidget,
+  parameters: {
+    layout: "centered",
+  },
+  argTypes: TabWidgetStoryArgTypes,
+  args: TabWidgetStoryArgs,
+} satisfies Meta<typeof TabWidget>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const TabWidgetOLS3: Story = {
+  name: "OLS3",
+  args: TabWidgetOLS3Args,
+};
+
+export const TabWidgetOLS4V1: Story = {
+  name: "OLS4 V1",
+  args: TabWidgetOLS4V1Args,
+};
+
+export const TabWidgetOLS4V2: Story = {
+  name: "OLS4 V2",
+  args: TabWidgetOLS4V2Args,
+};
+
+export const SelectingDefiningOntology: Story = {
+  args: SelectingDefiningOntologyArgs,
+};
+
+export const TabWidgetLarge: Story = {
+  args: TabWidgetLargeArgs,
+};
+
+export const HiddenTabs: Story = {
+  args: HiddenTabsArgs,
+};
+
+export const CustomTabNames: Story = {
+  args: CustomTabNamesArgs,
+};

@@ -2,15 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { TabDescription } from "../../../../app/widgetDescriptions";
 import { TabWidget } from "./TabWidget";
 import {
-  CustomTabNamesArgs,
   DefaultArgs,
   DefiningOntologyUnavailableArgs,
-  HiddenTabsArgs,
-  SelectingDefiningOntologyArgs,
-  TabWidgetLargeArgs,
-  TabWidgetOLS3Args,
-  TabWidgetOLS4V1Args,
-  TabWidgetOLS4V2Args,
   TabWidgetStoryArgs,
   TabWidgetStoryArgTypes,
 } from "./TabWidgetStories";
@@ -38,37 +31,6 @@ export const Default: Story = {
   args: DefaultArgs,
 };
 
-export const TabWidgetOLS3: Story = {
-  name: "OLS3",
-  args: TabWidgetOLS3Args,
-};
-
-export const TabWidgetOLS4V1: Story = {
-  name: "OLS4 V1",
-  args: TabWidgetOLS4V1Args,
-};
-
-export const TabWidgetOLS4V2: Story = {
-  name: "OLS4 V2",
-  args: TabWidgetOLS4V2Args,
-};
-
-export const SelectingDefiningOntology: Story = {
-  args: SelectingDefiningOntologyArgs,
-};
-
 export const DefiningOntologyUnavailable: Story = {
   args: DefiningOntologyUnavailableArgs,
-};
-
-export const TabWidgetLarge: Story = {
-  args: TabWidgetLargeArgs,
-};
-
-export const HiddenTabs: Story = {
-  args: HiddenTabsArgs,
-};
-
-export const CustomTabNames: Story = {
-  args: CustomTabNamesArgs,
 };

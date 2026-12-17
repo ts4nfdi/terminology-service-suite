@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { DataContentDescription } from "../../../app/widgetDescriptions";
+import { WrappedDataContentPresentation } from "./DataContentPresentation";
 import { DataContentWidget } from "./DataContentWidget";
 import {
-  DataContentCollectionWithoutPropertiesArgs,
-  DataContentFAIRagroCollectionArgs,
+  DataContentLoadingProps,
   DataContentWidgetStoryArgs,
   DataContentWidgetStoryArgTypes,
   ErrorDataContentWidgetArgs,
@@ -40,12 +40,11 @@ export const ErrorDataContentWidget: Story = {
   args: ErrorDataContentWidgetArgs,
 };
 
-export const DataContentFAIRagroCollection: Story = {
-  name: "FAIRagro Collection",
-  args: DataContentFAIRagroCollectionArgs,
-};
-
-export const DataContentCollectionWithoutProperties: Story = {
-  name: "Collection without properties",
-  args: DataContentCollectionWithoutPropertiesArgs,
+/**
+ * The state stories show the widget in one state, without a server.
+ * The args of the widget have no effect here, so the controls are hidden.
+ */
+export const Loading: Story = {
+  render: () => <WrappedDataContentPresentation {...DataContentLoadingProps} />,
+  parameters: { controls: { disable: true } },
 };

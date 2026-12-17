@@ -1,0 +1,76 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { EntityInfoWidget } from "./EntityInfoWidget";
+import {
+  EntityInfoWidgetStoryArgs,
+  EntityInfoWidgetStoryArgTypes,
+  IndividualInfoWidgetArgs,
+  InfoWidgetBadgesArgs,
+  InfoWidgetDomainArgs,
+  InfoWidgetPropertyAssertionArgs,
+  InfoWidgetPropertyCharacteristicsArgs,
+  InfoWidgetRangeArgs,
+  MathFormularRepresentationArgs,
+  NavigateToEBIPageArgs,
+  OptionalEntityTypeLegacyAPIArgs,
+  PropertyInfoWidgetArgs,
+  SkosmosImportArgs,
+} from "./EntityInfoWidgetStories";
+
+const meta = {
+  title: "Additional Entity Metadata/EntityInfoWidget/Use Cases",
+  tags: ["!autodocs"],
+  parameters: {
+    layout: "centered",
+  },
+  component: EntityInfoWidget,
+  argTypes: EntityInfoWidgetStoryArgTypes,
+  args: EntityInfoWidgetStoryArgs,
+} satisfies Meta<typeof EntityInfoWidget>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const PropertyInfoWidget: Story = {
+  args: PropertyInfoWidgetArgs,
+};
+
+export const IndividualInfoWidget: Story = {
+  args: IndividualInfoWidgetArgs,
+};
+
+export const InfoWidgetBadges: Story = {
+  args: InfoWidgetBadgesArgs,
+};
+
+export const OptionalEntityTypeLegacyAPI: Story = {
+  args: OptionalEntityTypeLegacyAPIArgs,
+};
+
+export const InfoWidgetDomain: Story = {
+  args: InfoWidgetDomainArgs,
+};
+
+export const InfoWidgetRange: Story = {
+  args: InfoWidgetRangeArgs,
+};
+
+export const InfoWidgetPropertyAssertion: Story = {
+  args: InfoWidgetPropertyAssertionArgs,
+};
+
+export const InfoWidgetPropertyCharacteristics: Story = {
+  args: InfoWidgetPropertyCharacteristicsArgs,
+};
+
+export const NavigateToEBIPage: Story = {
+  args: NavigateToEBIPageArgs,
+};
+
+export const SkosmosImport: Story = {
+  args: SkosmosImportArgs,
+};
+
+export const MathFormularRepresentation: Story = {
+  args: MathFormularRepresentationArgs,
+};

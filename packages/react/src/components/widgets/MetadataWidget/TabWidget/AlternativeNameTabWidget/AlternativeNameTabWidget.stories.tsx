@@ -1,13 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AlternativeNameTabDescription } from "../../../../../app/widgetDescriptions";
+import { WrappedAlternativeNameTabPresentation } from "./AlternativeNameTabPresentation";
 import { AlternativeNameTabWidget } from "./AlternativeNameTabWidget";
 import {
+  AlternativeNameTabLoadingProps,
   AlternativeNameTabWidget1Args,
   AlternativeNameTabWidgetStoryArgs,
   AlternativeNameTabWidgetStoryArgTypes,
   DefiningOntologyUnavailableArgs,
   RequestFailedArgs,
-  SelectingDefiningOntologyArgs,
 } from "./AlternativeNameTabWidgetStories";
 const meta = {
   title: "Entity Metadata/AlternativeNameTabWidget",
@@ -32,14 +33,23 @@ export const AlternativeNameTabWidget1: Story = {
   args: AlternativeNameTabWidget1Args,
 };
 
-export const SelectingDefiningOntology: Story = {
-  args: SelectingDefiningOntologyArgs,
-};
-
 export const DefiningOntologyUnavailable: Story = {
   args: DefiningOntologyUnavailableArgs,
 };
 
 export const RequestFailed: Story = {
   args: RequestFailedArgs,
+};
+
+/**
+ * The state stories show the widget in one state, without a server.
+ * The args of the widget have no effect here, so the controls are hidden.
+ */
+export const Loading: Story = {
+  render: () => (
+    <WrappedAlternativeNameTabPresentation
+      {...AlternativeNameTabLoadingProps}
+    />
+  ),
+  parameters: { controls: { disable: true } },
 };

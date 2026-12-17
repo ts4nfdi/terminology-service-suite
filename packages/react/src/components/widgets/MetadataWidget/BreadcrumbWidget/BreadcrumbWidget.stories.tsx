@@ -6,12 +6,8 @@ import {
   BreadcrumbWidgetDefaultArgs,
   BreadcrumbWidgetStoryArgs,
   BreadcrumbWidgetStoryArgTypes,
-  CustomColorsArgs,
-  CustomStyleArgs,
   DefiningOntologyUnavailableArgs,
-  EntityInputArgs,
   ErrorBreadcrumbWidgetArgs,
-  SelectingDefiningOntologyArgs,
 } from "./BreadcrumbWidgetStories";
 
 const meta = {
@@ -40,26 +36,10 @@ export const BreadcrumbWidgetDefault: Story = {
   args: BreadcrumbWidgetDefaultArgs,
 };
 
-export const SelectingDefiningOntology: Story = {
-  args: SelectingDefiningOntologyArgs,
-};
-
 export const DefiningOntologyUnavailable: Story = {
   args: DefiningOntologyUnavailableArgs,
 };
 
 export const ErrorBreadcrumbWidget: Story = {
   args: ErrorBreadcrumbWidgetArgs,
-};
-
-export const CustomColors: Story = {
-  args: CustomColorsArgs,
-};
-
-export const CustomStyle: Story = {
-  args: CustomStyleArgs,
-};
-
-export const EntityInput: Story = {
-  args: EntityInputArgs,
 };

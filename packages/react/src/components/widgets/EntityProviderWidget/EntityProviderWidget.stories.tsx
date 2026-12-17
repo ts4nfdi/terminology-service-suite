@@ -4,7 +4,6 @@ import {
   entityProviderArgs,
   EntityProviderHookStoryArgs,
   EntityProviderHookStoryArgTypes,
-  ontologyProviderArgs,
 } from "./EntityProviderHookStories";
 import { WrappedEntityProviderWidget } from "./EntityProviderWidget";
 import {
@@ -12,9 +11,7 @@ import {
   fullDisabledPlay,
   fullNotFoundPlay,
   fullWithOntologyIdPlay,
-  fullWithoutRawPlay,
   NotFoundArgs,
-  WithoutRawArgs,
 } from "./EntityProviderWidgetStories";
 
 const meta = {
@@ -46,15 +43,6 @@ type Story = StoryObj<typeof meta>;
 export const entityProvider: Story = {
   args: entityProviderArgs,
   play: fullWithOntologyIdPlay,
-};
-
-export const ontologyProvider: Story = {
-  args: ontologyProviderArgs,
-};
-
-export const withoutRawData: Story = {
-  args: WithoutRawArgs,
-  play: fullWithoutRawPlay,
 };
 
 export const notFound: Story = {

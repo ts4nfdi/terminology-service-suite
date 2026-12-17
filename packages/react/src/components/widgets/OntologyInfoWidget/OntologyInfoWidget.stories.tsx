@@ -1,17 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { manuallyEmbedOnNavigate } from "../../../app/util";
 import { OntologyInfoDescription } from "../../../app/widgetDescriptions";
+import { WrappedOntologyInfoPresentation } from "./OntologyInfoPresentation";
 import { OntologyInfoWidget } from "./OntologyInfoWidget";
 import {
-  NavigateToEBIPageArgs,
-  ontologyInfoLinksPlay,
+  OntologyInfoErrorProps,
+  OntologyInfoLoadingProps,
   OntologyInfoWidget1Args,
-  OntologyInfoWidget2Args,
-  OntologyInfoWidgetOhdab,
-  OntologyInfoWidgetOLS4APIArgs,
   OntologyInfoWidgetStoryArgs,
   OntologyInfoWidgetStoryArgTypes,
-  OntologyInfoWidgetUberon,
 } from "./OntologyInfoWidgetStories";
 
 const meta = {
@@ -40,23 +37,19 @@ export const OntologyInfoWidget1: Story = {
   args: OntologyInfoWidget1Args,
 };
 
-export const OntologyInfoWidget2: Story = {
-  args: OntologyInfoWidget2Args,
+/**
+ * The state stories show the widget in one state, without a server.
+ * The args of the widget have no effect here, so the controls are hidden.
+ */
+export const Loading: Story = {
+  render: () => (
+    <WrappedOntologyInfoPresentation {...OntologyInfoLoadingProps} />
+  ),
+  parameters: { controls: { disable: true } },
 };
 
-export const OntologyInfoWidgetOLS4API: Story = {
-  args: OntologyInfoWidgetOLS4APIArgs,
-};
-
-export const NavigateToEBIPage: Story = {
-  args: NavigateToEBIPageArgs,
-};
-
-export const OntologyInfoUberon: Story = {
-  args: OntologyInfoWidgetUberon,
-  play: ontologyInfoLinksPlay,
-};
-
-export const OntologyInfoOhdab: Story = {
-  args: OntologyInfoWidgetOhdab,
+export const ErrorState: Story = {
+  name: "Error",
+  render: () => <WrappedOntologyInfoPresentation {...OntologyInfoErrorProps} />,
+  parameters: { controls: { disable: true } },
 };
