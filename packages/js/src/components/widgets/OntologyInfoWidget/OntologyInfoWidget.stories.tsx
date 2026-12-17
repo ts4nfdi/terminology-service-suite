@@ -7,6 +7,7 @@ import { OntologyInfoDescription } from "@ts4nfdi/terminology-service-suite/src/
 import {
   NavigateToEBIPageArgs,
   OntologyInfoHiddenSectionsArgs,
+  OntologyInfoUberonHiddenSectionsArgs,
   OntologyInfoWidget1Args,
   OntologyInfoWidget2Args,
   OntologyInfoWidgetOhdab,
@@ -96,4 +97,8 @@ export const OntologyInfoOhdab: Story = {
 
 export const OntologyInfoHiddenSections: Story = {
   args: OntologyInfoHiddenSectionsArgs,
+};
+
+export const OntologyInfoUberonHiddenSections: Story = {
+  args: OntologyInfoUberonHiddenSectionsArgs,
 };

@@ -120,6 +120,28 @@ export const OntologyInfoHiddenSectionsArgs = {
   ],
 };
 
+export const OntologyInfoUberonHiddenSectionsArgs = {
+  api: globals.EBI_API_ENDPOINT,
+  useLegacy: false,
+  ontologyId: "uberon",
+  // section titles as they are shown in the widget
+  hiddenSections: [
+    "Ontology IRI",
+    "Version IRI",
+    "Last loaded",
+    "Logo",
+    "Source",
+    "Contributor",
+    "SVN repository",
+    "Mailing list",
+    "Has obo_format_version",
+    "Treat-xrefs-as-equivalent",
+    "Treat-xrefs-as-has-subclass",
+    "Treat-xrefs-as-is a",
+    "Treat-xrefs-as-reverse-genus-differentia",
+  ],
+};
+
 /**
  * Checks that the sections listed in hiddenSections are not rendered,
  * while the other sections still are.
