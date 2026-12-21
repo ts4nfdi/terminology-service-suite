@@ -79,3 +79,146 @@ button {
   display: block;
   margin-bottom: 1rem;
 }
+
+/*
+ * Extra space above each section title (the bold "Contributor:", "License:",
+ * ...) so the sections are easier to tell apart. The first section gets none.
+ * Override with --tss-ontology-info-section-gap on the widget's container.
+ */
+.ontology-info-content > .euiFlexItem + .euiFlexItem {
+  margin-top: var(--tss-ontology-info-section-gap, 0.75rem);
+}
+
+/*
+ * Two-column layout, used when rightColumnSections is set. The right column
+ * is narrower; when the widget is too narrow for both columns, it wraps
+ * below the main column. Override the space between the columns with
+ * --tss-ontology-info-column-gap on the widget's container.
+ */
+.ontology-info-columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--tss-ontology-info-column-gap, 2rem);
+  row-gap: var(--tss-ontology-info-section-gap, 0.75rem);
+  /* long URLs (e.g. version IRI) break instead of overflowing a column */
+  overflow-wrap: anywhere;
+}
+
+.ontology-info-column-main {
+  flex: 2 1 18rem;
+  min-width: 0;
+}
+
+.ontology-info-column-right {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+/*
+ * Container for metadata values that can get long (e.g. contributors,
+ * creators, description, source). Shows at most
+ * --tss-ontology-info-max-lines lines (default 5) and scrolls the rest.
+ * Both variables can be overridden on the widget's container, e.g.
+ * .my-widget { --tss-ontology-info-max-lines: 8; --tss-ontology-info-bg: #fafafa; }
+ */
+.ontology-info-scrollable {
+  /*
+   * Gap between the text and the top/bottom edge of the box. A transparent
+   * border is used instead of padding because padding scrolls away with the
+   * content, while a border stays put: the gap is there at every scroll
+   * position, not only at the very top and bottom.
+   */
+  --tss-ontology-info-gap-y: 0.5em;
+  box-sizing: border-box;
+  line-height: 1.5em;
+  max-height: calc(
+    var(--tss-ontology-info-max-lines, 5) * 1.5em + 2 *
+      var(--tss-ontology-info-gap-y)
+  );
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* long URLs break instead of adding a horizontal scrollbar */
+  overflow-wrap: anywhere;
+  border-block: var(--tss-ontology-info-gap-y) solid transparent;
+  padding-right: 0.5rem;
+  margin-bottom: 2px;
+  /*
+   * Scroll shadows: a soft shadow appears at the top/bottom edge only while
+   * there is hidden content in that direction (overlay scrollbars, e.g. on
+   * macOS, are invisible until the user scrolls). The two "local" covers move
+   * with the content and hide the shadows when the edge is reached.
+   */
+  background:
+    linear-gradient(var(--tss-ontology-info-bg, #fff) 30%, transparent) top /
+      100% 2em no-repeat local,
+    linear-gradient(transparent, var(--tss-ontology-info-bg, #fff) 70%) bottom /
+      100% 2em no-repeat local,
+    radial-gradient(farthest-side at 50% 0, rgba(0, 0, 0, 0.18), transparent)
+      top / 100% 8px no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, rgba(0, 0, 0, 0.18), transparent)
+      bottom / 100% 8px no-repeat scroll;
+}
+
+/*
+ * Always-visible scrollbar with a thin gray rail, so the height of the
+ * scrollable area is clear. Browsers only draw a scrollbar when the content
+ * actually overflows, so short sections get no rail.
+ * Chrome / Edge / Safari: the rail is a 1px line along the middle of the track
+ * and the thumb slides over it.
+ */
+@supports selector(::-webkit-scrollbar) {
+  /*
+   * EUI's global styles set scrollbar-color on <html> (it is inherited), and
+   * Chrome 121+ ignores ::-webkit-scrollbar while scrollbar-color/-width are
+   * set. Reset both here so the styles below take effect.
+   */
+  .ontology-info-scrollable {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+}
+
+.ontology-info-scrollable::-webkit-scrollbar {
+  width: 10px;
+}
+
+.ontology-info-scrollable::-webkit-scrollbar-track {
+  background: linear-gradient(
+      var(--tss-ontology-info-scrollbar-rail, #d3dae6),
+      var(--tss-ontology-info-scrollbar-rail, #d3dae6)
+    )
+    center / 1px 100% no-repeat;
+}
+
+.ontology-info-scrollable::-webkit-scrollbar-thumb {
+  background-color: var(--tss-ontology-info-scrollbar-thumb, #98a2b3);
+  border-radius: 5px;
+  /* transparent border makes the thumb look slimmer than the track */
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.ontology-info-scrollable::-webkit-scrollbar-thumb:hover {
+  background-color: var(--tss-ontology-info-scrollbar-thumb-hover, #69707d);
+}
+
+/*
+ * Firefox has no ::-webkit-scrollbar; it gets a thin scrollbar with a light
+ * gray track instead. Scoped with @supports because in Chrome 121+ setting
+ * scrollbar-color would switch off the ::-webkit-scrollbar styles above.
+ */
+@supports not selector(::-webkit-scrollbar) {
+  .ontology-info-scrollable {
+    scrollbar-width: thin;
+    scrollbar-color: var(--tss-ontology-info-scrollbar-thumb, #98a2b3)
+      var(--tss-ontology-info-scrollbar-rail, #d3dae6);
+  }
+}
+
+/* "div." raises specificity above the widget's ".euiText p" margin rule */
+.euiText div.ontology-info-scrollable > ul,
+.euiText div.ontology-info-scrollable > p {
+  margin-top: 0;
+  margin-bottom: 0;
+}

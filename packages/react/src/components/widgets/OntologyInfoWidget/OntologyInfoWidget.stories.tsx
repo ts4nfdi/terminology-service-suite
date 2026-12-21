@@ -4,7 +4,12 @@ import { OntologyInfoDescription } from "../../../app/widgetDescriptions";
 import { OntologyInfoWidget } from "./OntologyInfoWidget";
 import {
   NavigateToEBIPageArgs,
+  OntologyInfoHiddenSectionsArgs,
+  ontologyInfoHiddenSectionsPlay,
   ontologyInfoLinksPlay,
+  OntologyInfoRightColumnSectionsArgs,
+  ontologyInfoRightColumnSectionsPlay,
+  OntologyInfoUberonHiddenSectionsArgs,
   OntologyInfoWidget1Args,
   OntologyInfoWidget2Args,
   OntologyInfoWidgetOhdab,
@@ -59,4 +64,18 @@ export const OntologyInfoUberon: Story = {
 
 export const OntologyInfoOhdab: Story = {
   args: OntologyInfoWidgetOhdab,
+};
+
+export const OntologyInfoHiddenSections: Story = {
+  args: OntologyInfoHiddenSectionsArgs,
+  play: ontologyInfoHiddenSectionsPlay,
+};
+
+export const OntologyInfoUberonHiddenSections: Story = {
+  args: OntologyInfoUberonHiddenSectionsArgs,
+};
+
+export const OntologyInfoRightColumnSections: Story = {
+  args: OntologyInfoRightColumnSectionsArgs,
+  play: ontologyInfoRightColumnSectionsPlay,
 };

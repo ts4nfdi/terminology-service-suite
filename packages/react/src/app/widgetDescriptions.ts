@@ -359,9 +359,40 @@ The OLS4 API version provides enhanced data structure, more information, and gre
 Includes a list of annotations and creators related to the ontology, allowing users to view and interact with additional 
 details about the ontology.
 
-- **Interactive Links**: 
-The widget provides clickable links for the ontology's IRI, version IRI, and creators, allowing users to easily navigate 
+- **Interactive Links**:
+The widget provides clickable links for the ontology's IRI, version IRI, and creators, allowing users to easily navigate
 to related entities or resources.
+
+- **Scrollable Long Sections**:
+Long values (e.g. many contributors, a long description or source list) show at most 5 lines and scroll the rest.
+Short values such as links, dates and numbers are not affected.
+
+- **Configurable Sections**:
+Sections that are not needed can be hidden with \`hiddenSections\`, e.g. \`["Contributor", "Last loaded"]\`
+or \`"Contributor, Last loaded"\`.
+By default, all sections are shown.
+
+- **Right Column**:
+Sections can be moved to a second column on the right with \`rightColumnSections\`, e.g. \`["Contributor", "Creator"]\`
+or \`"Contributor, Creator"\`.
+On narrow screens the right column moves below the other sections. A section listed in both options is hidden.
+
+#### Naming Sections:
+In \`hiddenSections\` and \`rightColumnSections\`, a section is named by the title shown in the widget
+(e.g. \`"Contributor"\`, \`"Number of classes"\`) or by its id. Upper/lower case, spaces and the colon are ignored.
+Ids of the fixed sections: \`ontologyIri\`, \`versionIri\`, \`lastLoaded\`, \`ontologyId\`, \`version\`,
+\`numberOfClasses\`, \`logo\`. For all other sections (annotations), the annotation IRI or its last part
+(e.g. \`contributor\`) can be used. Unknown names are ignored.
+
+#### Styling:
+The layout can be adjusted with CSS variables on the widget's container, e.g.
+\`.my-widget { --tss-ontology-info-max-lines: 8; }\`:
+- \`--tss-ontology-info-max-lines\`: lines shown before a long section scrolls (default \`5\`)
+- \`--tss-ontology-info-bg\`: background color behind the scroll shadows (default \`#fff\`)
+- \`--tss-ontology-info-section-gap\`: space between sections (default \`0.75rem\`)
+- \`--tss-ontology-info-column-gap\`: space between the two columns (default \`2rem\`)
+- \`--tss-ontology-info-scrollbar-thumb\`, \`--tss-ontology-info-scrollbar-thumb-hover\`,
+\`--tss-ontology-info-scrollbar-rail\`: scrollbar colors
 `.trim();
 
 export const ResourcesDescription = `

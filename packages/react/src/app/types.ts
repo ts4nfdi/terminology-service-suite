@@ -837,10 +837,46 @@ export type MetadataWidgetProps = TabWidgetProps &
     showComparisonTitleInHeader?: boolean;
   };
 
+type OntologyInfoHiddenSectionsObj = {
+  /**
+   * Sections of the widget that should not be shown. If empty or not set, all sections are shown.
+   *
+   * A section can be named by the title shown in the widget, e.g. `"Contributor"`, `"Number of classes"`
+   * or `"Version IRI"`, or by its id, e.g. `"contributor"` or `"versionIri"`. Upper/lower case, spaces
+   * and the colon are ignored.
+   *
+   * Ids of the fixed sections: `ontologyIri`, `versionIri`, `lastLoaded`, `ontologyId`, `version`,
+   * `numberOfClasses`, `logo`. All other sections come from the ontology's annotations (e.g. contributor,
+   * creator, description, license, source); for those, the annotation's IRI or its last part
+   * (e.g. `contributor` for `http://purl.org/dc/elements/1.1/contributor`) can be used as the id.
+   *
+   * Given as a list or as one comma-separated string.
+   * Example: `["Contributor", "Last loaded", "logo"]` or `"Contributor, Last loaded, logo"`
+   */
+  hiddenSections?: string[] | string;
+};
+
+type OntologyInfoRightColumnSectionsObj = {
+  /**
+   * Sections of the widget that should be shown in a second column on the right, e.g. a long list of
+   * contributors. If empty or not set, all sections are shown in one column. On narrow screens the right
+   * column moves below the other sections.
+   *
+   * Sections are named in the same way as in `hiddenSections` (shown title or id). A section that is
+   * also listed in `hiddenSections` is not shown.
+   *
+   * Given as a list or as one comma-separated string.
+   * Example: `["Contributor", "Creator"]` or `"Contributor, Creator"`
+   */
+  rightColumnSections?: string[] | string;
+};
+
 export type OntologyInfoPresentationProps = HasTitleObj &
   ShowBadgesObj &
   ContainerWidthObj &
   OnNavigates &
+  OntologyInfoHiddenSectionsObj &
+  OntologyInfoRightColumnSectionsObj &
   CssClassNameObj & {
     ontology?: Ontology;
     isLoading?: boolean;
@@ -855,6 +891,8 @@ export type OntologyInfoWidgetProps = ApiObj &
   UseLegacyObj &
   ContainerWidthObj &
   OnNavigates &
+  OntologyInfoHiddenSectionsObj &
+  OntologyInfoRightColumnSectionsObj &
   CssClassNameObj;
 
 export type ResourcesWidgetProps = ApiObj &
