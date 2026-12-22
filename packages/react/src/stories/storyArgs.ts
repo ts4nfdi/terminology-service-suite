@@ -145,6 +145,43 @@ export const entityTypeArgTypeHierarchy = {
     `,
   },
 };
+const entityInfoSectionNamesDescription =
+  'Given as a list (e.g. `["Synonyms", "In Subsets"]`) or as one comma-separated string (e.g. `"Synonyms, In Subsets"`). ' +
+  "In the Controls panel, type the names separated by commas.<br><br>" +
+  'A section can be named by the title shown in the widget (e.g. `"Synonyms"`, `"In Subsets"`) ' +
+  'or by its id (e.g. `"synonyms"`, `"subsets"`). Upper/lower case, spaces and the colon are ignored.<br><br>' +
+  "**Ids of the fixed sections:** `label`, `curie`, `description`, `synonyms`; for classes `subsets`, `hasKey`; " +
+  "for properties `characteristics`, `domain`, `range`; for individuals `formulas`, `formulaSymbols`, " +
+  "`propertyAssertions`. All other sections come from the entity's annotations; for those, the " +
+  "annotation IRI or its last part can be used.";
+export const entityInfoHiddenSectionsArgType: ArgTypes = {
+  hiddenSections: {
+    required: false,
+    control: "text",
+    description:
+      "Sections that should not be shown. If empty, all sections are shown.<br><br>" +
+      entityInfoSectionNamesDescription,
+    table: {
+      type: { summary: "string[] | string" },
+      defaultValue: { summary: "[]" },
+    },
+  },
+};
+export const entityInfoRightColumnSectionsArgType: ArgTypes = {
+  rightColumnSections: {
+    required: false,
+    control: "text",
+    description:
+      "Sections that should be shown in a second column on the right. If empty, all sections are shown " +
+      "in one column. On narrow screens the right column moves below the other sections. A section that " +
+      "is also listed in hiddenSections is not shown.<br><br>" +
+      entityInfoSectionNamesDescription,
+    table: {
+      type: { summary: "string[] | string" },
+      defaultValue: { summary: "[]" },
+    },
+  },
+};
 export const selectionChangedEventArgType = {
   selectionChangedEvent: {
     required: true,

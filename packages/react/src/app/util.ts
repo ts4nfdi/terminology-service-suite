@@ -61,6 +61,52 @@ export function deUnderscore(str: string): string {
 }
 
 /**
+ * Makes a section name comparable: case, spaces and punctuation are ignored,
+ * e.g. "In Subsets:", "in subsets" and "inSubsets" all become "insubsets".
+ */
+function normalizeSectionName(name: string): string {
+  return name.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+}
+
+/**
+ * Returns the section names of `hiddenSections` or `rightColumnSections` in a
+ * comparable form. The names can be given as a list or as one comma-separated
+ * string (e.g. "Synonyms, In Subsets"). Entries that are not strings are
+ * ignored, so wrong input (e.g. from the JS package) does not break a widget.
+ * @param names the section names given to the widget
+ */
+export function toSectionNames(names?: string[] | string): string[] {
+  const list: unknown[] = Array.isArray(names)
+    ? names
+    : typeof names === "string"
+      ? names.split(",")
+      : [];
+  return list
+    .filter((name): name is string => typeof name === "string")
+    .map(normalizeSectionName)
+    .filter(Boolean);
+}
+
+/**
+ * Returns true if a section is in {@link names} (from {@link toSectionNames}).
+ * A section can be named by its id, the last part of its id if it is an IRI
+ * (e.g. "definition" for ".../IAO_0000115#definition") or its shown title.
+ * @param names the comparable section names
+ * @param id the id of the section, e.g. "synonyms" or an annotation IRI
+ * @param title the title shown in the widget, e.g. "Synonyms"
+ */
+export function isSectionInList(
+  names: string[],
+  id: string,
+  title: string,
+): boolean {
+  const lastPartOfId = id.split(/[/#]/).pop() ?? id;
+  return [id, lastPartOfId, title].some((name) =>
+    names.includes(normalizeSectionName(name)),
+  );
+}
+
+/**
  * Returns trimmed api (omits /api/v2 at the end)
  * @param api
  */

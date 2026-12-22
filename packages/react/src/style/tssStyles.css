@@ -72,6 +72,113 @@ button {
   text-decoration: underline;
 }
 
+/*
+ * Sections of the EntityInfoWidget. All variables can be overridden on the
+ * widget's container, e.g. .my-widget { --tss-section-max-lines: 8; }
+ */
+
+/*
+ * Two columns, used when rightColumnSections is set. When the widget is too
+ * narrow for both, the right column wraps below the main column.
+ */
+.tss-section-columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--tss-section-column-gap, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.tss-section-column-main {
+  flex: 2 1 18rem;
+  min-width: 0;
+}
+
+.tss-section-column-right {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+/*
+ * Long values (e.g. synonyms, subsets) show at most --tss-section-max-lines
+ * lines (default 5) and scroll the rest. The transparent border keeps a small
+ * gap to the edges also while scrolling (padding would scroll away).
+ */
+.tss-section-scrollable {
+  box-sizing: border-box;
+  line-height: 1.5em;
+  max-height: calc(var(--tss-section-max-lines, 5) * 1.5em + 1em);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  border-block: 0.5em solid transparent;
+  padding-right: 0.5rem;
+  margin-bottom: 2px;
+  /* soft shadows at the top/bottom edge while there is more to scroll */
+  background:
+    linear-gradient(var(--tss-section-bg, #fff) 30%, transparent) top / 100% 2em
+      no-repeat local,
+    linear-gradient(transparent, var(--tss-section-bg, #fff) 70%) bottom / 100%
+      2em no-repeat local,
+    radial-gradient(farthest-side at 50% 0, rgba(0, 0, 0, 0.18), transparent)
+      top / 100% 8px no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, rgba(0, 0, 0, 0.18), transparent)
+      bottom / 100% 8px no-repeat scroll;
+}
+
+/*
+ * Always-visible scrollbar with a thin rail (Chrome, Edge, Safari). EUI sets
+ * scrollbar-color on <html>, which turns off ::-webkit-scrollbar in Chrome
+ * 121+, so it is reset here.
+ */
+@supports selector(::-webkit-scrollbar) {
+  .tss-section-scrollable {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+}
+
+.tss-section-scrollable::-webkit-scrollbar {
+  width: 10px;
+}
+
+.tss-section-scrollable::-webkit-scrollbar-track {
+  background: linear-gradient(
+      var(--tss-section-scrollbar-rail, #d3dae6),
+      var(--tss-section-scrollbar-rail, #d3dae6)
+    )
+    center / 1px 100% no-repeat;
+}
+
+.tss-section-scrollable::-webkit-scrollbar-thumb {
+  background-color: var(--tss-section-scrollbar-thumb, #98a2b3);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.tss-section-scrollable::-webkit-scrollbar-thumb:hover {
+  background-color: var(--tss-section-scrollbar-thumb-hover, #69707d);
+}
+
+/* Firefox has no ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  .tss-section-scrollable {
+    scrollbar-width: thin;
+    scrollbar-color: var(--tss-section-scrollbar-thumb, #98a2b3)
+      var(--tss-section-scrollbar-rail, #d3dae6);
+  }
+}
+
+/* margins inside the box would show up as empty space while scrolling */
+.euiText div.tss-section-scrollable > :first-child {
+  margin-top: 0;
+}
+
+.euiText div.tss-section-scrollable > :last-child {
+  margin-bottom: 0;
+}
+
 .ontology-logo {
   max-width: 8rem;
   max-height: 8rem;

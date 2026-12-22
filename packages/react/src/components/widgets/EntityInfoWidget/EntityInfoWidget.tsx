@@ -24,20 +24,25 @@ function EntityInfoWidget(props: EntityInfoWidgetProps): React.JSX.Element {
 
   const olsApi = new OlsEntityApi(api);
 
+  // The query key only has the props that change what is fetched, so that
+  // e.g. changing hiddenSections does not load the entity again.
   const {
     data: entity,
     isLoading: isLoadingEntity,
     isError: isErrorEntity,
     error: errorEntity,
-  } = useQuery(["entityInfo", props], () => {
-    return olsApi.getEntityObject(
-      iri,
-      entityType,
-      ontologyId,
-      parameter,
-      useLegacy,
-    );
-  });
+  } = useQuery(
+    ["entityInfo", api, iri, ontologyId, entityType, parameter, useLegacy],
+    () => {
+      return olsApi.getEntityObject(
+        iri,
+        entityType,
+        ontologyId,
+        parameter,
+        useLegacy,
+      );
+    },
+  );
 
   return (
     <EntityInfoPresentation
@@ -77,6 +82,8 @@ function WrappedEntitiyInfoWidget(
           onNavigateToEntity={props.onNavigateToEntity}
           onNavigateToOntology={props.onNavigateToOntology}
           onNavigateToDisambiguate={props.onNavigateToDisambiguate}
+          hiddenSections={props.hiddenSections}
+          rightColumnSections={props.rightColumnSections}
         />
       </QueryClientProvider>
     </EuiProvider>
