@@ -294,6 +294,39 @@ export type DataContentPresentationProps = EuiTextProps & {
   dataUpdatedAt?: number;
 };
 
+type EntityInfoHiddenSectionsObj = {
+  /**
+   * Sections of the widget that should not be shown. If empty or not set, all sections are shown.
+   *
+   * A section can be named by the title shown in the widget, e.g. `"Synonyms"` or `"In Subsets"`,
+   * or by its id, e.g. `"synonyms"` or `"subsets"`. Upper/lower case, spaces and the colon are ignored.
+   *
+   * Ids of the fixed sections: `label`, `curie`, `description`, `synonyms`; for classes `subsets`,
+   * `hasKey`; for properties `characteristics`, `domain`, `range`; for individuals `formulas`,
+   * `formulaSymbols`, `propertyAssertions`. All other sections come from the entity's annotations;
+   * for those, the annotation's IRI or its last part can be used as the id.
+   *
+   * Given as a list or as one comma-separated string.
+   * Example: `["Synonyms", "In Subsets"]` or `"Synonyms, In Subsets"`
+   */
+  hiddenSections?: string[] | string;
+};
+
+type EntityInfoRightColumnSectionsObj = {
+  /**
+   * Sections of the widget that should be shown in a second column on the right, e.g. a long list of
+   * synonyms. If empty or not set, all sections are shown in one column. On narrow screens the right
+   * column moves below the other sections.
+   *
+   * Sections are named in the same way as in `hiddenSections` (shown title or id). A section that is
+   * also listed in `hiddenSections` is not shown.
+   *
+   * Given as a list or as one comma-separated string.
+   * Example: `["Synonyms", "In Subsets"]` or `"Synonyms, In Subsets"`
+   */
+  rightColumnSections?: string[] | string;
+};
+
 export type EntityInfoWidgetProps = ApiObj &
   OptionalEntityTypeObj &
   OptionalOntologyIdObj &
@@ -302,7 +335,9 @@ export type EntityInfoWidgetProps = ApiObj &
   ShowBadgesObj &
   ParameterObj &
   UseLegacyObj &
-  OnNavigates;
+  OnNavigates &
+  EntityInfoHiddenSectionsObj &
+  EntityInfoRightColumnSectionsObj;
 
 export type EntityInfoPresentationProps = ApiObj &
   ForcedIriObj &
@@ -311,6 +346,8 @@ export type EntityInfoPresentationProps = ApiObj &
   ShowBadgesObj &
   UseLegacyObj &
   OnNavigates &
+  EntityInfoHiddenSectionsObj &
+  EntityInfoRightColumnSectionsObj &
   EuiTextProps & {
     /**
      * The already resolved entity whose information is shown.

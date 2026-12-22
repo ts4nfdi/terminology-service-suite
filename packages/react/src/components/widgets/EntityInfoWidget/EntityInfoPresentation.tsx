@@ -10,7 +10,7 @@ import {
   EuiSpacer,
   EuiText,
 } from "@elastic/eui";
-import { Fragment, ReactElement } from "react";
+import { Fragment, ReactElement, ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "react-query";
 import { EntityInfoPresentationProps } from "../../../app";
 import {
@@ -21,7 +21,9 @@ import {
   deUnderscore,
   getEntityTypeName,
   getErrorMessageToDisplay,
+  isSectionInList,
   randomString,
+  toSectionNames,
 } from "../../../app/util";
 import {
   Class,
@@ -36,6 +38,7 @@ import {
   isProperty,
 } from "../../../model/ModelTypeCheck";
 import Reified from "../../../model/Reified";
+import "../../../style/tssStyles.css";
 import ClassExpression from "../../helperComponents/ClassExpression";
 import EntityLink from "../../helperComponents/EntityLink";
 import RenderedReified from "../../helperComponents/RenderedReified";
@@ -43,6 +46,17 @@ import Tooltip from "../../helperComponents/Tooltip";
 import { MathFormulaWidget } from "../MetadataWidget";
 
 const DEFAULT_HAS_TITLE = true;
+
+/**
+ * One section of the widget, e.g. "Synonyms". The id and title are used to
+ * find the section in hiddenSections and rightColumnSections.
+ */
+type InfoSection = {
+  id: string;
+  title: string;
+  /** null if the entity has no data for this section */
+  content: ReactNode;
+};
 
 type FormulaSymbolRow = {
   symbol: ReactElement;
@@ -75,6 +89,8 @@ function EntityInfoPresentation(
     onNavigateToEntity,
     onNavigateToOntology,
     onNavigateToDisambiguate,
+    hiddenSections,
+    rightColumnSections,
     ...rest
   } = props;
 
@@ -84,18 +100,15 @@ function EntityInfoPresentation(
     onNavigateToDisambiguate,
   };
 
-  function getLabelSection(entity: Entity): ReactElement {
+  function getLabelSection(entity: Entity): ReactElement | null {
+    if (!entity.getLabel()) return null;
     return (
       <>
-        {entity.getLabel() && (
-          <>
-            <EuiFlexItem>
-              <b>Label:</b>
-              {entity.getLabel()}
-            </EuiFlexItem>
-            <EuiSpacer />
-          </>
-        )}
+        <EuiFlexItem>
+          <b>Label:</b>
+          {entity.getLabel()}
+        </EuiFlexItem>
+        <EuiSpacer />
       </>
     );
   }
@@ -104,19 +117,16 @@ function EntityInfoPresentation(
    * Shows the CURIE, which only the v2 API provides. getShortForm() is not used
    * because it falls back to the short form (e.g. "altLabel"), which is no CURIE.
    */
-  function getCurieSection(entity: Entity): ReactElement {
+  function getCurieSection(entity: Entity): ReactElement | null {
     const curie = entity.properties["curie"];
+    if (!curie) return null;
     return (
       <>
-        {curie && (
-          <>
-            <EuiFlexItem>
-              <b>CURIE:</b>
-              {curie}
-            </EuiFlexItem>
-            <EuiSpacer />
-          </>
-        )}
+        <EuiFlexItem>
+          <b>CURIE:</b>
+          {curie}
+        </EuiFlexItem>
+        <EuiSpacer />
       </>
     );
   }
@@ -199,155 +209,138 @@ function EntityInfoPresentation(
     );
   }
 
-  function getDescriptionSection(entity: Entity): ReactElement {
+  function getDescriptionSection(entity: Entity): ReactElement | null {
+    if (!entity.getDescription()) return null;
     return (
       <>
-        {entity.getDescription() && (
-          <>
-            <EuiFlexItem>
-              <span>
-                <b>Description:</b>
-                {getIriTooltip(entity.properties["definitionProperty"])}
-              </span>
-              {entity.getDescriptionAsArray().map((description) => (
-                <div key={randomString()}>
-                  {getValueWithAxioms(entity, description)}
-                </div>
-              ))}
-            </EuiFlexItem>
-            <EuiSpacer />
-          </>
-        )}
+        <EuiFlexItem>
+          <span>
+            <b>Description:</b>
+            {getIriTooltip(entity.properties["definitionProperty"])}
+          </span>
+          <div className="tss-section-scrollable">
+            {entity.getDescriptionAsArray().map((description) => (
+              <div key={randomString()}>
+                {getValueWithAxioms(entity, description)}
+              </div>
+            ))}
+          </div>
+        </EuiFlexItem>
+        <EuiSpacer />
       </>
     );
   }
 
-  function getSynonymsSection(entity: Entity): ReactElement {
+  function getSynonymsSection(entity: Entity): ReactElement | null {
+    if (entity.getSynonyms().length === 0) return null;
     return (
-      <>
-        {entity.getSynonyms().length > 0 && (
-          <>
-            <EuiFlexItem>
-              <span>
-                <b>Synonyms:</b>
-                {getIriTooltip(entity.properties["synonymProperty"])}
-              </span>
-              {entity.getSynonyms().length > 1 ? (
-                <>
-                  <ul>
-                    {entity.getSynonyms().map((synonym) => {
-                      return (
-                        <li key={randomString()} id={synonym.value}>
-                          {getValueWithAxioms(entity, synonym)}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  <p></p>
-                </>
-              ) : (
-                <>
-                  {getValueWithAxioms(entity, entity.getSynonyms()[0])}
-                  <p></p>
-                </>
-              )}
-            </EuiFlexItem>
-          </>
-        )}
-      </>
+      <EuiFlexItem>
+        <span>
+          <b>Synonyms:</b>
+          {getIriTooltip(entity.properties["synonymProperty"])}
+        </span>
+        <div className="tss-section-scrollable">
+          {entity.getSynonyms().length > 1 ? (
+            <ul>
+              {entity.getSynonyms().map((synonym) => {
+                return (
+                  <li key={randomString()} id={synonym.value}>
+                    {getValueWithAxioms(entity, synonym)}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            getValueWithAxioms(entity, entity.getSynonyms()[0])
+          )}
+        </div>
+        <EuiSpacer size="m" />
+      </EuiFlexItem>
     );
   }
 
-  function getHasKeySection(term: Class): ReactElement {
+  function getHasKeySection(term: Class): ReactElement | null {
     const keys = term.getHasKey();
+    if (keys.length === 0) return null;
     return (
-      <>
-        {keys.length > 0 && (
-          <>
-            <EuiFlexItem>
-              <b>Has Key:</b>
-              {keys.length > 1 ? (
-                <>
-                  <ul>
-                    {keys.map((keys) => {
-                      return (
-                        <li key={randomString()}>
-                          <ClassExpression
-                            parentEntity={term}
-                            linkedEntities={term.getLinkedEntities()}
-                            currentResponsePath={keys}
-                            showBadges={showBadges}
-                            onNavigates={onNavigates}
-                          />
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  <p></p>
-                </>
-              ) : (
-                <p>
-                  <ClassExpression
-                    parentEntity={term}
-                    linkedEntities={term.getLinkedEntities()}
-                    currentResponsePath={keys[0]}
-                    showBadges={showBadges}
-                    onNavigates={onNavigates}
-                  />
-                </p>
-              )}
-            </EuiFlexItem>
-          </>
-        )}
-      </>
+      <EuiFlexItem>
+        <b>Has Key:</b>
+        <div className="tss-section-scrollable">
+          {keys.length > 1 ? (
+            <ul>
+              {keys.map((keys) => {
+                return (
+                  <li key={randomString()}>
+                    <ClassExpression
+                      parentEntity={term}
+                      linkedEntities={term.getLinkedEntities()}
+                      currentResponsePath={keys}
+                      showBadges={showBadges}
+                      onNavigates={onNavigates}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p>
+              <ClassExpression
+                parentEntity={term}
+                linkedEntities={term.getLinkedEntities()}
+                currentResponsePath={keys[0]}
+                showBadges={showBadges}
+                onNavigates={onNavigates}
+              />
+            </p>
+          )}
+        </div>
+        <EuiSpacer size="m" />
+      </EuiFlexItem>
     );
   }
 
-  function getSubsetsSection(term: Class): ReactElement {
+  function getSubsetsSection(term: Class): ReactElement | null {
+    if (term.getSubsets().length === 0) return null;
     return (
-      <>
-        {term.getSubsets().length > 0 && (
-          <>
-            <EuiFlexItem>
-              <b>In Subsets:</b>
-              {term.getSubsets().length > 1 ? (
-                <>
-                  <ul>
-                    {term.getSubsets().map((subset) => {
-                      return (
-                        <li key={randomString()} id={subset + randomString()}>
-                          <EntityLink
-                            parentEntity={term}
-                            linkedEntities={term.getLinkedEntities()}
-                            iri={subset}
-                            showBadges={showBadges}
-                            onNavigates={onNavigates}
-                          />
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  <p></p>
-                </>
-              ) : (
-                <p>
-                  <EntityLink
-                    parentEntity={term}
-                    linkedEntities={term.getLinkedEntities()}
-                    iri={term.getSubsets()[0]}
-                    showBadges={showBadges}
-                    onNavigates={onNavigates}
-                  />
-                </p>
-              )}
-            </EuiFlexItem>
-          </>
-        )}
-      </>
+      <EuiFlexItem>
+        <b>In Subsets:</b>
+        <div className="tss-section-scrollable">
+          {term.getSubsets().length > 1 ? (
+            <ul>
+              {term.getSubsets().map((subset) => {
+                return (
+                  <li key={randomString()} id={subset + randomString()}>
+                    <EntityLink
+                      parentEntity={term}
+                      linkedEntities={term.getLinkedEntities()}
+                      iri={subset}
+                      showBadges={showBadges}
+                      onNavigates={onNavigates}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p>
+              <EntityLink
+                parentEntity={term}
+                linkedEntities={term.getLinkedEntities()}
+                iri={term.getSubsets()[0]}
+                showBadges={showBadges}
+                onNavigates={onNavigates}
+              />
+            </p>
+          )}
+        </div>
+        <EuiSpacer size="m" />
+      </EuiFlexItem>
     );
   }
 
-  function getPropertyCharacteristicsSection(property: Property): ReactElement {
+  function getPropertyCharacteristicsSection(
+    property: Property,
+  ): ReactElement | null {
     const characteristics = property
       .getRdfTypes()
       .map((type) => {
@@ -364,124 +357,114 @@ function EntityInfoPresentation(
       })
       .filter((type) => !!type);
 
+    // at most 7 short entries, so no scrolling
+    if (characteristics.length === 0) return null;
     return (
-      <>
-        {characteristics.length > 0 && (
+      <EuiFlexItem>
+        <b>Characteristics:</b>
+        {characteristics.length > 1 ? (
           <>
-            <EuiFlexItem>
-              <b>Characteristics:</b>
-              {characteristics.length > 1 ? (
-                <>
-                  <ul>
-                    {characteristics
-                      .map((characteristic) => {
-                        return <li key={randomString()}>{characteristic}</li>;
-                      })
-                      .sort()}
-                  </ul>
-                  <p></p>
-                </>
-              ) : (
-                <p>{characteristics[0]}</p>
-              )}
-            </EuiFlexItem>
+            <ul>
+              {characteristics
+                .map((characteristic) => {
+                  return <li key={randomString()}>{characteristic}</li>;
+                })
+                .sort()}
+            </ul>
+            <p></p>
           </>
+        ) : (
+          <p>{characteristics[0]}</p>
         )}
-      </>
+      </EuiFlexItem>
     );
   }
 
-  function getDomainSection(property: Property): ReactElement {
+  function getDomainSection(property: Property): ReactElement | null {
     const domains = property.getDomain();
+    if (domains.length === 0) return null;
     return (
-      <>
-        {domains.length > 0 && (
-          <>
-            <EuiFlexItem>
-              <b>Domain:</b>
-              {domains.length > 1 ? (
-                <>
-                  <ul>
-                    {domains.map((domains) => {
-                      return (
-                        <li key={randomString()}>
-                          <ClassExpression
-                            parentEntity={property}
-                            linkedEntities={property.getLinkedEntities()}
-                            currentResponsePath={domains}
-                            showBadges={showBadges}
-                            onNavigates={onNavigates}
-                          />
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  <p></p>
-                </>
-              ) : (
-                <p>
-                  <ClassExpression
-                    parentEntity={property}
-                    linkedEntities={property.getLinkedEntities()}
-                    currentResponsePath={domains[0]}
-                    showBadges={showBadges}
-                    onNavigates={onNavigates}
-                  />
-                </p>
-              )}
-            </EuiFlexItem>
-          </>
-        )}
-      </>
+      <EuiFlexItem>
+        <b>Domain:</b>
+        <div className="tss-section-scrollable">
+          {domains.length > 1 ? (
+            <ul>
+              {domains.map((domains) => {
+                return (
+                  <li key={randomString()}>
+                    <ClassExpression
+                      parentEntity={property}
+                      linkedEntities={property.getLinkedEntities()}
+                      currentResponsePath={domains}
+                      showBadges={showBadges}
+                      onNavigates={onNavigates}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p>
+              <ClassExpression
+                parentEntity={property}
+                linkedEntities={property.getLinkedEntities()}
+                currentResponsePath={domains[0]}
+                showBadges={showBadges}
+                onNavigates={onNavigates}
+              />
+            </p>
+          )}
+        </div>
+        <EuiSpacer size="m" />
+      </EuiFlexItem>
     );
   }
 
-  function getRangeSection(property: Property): ReactElement {
+  function getRangeSection(property: Property): ReactElement | null {
     const ranges = property.getRange();
+    if (ranges.length === 0) return null;
     return (
-      <>
-        {ranges.length > 0 && (
-          <EuiFlexItem>
-            <b>Range:</b>
-            {ranges.length > 1 ? (
-              <>
-                <ul>
-                  {ranges.map((ranges) => {
-                    return (
-                      <li key={randomString()}>
-                        <ClassExpression
-                          parentEntity={property}
-                          linkedEntities={property.getLinkedEntities()}
-                          currentResponsePath={ranges}
-                          showBadges={showBadges}
-                          onNavigates={onNavigates}
-                        />
-                      </li>
-                    );
-                  })}
-                </ul>
-                <p></p>
-              </>
-            ) : (
-              <p>
-                <ClassExpression
-                  parentEntity={property}
-                  linkedEntities={property.getLinkedEntities()}
-                  currentResponsePath={ranges[0]}
-                  showBadges={showBadges}
-                  onNavigates={onNavigates}
-                />
-              </p>
-            )}
-          </EuiFlexItem>
-        )}
-      </>
+      <EuiFlexItem>
+        <b>Range:</b>
+        <div className="tss-section-scrollable">
+          {ranges.length > 1 ? (
+            <ul>
+              {ranges.map((ranges) => {
+                return (
+                  <li key={randomString()}>
+                    <ClassExpression
+                      parentEntity={property}
+                      linkedEntities={property.getLinkedEntities()}
+                      currentResponsePath={ranges}
+                      showBadges={showBadges}
+                      onNavigates={onNavigates}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p>
+              <ClassExpression
+                parentEntity={property}
+                linkedEntities={property.getLinkedEntities()}
+                currentResponsePath={ranges[0]}
+                showBadges={showBadges}
+                onNavigates={onNavigates}
+              />
+            </p>
+          )}
+        </div>
+        <EuiSpacer size="m" />
+      </EuiFlexItem>
     );
   }
 
-  function getIndividualPropertyAssertionsSection(
-    individual: Individual,
-  ): ReactElement {
+  /**
+   * The sections of an individual: formulas, formula symbols and property
+   * assertions.
+   */
+  function getIndividualSections(individual: Individual): InfoSection[] {
     const propertyIris = Object.keys(individual.properties);
 
     const negativeProperties = propertyIris.filter((key) =>
@@ -540,13 +523,18 @@ function EntityInfoPresentation(
      * e.g. "Defining formula" or "In defining formula", with the info icon.
      * @param iris the IRIs of the properties the formulas belong to
      */
+    function getFormulaTitleText(iris: Set<string>): string {
+      return [...iris]
+        .map((iri) =>
+          capitalize(individual.getLinkedEntities().getLabelForIri(iri) || iri),
+        )
+        .join(", ");
+    }
+
     function getFormulaTitle(iris: Set<string>): ReactElement {
-      const labels = [...iris].map((iri) =>
-        capitalize(individual.getLinkedEntities().getLabelForIri(iri) || iri),
-      );
       return (
         <div>
-          <b>{labels.join(", ")}:</b>
+          <b>{getFormulaTitleText(iris)}:</b>
           {getIriTooltip([...iris])}
         </div>
       );
@@ -819,125 +807,184 @@ function EntityInfoPresentation(
       }
     }
 
-    return (
-      <>
-        {formulaAssertions.length > 0 && (
-          <EuiFlexItem style={{ marginBottom: "16px" }}>
-            {getFormulaTitle(formulaIris)}
-            {formulaAssertions}
-          </EuiFlexItem>
-        )}
-        {formulaSymbolRows.length > 0 && (
-          <EuiFlexItem style={{ marginBottom: "20px", maxWidth: "720px" }}>
-            {getFormulaTitle(formulaSymbolIris)}
-            <EuiBasicTable<FormulaSymbolRow>
-              tableCaption="Formula symbols"
-              responsiveBreakpoint={false}
-              tableLayout="auto"
-              items={[...formulaSymbolRows].sort((a, b) =>
-                a.sortValue.localeCompare(b.sortValue),
-              )}
-              columns={formulaSymbolColumns}
-            />
-          </EuiFlexItem>
-        )}
-        {propertyAssertions.length > 0 && (
-          <EuiFlexItem>
-            <b>Property assertions:</b>
-            {propertyAssertions.length > 1 ? (
-              <>
-                <ul>
-                  {propertyAssertions
-                    .map((pa) => {
-                      return (
-                        <li
-                          key={randomString()}
-                          style={{ marginBottom: "24px" }}
-                        >
-                          {pa}
-                        </li>
-                      );
-                    })
-                    .sort()}
-                </ul>
-                <p></p>
-              </>
-            ) : (
-              <p>{propertyAssertions[0]}</p>
-            )}
-          </EuiFlexItem>
-        )}
-      </>
-    );
-  }
-
-  function getAnnotationSection(thing: Thing): ReactElement {
-    return (
-      <>
-        {thing.getAnnotationPredicates().map((annoKey) => {
-          const annos = thing.getAnnotationById(annoKey);
-          if (annos.length == 0) return null;
-
-          if (annos.length && "value" in annos[0] && isMathML(annos[0].value)) {
-            return (
-              <Fragment key={annoKey}>
-                <EuiFlexItem grow={false} key={annoKey}>
-                  <span>
-                    <b>
-                      {capitalize(
-                        deUnderscore(
-                          deCamelCase(thing.getAnnotationTitleById(annoKey)),
-                        ),
-                      )}
-                      :
-                    </b>
-                    {getIriTooltip(annoKey)}
-                  </span>
-                  {renderMathFormulaIfMathMl(annoKey)}
-                </EuiFlexItem>
-              </Fragment>
-            );
-          }
-
-          return (
-            <Fragment key={annoKey}>
-              <EuiFlexItem grow={false}>
-                <span>
-                  <b>
-                    {capitalize(
-                      deUnderscore(
-                        deCamelCase(thing.getAnnotationTitleById(annoKey)),
-                      ),
-                    )}
-                    :
-                  </b>
-                  {getIriTooltip(annoKey)}
-                </span>
-                {annos.length > 1 ? (
-                  <>
-                    <ul>
-                      {annos.map((annotation) => {
+    // Formulas and the formula symbol table are not scrollable: formulas are
+    // rendered images of their own height and the table has its own layout.
+    return [
+      {
+        id: "formulas",
+        title: getFormulaTitleText(formulaIris),
+        content:
+          formulaAssertions.length > 0 ? (
+            <EuiFlexItem style={{ marginBottom: "16px" }}>
+              {getFormulaTitle(formulaIris)}
+              {formulaAssertions}
+            </EuiFlexItem>
+          ) : null,
+      },
+      {
+        id: "formulaSymbols",
+        title: getFormulaTitleText(formulaSymbolIris),
+        content:
+          formulaSymbolRows.length > 0 ? (
+            <EuiFlexItem style={{ marginBottom: "20px", maxWidth: "720px" }}>
+              {getFormulaTitle(formulaSymbolIris)}
+              <EuiBasicTable<FormulaSymbolRow>
+                tableCaption="Formula symbols"
+                responsiveBreakpoint={false}
+                tableLayout="auto"
+                items={[...formulaSymbolRows].sort((a, b) =>
+                  a.sortValue.localeCompare(b.sortValue),
+                )}
+                columns={formulaSymbolColumns}
+              />
+            </EuiFlexItem>
+          ) : null,
+      },
+      {
+        id: "propertyAssertions",
+        title: "Property assertions",
+        content:
+          propertyAssertions.length > 0 ? (
+            <EuiFlexItem>
+              <b>Property assertions:</b>
+              <div className="tss-section-scrollable">
+                {propertyAssertions.length > 1 ? (
+                  <ul>
+                    {propertyAssertions
+                      .map((pa) => {
                         return (
-                          <li key={randomString()} id={annotation.value}>
-                            {getValueWithAxioms(thing, annotation)}
+                          <li
+                            key={randomString()}
+                            style={{ marginBottom: "24px" }}
+                          >
+                            {pa}
                           </li>
                         );
-                      })}
-                    </ul>
-                    <p></p>
-                  </>
+                      })
+                      .sort()}
+                  </ul>
                 ) : (
-                  <>
-                    {getValueWithAxioms(thing, annos[0])}
-                    <p></p>
-                  </>
+                  <p>{propertyAssertions[0]}</p>
                 )}
+              </div>
+              <EuiSpacer size="m" />
+            </EuiFlexItem>
+          ) : null,
+      },
+    ];
+  }
+
+  function getAnnotationSections(thing: Thing): InfoSection[] {
+    return thing.getAnnotationPredicates().flatMap((annoKey) => {
+      const annos = thing.getAnnotationById(annoKey);
+      if (annos.length == 0) return [];
+
+      const title = capitalize(
+        deUnderscore(deCamelCase(thing.getAnnotationTitleById(annoKey))),
+      );
+      const titleElement = (
+        <span>
+          <b>{title}:</b>
+          {getIriTooltip(annoKey)}
+        </span>
+      );
+
+      // a formula is a rendered image of its own height, so it does not scroll
+      if (annos.length && "value" in annos[0] && isMathML(annos[0].value)) {
+        return [
+          {
+            id: annoKey,
+            title,
+            content: (
+              <EuiFlexItem grow={false}>
+                {titleElement}
+                {renderMathFormulaIfMathMl(annoKey)}
               </EuiFlexItem>
-            </Fragment>
-          );
-        })}
-      </>
-    );
+            ),
+          },
+        ];
+      }
+
+      return [
+        {
+          id: annoKey,
+          title,
+          content: (
+            <EuiFlexItem grow={false}>
+              {titleElement}
+              <div className="tss-section-scrollable">
+                {annos.length > 1 ? (
+                  <ul>
+                    {annos.map((annotation) => {
+                      return (
+                        <li key={randomString()} id={annotation.value}>
+                          {getValueWithAxioms(thing, annotation)}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : (
+                  getValueWithAxioms(thing, annos[0])
+                )}
+              </div>
+              <EuiSpacer size="m" />
+            </EuiFlexItem>
+          ),
+        },
+      ];
+    });
+  }
+
+  /**
+   * All sections in the order they are shown. The ids of the fixed sections
+   * are documented in EntityInfoHiddenSectionsObj (app/types.ts).
+   */
+  function getSections(entity: Entity): InfoSection[] {
+    return [
+      { id: "label", title: "Label", content: getLabelSection(entity) },
+      { id: "curie", title: "CURIE", content: getCurieSection(entity) },
+      {
+        id: "description",
+        title: "Description",
+        content: getDescriptionSection(entity),
+      },
+      {
+        id: "synonyms",
+        title: "Synonyms",
+        content: getSynonymsSection(entity),
+      },
+      ...(isClass(entity)
+        ? [
+            {
+              id: "subsets",
+              title: "In Subsets",
+              content: getSubsetsSection(entity),
+            },
+            {
+              id: "hasKey",
+              title: "Has Key",
+              content: getHasKeySection(entity),
+            },
+          ]
+        : []),
+      ...(isProperty(entity)
+        ? [
+            {
+              id: "characteristics",
+              title: "Characteristics",
+              content: getPropertyCharacteristicsSection(entity),
+            },
+            {
+              id: "domain",
+              title: "Domain",
+              content: getDomainSection(entity),
+            },
+            { id: "range", title: "Range", content: getRangeSection(entity) },
+          ]
+        : []),
+      ...(isIndividual(entity) ? getIndividualSections(entity) : []),
+      ...getAnnotationSections(entity),
+    ];
   }
 
   function isMathML(str: string): boolean {
@@ -963,6 +1010,55 @@ function EntityInfoPresentation(
     );
   }
 
+  function renderSections(sections: InfoSection[]): ReactNode {
+    return sections.map((section) => (
+      <Fragment key={section.id}>{section.content}</Fragment>
+    ));
+  }
+
+  /**
+   * Shows the sections in one column, or in two columns if rightColumnSections
+   * is set. Hidden sections and sections without data are left out.
+   */
+  function renderContent(entity: Entity): ReactNode {
+    const hiddenNames = toSectionNames(hiddenSections);
+    const rightNames = toSectionNames(rightColumnSections);
+
+    const sections = getSections(entity).filter(
+      (section) =>
+        section.content != null &&
+        !isSectionInList(hiddenNames, section.id, section.title),
+    );
+    const rightSections = sections.filter((section) =>
+      isSectionInList(rightNames, section.id, section.title),
+    );
+    const mainSections = sections.filter(
+      (section) => !rightSections.includes(section),
+    );
+
+    if (rightSections.length === 0) {
+      return <EuiText {...rest}>{renderSections(sections)}</EuiText>;
+    }
+
+    // On narrow screens the right column wraps below the main column
+    // (see .tss-section-columns in tssStyles.css).
+    return (
+      <div className="tss-section-columns">
+        {mainSections.length > 0 && (
+          <div className="tss-section-column-main">
+            <EuiText {...rest}>{renderSections(mainSections)}</EuiText>
+          </div>
+        )}
+        <div
+          className="tss-section-column-right"
+          data-testid="entity-info-right-column"
+        >
+          <EuiText {...rest}>{renderSections(rightSections)}</EuiText>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <EuiCard
       data-testid="entity-info"
@@ -978,33 +1074,7 @@ function EntityInfoPresentation(
       layout="horizontal"
     >
       {isLoading && <EuiLoadingSpinner size={"s"} />}
-      {entity !== undefined && (
-        <EuiText {...rest}>
-          {getLabelSection(entity)}
-          {getCurieSection(entity)}
-          {getDescriptionSection(entity)}
-          {getSynonymsSection(entity)}
-          {isClass(entity) && (
-            <>
-              {getSubsetsSection(entity)}
-              {getHasKeySection(entity)}
-            </>
-          )}
-
-          {isProperty(entity) && (
-            <>
-              {getPropertyCharacteristicsSection(entity)}
-              {getDomainSection(entity)}
-              {getRangeSection(entity)}
-            </>
-          )}
-
-          {isIndividual(entity) && (
-            <>{getIndividualPropertyAssertionsSection(entity)}</>
-          )}
-          {getAnnotationSection(entity)}
-        </EuiText>
-      )}
+      {entity !== undefined && renderContent(entity)}
       {error !== undefined && (
         <EuiText>{getErrorMessageToDisplay(error, "information")}</EuiText>
       )}
