@@ -59,8 +59,38 @@ mappings (relationships or equivalencies with other entities or terms).
 - **Visualization of Relationships**: Displays hierarchical relationships, such as parent-child mappings, and connections within the ontology.
 
 - **Semantic Annotations**: Includes key metadata such as display dame (how the entity is labeled in the UI), 
-legacy concept names (previous or deprecated identifiers), 
+legacy concept names (previous or deprecated identifiers),
 and hierarchy terms (placement of the entity within the ontology's structure).
+
+- **Scrollable Long Sections**:
+Long values (e.g. many synonyms, subsets or annotation values) show at most 5 lines and scroll the rest.
+
+- **Configurable Sections**:
+Sections that are not needed can be hidden with \`hiddenSections\`, e.g. \`["Synonyms", "In Subsets"]\`
+or \`"Synonyms, In Subsets"\`.
+By default, all sections are shown.
+
+- **Right Column**:
+Sections can be moved to a second column on the right with \`rightColumnSections\`, e.g. \`["Synonyms", "In Subsets"]\`
+or \`"Synonyms, In Subsets"\`.
+On narrow screens the right column moves below the other sections. A section listed in both options is hidden.
+
+#### Naming Sections:
+In \`hiddenSections\` and \`rightColumnSections\`, a section is named by the title shown in the widget
+(e.g. \`"Synonyms"\`, \`"In Subsets"\`) or by its id. Upper/lower case, spaces, underscores and the colon are ignored.
+Ids of the fixed sections: \`label\`, \`curie\`, \`description\`, \`synonyms\`; for classes \`subsets\`, \`hasKey\`;
+for properties \`characteristics\`, \`domain\`, \`range\`; for individuals \`formulas\`, \`formulaSymbols\`,
+\`propertyAssertions\`. For all other sections (annotations), the annotation IRI or its last part can be used.
+Unknown names are ignored.
+
+#### Styling:
+The layout can be adjusted with CSS variables on the widget's container, e.g.
+\`.my-widget { --tss-section-max-lines: 8; }\`:
+- \`--tss-section-max-lines\`: lines shown before a long section scrolls (default \`5\`)
+- \`--tss-section-bg\`: background color behind the scroll shadows (default \`#fff\`)
+- \`--tss-section-column-gap\`: space between the two columns (default \`2rem\`)
+- \`--tss-section-scrollbar-thumb\`, \`--tss-section-scrollbar-thumb-hover\`,
+\`--tss-section-scrollbar-rail\`: scrollbar colors
 `.trim();
 
 export const EntityRelationsDescription = `
