@@ -2,14 +2,18 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { EntityInfoDescription } from "../../../app/widgetDescriptions";
 import { EntityInfoWidget } from "./EntityInfoWidget";
 import {
+  entityInfoHiddenSectionsPlay,
+  entityInfoRightColumnSectionsPlay,
   EntityInfoWidgetStoryArgs,
   EntityInfoWidgetStoryArgTypes,
   IndividualInfoWidgetArgs,
   InfoWidgetBadgesArgs,
   InfoWidgetDomainArgs,
+  InfoWidgetHiddenSectionsArgs,
   InfoWidgetPropertyAssertionArgs,
   InfoWidgetPropertyCharacteristicsArgs,
   InfoWidgetRangeArgs,
+  InfoWidgetRightColumnSectionsArgs,
   MathFormularRepresentationArgs,
   NavigateToEBIPageArgs,
   OptionalEntityTypeLegacyAPIArgs,
@@ -84,4 +88,14 @@ export const SkosmosImport: Story = {
 
 export const MathFormularRepresentation: Story = {
   args: MathFormularRepresentationArgs,
+};
+
+export const InfoWidgetHiddenSections: Story = {
+  args: InfoWidgetHiddenSectionsArgs,
+  play: entityInfoHiddenSectionsPlay,
+};
+
+export const InfoWidgetRightColumnSections: Story = {
+  args: InfoWidgetRightColumnSectionsArgs,
+  play: entityInfoRightColumnSectionsPlay,
 };
