@@ -73,8 +73,19 @@ button {
 }
 
 /*
- * Sections of the EntityInfoWidget. All variables can be overridden on the
- * widget's container, e.g. .my-widget { --tss-section-max-lines: 8; }
+ * Entity links are buttons, which center their text and sit on the baseline of
+ * their last line. When a long name wraps (e.g. in a narrow widget), this keeps
+ * the text left-aligned and a list bullet next to the first line.
+ */
+button.clickable {
+  text-align: start;
+  vertical-align: text-top;
+}
+
+/*
+ * Sections of the EntityInfoWidget and the EntityRelationsWidget. All variables
+ * can be overridden on the widget's container,
+ * e.g. .my-widget { --tss-section-max-lines: 8; }
  */
 
 /*
