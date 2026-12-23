@@ -10,9 +10,11 @@ import {
   IndividualInfoWidgetArgs,
   InfoWidgetBadgesArgs,
   InfoWidgetDomainArgs,
+  InfoWidgetHiddenSectionsArgs,
   InfoWidgetPropertyAssertionArgs,
   InfoWidgetPropertyCharacteristicsArgs,
   InfoWidgetRangeArgs,
+  InfoWidgetRightColumnSectionsArgs,
   MathFormularRepresentationArgs,
   NavigateToEBIPageArgs,
   OptionalEntityTypeLegacyAPIArgs,
@@ -61,7 +63,9 @@ window['ts4nfdiWidgets'].createEntityInfo(
         showBadges:${args.showBadges},
         onNavigateToEntity:${args.onNavigateToEntity},
         onNavigateToOntology:${args.onNavigateToOntology},
-        onNavigateToDisambiguate:${args.onNavigateToDisambiguate}
+        onNavigateToDisambiguate:${args.onNavigateToDisambiguate},
+        hiddenSections:${JSON.stringify(args.hiddenSections ?? [])},
+        rightColumnSections:${JSON.stringify(args.rightColumnSections ?? [])}
     },
     document.querySelector('#entity_info_widget_container_${num}')
 )
@@ -122,4 +126,12 @@ export const SkosmosImport: Story = {
 
 export const MathFormularRepresentation: Story = {
   args: MathFormularRepresentationArgs,
+};
+
+export const InfoWidgetHiddenSections: Story = {
+  args: InfoWidgetHiddenSectionsArgs,
+};
+
+export const InfoWidgetRightColumnSections: Story = {
+  args: InfoWidgetRightColumnSectionsArgs,
 };

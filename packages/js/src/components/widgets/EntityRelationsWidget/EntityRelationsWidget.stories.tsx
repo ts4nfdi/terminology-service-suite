@@ -11,11 +11,13 @@ import {
   EntityRelationsWidgetStoryArgs,
   EntityRelationsWidgetStoryArgTypes,
   EquivalentToArgs,
+  HiddenSectionsArgs,
   InstancesArgs,
   InverseOfArgs,
   NavigateToEBIPageArgs,
   PropertyChainArgs,
   QualifiedCardinalityArgs,
+  RightColumnSectionsArgs,
   SingleValueArgs,
   SubEntityOfArgs,
 } from "@ts4nfdi/terminology-service-suite/src/components/widgets/EntityRelationsWidget/EntityRelationsWidgetStories";
@@ -57,7 +59,9 @@ window['ts4nfdiWidgets'].createEntityRelations(
         parameter:"${args.parameter}",
         onNavigateToEntity:${args.onNavigateToEntity},
         onNavigateToOntology:${args.onNavigateToOntology},
-        onNavigateToDisambiguate:${args.onNavigateToDisambiguate}
+        onNavigateToDisambiguate:${args.onNavigateToDisambiguate},
+        hiddenSections:${JSON.stringify(args.hiddenSections ?? [])},
+        rightColumnSections:${JSON.stringify(args.rightColumnSections ?? [])}
     },
     document.querySelector('#autocomplete_widget_container_${num}')
 )
@@ -114,4 +118,12 @@ export const QualifiedCardinality: Story = {
 
 export const NavigateToEBIPage: Story = {
   args: NavigateToEBIPageArgs,
+};
+
+export const HiddenSections: Story = {
+  args: HiddenSectionsArgs,
+};
+
+export const RightColumnSections: Story = {
+  args: RightColumnSectionsArgs,
 };

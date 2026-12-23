@@ -1,8 +1,11 @@
+import { expect, waitFor } from "storybook/test";
 import * as globals from "../../../app/globals";
 import { TIB_API_ENDPOINT } from "../../../app/globals";
 import { EntityTypeName } from "../../../model/ModelTypeCheck";
 import {
   apiArgType,
+  entityInfoHiddenSectionsArgType,
+  entityInfoRightColumnSectionsArgType,
   entityTypeArgType,
   hasTitleArgType,
   iriArgType,
@@ -27,6 +30,8 @@ export const EntityInfoWidgetStoryArgTypes = {
   ...onNavigateToEntityArgType,
   ...onNavigateToOntologyArgType,
   ...onNavigateToDisambiguateArgType,
+  ...entityInfoHiddenSectionsArgType,
+  ...entityInfoRightColumnSectionsArgType,
 };
 
 export const EntityInfoWidgetStoryArgs = {
@@ -41,6 +46,8 @@ export const EntityInfoWidgetStoryArgs = {
   onNavigateToEntity: "Console message",
   onNavigateToOntology: "Console message",
   onNavigateToDisambiguate: "Console message",
+  hiddenSections: "",
+  rightColumnSections: "",
 };
 
 export const TermInfoWidgetArgs = {
@@ -141,4 +148,95 @@ export const MathFormularRepresentationArgs = {
   useLegacy: false,
   iri: "https://portal.mardi4nfdi.de/entity/Q6674140",
   ontologyId: "mathmoddb",
+};
+
+export const InfoWidgetHiddenSectionsArgs = {
+  ...TermInfoWidgetArgs,
+  // mixes the ways a section can be named: shown title (with or without the
+  // colon, underscores and double spaces), id of a fixed section
+  hiddenSections:
+    "subsets, ALT DEFINITION:, Has SeroNet Authorized Value, Is Value For GDC Property, Legacy Concept Name, Maps To",
+};
+
+/**
+ * The section titles of the widget (e.g. "Synonyms:"), not the bold labels
+ * inside the values (e.g. axioms of a description).
+ */
+function getSectionTitles(container: Element | null): string[] {
+  if (!container) return [];
+  return Array.from(
+    container.querySelectorAll(".euiFlexItem > b, .euiFlexItem > span > b"),
+  ).map((b) => b.textContent ?? "");
+}
+
+/**
+ * Checks that the sections listed in hiddenSections are not rendered,
+ * while the other sections still are.
+ */
+export const entityInfoHiddenSectionsPlay = async ({
+  canvasElement,
+}: {
+  canvasElement: HTMLElement;
+}) => {
+  const titles = () => getSectionTitles(canvasElement);
+
+  await waitFor(
+    async () => {
+      await expect(titles()).toContain("Synonyms:");
+    },
+    { timeout: 5000 },
+  );
+
+  for (const hidden of [
+    "In Subsets:",
+    "ALT DEFINITION:",
+    "Has  Sero Net  Authorized_ Value:",
+    "Is  Value  For_GDC_ Property:",
+    "Legacy  Concept  Name:",
+    "Maps  To:",
+  ]) {
+    await expect(titles()).not.toContain(hidden);
+  }
+  for (const shown of ["Label:", "Description:", "Synonyms:", "Code:"]) {
+    await expect(titles()).toContain(shown);
+  }
+};
+
+export const InfoWidgetRightColumnSectionsArgs = {
+  ...TermInfoWidgetArgs,
+  // section titles as they are shown in the widget
+  rightColumnSections: "Synonyms, In Subsets",
+};
+
+/**
+ * Checks that the sections listed in rightColumnSections are shown in the
+ * right column (and only there), while the other sections stay on the left.
+ */
+export const entityInfoRightColumnSectionsPlay = async ({
+  canvasElement,
+}: {
+  canvasElement: HTMLElement;
+}) => {
+  const rightTitles = () =>
+    getSectionTitles(
+      canvasElement.querySelector('[data-testid="entity-info-right-column"]'),
+    );
+  const mainTitles = () =>
+    getSectionTitles(canvasElement.querySelector(".tss-section-column-main"));
+
+  await waitFor(
+    async () => {
+      await expect(rightTitles()).toContain("Synonyms:");
+    },
+    { timeout: 5000 },
+  );
+
+  // sorted, because the right column keeps the widget's order,
+  // not the order of rightColumnSections
+  await expect(rightTitles().sort()).toEqual(["In Subsets:", "Synonyms:"]);
+
+  await expect(mainTitles()).toContain("Label:");
+  await expect(mainTitles()).toContain("Description:");
+  await expect(mainTitles()).not.toContain("Synonyms:");
+  await expect(mainTitles()).not.toContain("In Subsets:");
 };
