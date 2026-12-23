@@ -363,6 +363,38 @@ export type EntityInfoPresentationProps = ApiObj &
     error?: string | unknown;
   };
 
+type EntityRelationsHiddenSectionsObj = {
+  /**
+   * Sections of the widget that should not be shown. If empty or not set, all sections are shown.
+   *
+   * A section can be named by the title shown in the widget, e.g. `"Equivalent to"` or `"Subclass of"`,
+   * or by its id, e.g. `"equivalentTo"` or `"subEntityOf"`. Upper/lower case and spaces are ignored.
+   *
+   * Ids of the sections: for individuals `type`, `sameAs`, `differentFrom`; for classes and
+   * properties `disjointWith`, `equivalentTo`, `subEntityOf`, `relatedFrom`; for properties
+   * `inverseOf`, `propertyChain`; for classes `instances`.
+   *
+   * Given as a list or as one comma-separated string.
+   * Example: `["Equivalent to", "Related from"]` or `"Equivalent to, Related from"`
+   */
+  hiddenSections?: string[] | string;
+};
+
+type EntityRelationsRightColumnSectionsObj = {
+  /**
+   * Sections of the widget that should be shown in a second column on the right, e.g. a long list of
+   * related entities. If empty or not set, all sections are shown in one column. On narrow screens
+   * the right column moves below the other sections.
+   *
+   * Sections are named in the same way as in `hiddenSections` (shown title or id). A section that is
+   * also listed in `hiddenSections` is not shown.
+   *
+   * Given as a list or as one comma-separated string.
+   * Example: `["Related from"]` or `"Related from, Instances"`
+   */
+  rightColumnSections?: string[] | string;
+};
+
 export type EntityRelationsWidgetProps = ApiObj &
   OptionalEntityTypeObj &
   OptionalOntologyIdObj &
@@ -370,12 +402,16 @@ export type EntityRelationsWidgetProps = ApiObj &
   HasTitleObj &
   ShowBadgesObj &
   ParameterObj &
-  OnNavigates;
+  OnNavigates &
+  EntityRelationsHiddenSectionsObj &
+  EntityRelationsRightColumnSectionsObj;
 
 export type EntityRelationsPresentationProps = OptionalEntityTypeObj &
   HasTitleObj &
   ShowBadgesObj &
   OnNavigates &
+  EntityRelationsHiddenSectionsObj &
+  EntityRelationsRightColumnSectionsObj &
   EuiTextProps & {
     /**
      * The already resolved entity whose relations are shown.

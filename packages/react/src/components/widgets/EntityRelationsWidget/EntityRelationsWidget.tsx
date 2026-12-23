@@ -91,6 +91,8 @@ function WrappedEntityRelationsWidget(
           entityType={props.entityType}
           parameter={props.parameter}
           showBadges={props.showBadges}
+          hiddenSections={props.hiddenSections}
+          rightColumnSections={props.rightColumnSections}
           onNavigateToEntity={props.onNavigateToEntity}
           onNavigateToOntology={props.onNavigateToOntology}
           onNavigateToDisambiguate={props.onNavigateToDisambiguate}

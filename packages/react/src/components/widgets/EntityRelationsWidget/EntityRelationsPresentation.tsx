@@ -5,9 +5,10 @@ import {
   EuiFlexItem,
   EuiLoadingSpinner,
   EuiProvider,
+  EuiSpacer,
   EuiText,
 } from "@elastic/eui";
-import { Children, ReactElement } from "react";
+import { ReactElement, ReactNode } from "react";
 import { EntityRelationsPresentationProps, OnNavigates } from "../../../app";
 import { DEFAULT_SHOW_BADGES } from "../../../app/globals";
 import {
@@ -15,7 +16,9 @@ import {
   asReified,
   capitalize,
   getEntityTypeName,
+  isSectionInList,
   randomString,
+  toSectionNames,
 } from "../../../app/util";
 import {
   Class,
@@ -30,11 +33,23 @@ import {
   isProperty,
 } from "../../../model/ModelTypeCheck";
 import Reified from "../../../model/Reified";
+import "../../../style/tssStyles.css";
 import ClassExpression from "../../helperComponents/ClassExpression";
 import EntityLink from "../../helperComponents/EntityLink";
 import RenderedReified from "../../helperComponents/RenderedReified";
 
 const DEFAULT_HAS_TITLE = true;
+
+/**
+ * One section of the widget, e.g. "Equivalent to". The id and title are used to
+ * find the section in hiddenSections and rightColumnSections.
+ */
+type RelationSection = {
+  id: string;
+  title: string;
+  /** the section's value, shown below the title */
+  content: ReactNode;
+};
 
 /**
  * Builds and returns an array of section list elements specified at `currentResponsePath`
@@ -64,40 +79,37 @@ export function getSectionListJSX(
           />
         </p>
       ) : (
-        <>
-          <ul>
-            {array.map((item: any) => {
-              return (
-                <li key={randomString()}>
-                  <RenderedReified
-                    parentEntity={parentEntity}
-                    reified={asReified(item)}
-                    showBadges={showBadges}
-                    onNavigates={onNavigates}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-          <p></p>
-        </>
+        <ul>
+          {array.map((item: any) => {
+            return (
+              <li key={randomString()}>
+                <RenderedReified
+                  parentEntity={parentEntity}
+                  reified={asReified(item)}
+                  showBadges={showBadges}
+                  onNavigates={onNavigates}
+                />
+              </li>
+            );
+          })}
+        </ul>
       )}
     </>
   );
 }
 
 /**
- * Builds and returns the type section JSX element.
+ * Builds and returns the type section.
  * @param individual
  * @param showBadges
  * @param onNavigates
- * @returns {ReactElement | undefined} the sections' JSX element or undefined if section would be empty
+ * @returns {RelationSection | undefined} the section or undefined if section would be empty
  */
 function getIndividualTypesSectionJSX(
   individual: Individual,
   showBadges: boolean = DEFAULT_SHOW_BADGES,
   onNavigates: OnNavigates,
-): ReactElement | undefined {
+): RelationSection | undefined {
   const types = individual
     .getRdfTypes()
     .filter(
@@ -107,115 +119,108 @@ function getIndividualTypesSectionJSX(
     );
 
   if (individual.getRdfTypes().length > 0) {
-    return (
-      <EuiFlexItem>
-        <b>Type</b>
-        {getSectionListJSX(individual, types, showBadges, onNavigates)}
-      </EuiFlexItem>
-    );
+    return {
+      id: "type",
+      title: "Type",
+      content: getSectionListJSX(individual, types, showBadges, onNavigates),
+    };
   }
 }
 
 /**
- * Builds and returns the same as section JSX element.
+ * Builds and returns the same as section.
  * @param individual
  * @param showBadges
  * @param onNavigates
- * @returns {ReactElement | undefined} the sections' JSX element or undefined if section would be empty
+ * @returns {RelationSection | undefined} the section or undefined if section would be empty
  */
 function getIndividualSameAsSectionJSX(
   individual: Individual,
   showBadges: boolean = DEFAULT_SHOW_BADGES,
   onNavigates: OnNavigates,
-): ReactElement | undefined {
+): RelationSection | undefined {
   const sameAs = individual.getSameAs();
 
   if (sameAs.length > 0) {
-    return (
-      <EuiFlexItem>
-        <b>Same As</b>
-        {getSectionListJSX(individual, sameAs, showBadges, onNavigates)}
-      </EuiFlexItem>
-    );
+    return {
+      id: "sameAs",
+      title: "Same As",
+      content: getSectionListJSX(individual, sameAs, showBadges, onNavigates),
+    };
   }
 }
 
 /**
- * Builds and returns the different from section JSX element.
+ * Builds and returns the different from section.
  * @param individual
  * @param showBadges
  * @param onNavigates
- * @returns {ReactElement | undefined} the sections' JSX element or undefined if section would be empty
+ * @returns {RelationSection | undefined} the section or undefined if section would be empty
  */
 function getIndividualDifferentFromSectionJSX(
   individual: Individual,
   showBadges: boolean = DEFAULT_SHOW_BADGES,
   onNavigates: OnNavigates,
-): ReactElement | undefined {
+): RelationSection | undefined {
   const differentFrom = individual.getDifferentFrom();
 
   if (differentFrom.length > 0) {
-    return (
-      <>
-        <EuiFlexItem>
-          <b>Different from</b>
-          {getSectionListJSX(
-            individual,
-            differentFrom,
-            showBadges,
-            onNavigates,
-          )}
-        </EuiFlexItem>
-      </>
-    );
+    return {
+      id: "differentFrom",
+      title: "Different from",
+      content: getSectionListJSX(
+        individual,
+        differentFrom,
+        showBadges,
+        onNavigates,
+      ),
+    };
   }
 }
 
 /**
- * Builds and returns the disjoint with section JSX element.
+ * Builds and returns the disjoint with section.
  * @param entity
  * @param showBadges
  * @param onNavigates
- * @returns {ReactElement | undefined} the sections' JSX element or undefined if section would be empty
+ * @returns {RelationSection | undefined} the section or undefined if section would be empty
  */
 function getDisjointWithSectionJSX(
   entity: Property | Class,
   showBadges: boolean = DEFAULT_SHOW_BADGES,
   onNavigates: OnNavigates,
-): ReactElement | undefined {
+): RelationSection | undefined {
   const disjointWith = entity.getDisjointWith();
 
   if (disjointWith.length > 0) {
-    return (
-      <EuiFlexItem>
-        <b>Disjoint with</b>
-        {getSectionListJSX(entity, disjointWith, showBadges, onNavigates)}
-      </EuiFlexItem>
-    );
+    return {
+      id: "disjointWith",
+      title: "Disjoint with",
+      content: getSectionListJSX(entity, disjointWith, showBadges, onNavigates),
+    };
   }
 }
 
 /**
- * Builds and returns the inverse of section JSX element.
+ * Builds and returns the inverse of section.
  * @param property
  * @param showBadges
  * @param onNavigates
- * @returns {ReactElement | undefined} the sections' JSX element or undefined if section would be empty
+ * @returns {RelationSection | undefined} the section or undefined if section would be empty
  */
 function getPropertyInverseOfSectionJSX(
   property: Property,
   showBadges: boolean = DEFAULT_SHOW_BADGES,
   onNavigates: OnNavigates,
-): ReactElement | undefined {
+): RelationSection | undefined {
   const inverseOfs = property.getInverseOf();
 
   if (inverseOfs.length > 0) {
-    return (
-      <EuiFlexItem>
-        <b>Inverse of</b>
-        {getSectionListJSX(property, inverseOfs, showBadges, onNavigates)}
-      </EuiFlexItem>
-    );
+    return {
+      id: "inverseOf",
+      title: "Inverse of",
+      content: getSectionListJSX(property, inverseOfs, showBadges, onNavigates),
+    };
   }
 }
 
@@ -260,17 +265,17 @@ function getPropertyChainJSX(
 }
 
 /**
- * Builds and returns the property chains section JSX element.
+ * Builds and returns the property chains section.
  * @param property
  * @param showBadges
  * @param onNavigates
- * @returns {ReactElement | undefined} the sections' JSX element or undefined if section would be empty
+ * @returns {RelationSection | undefined} the section or undefined if section would be empty
  */
 function getPropertyChainSectionJSX(
   property: Property,
   showBadges: boolean = DEFAULT_SHOW_BADGES,
   onNavigates: OnNavigates,
-): ReactElement | undefined {
+): RelationSection | undefined {
   const propertyChains = property
     .getPropertyChains()
     .map((reified: Reified<any>) => reified.value);
@@ -279,107 +284,101 @@ function getPropertyChainSectionJSX(
     propertyChains.filter((elem: any) => Array.isArray(elem)).length > 0;
 
   if (propertyChains.length > 0) {
-    return (
-      <EuiFlexItem>
-        <b>{!hasMultipleChains ? "Property chain" : "Property chains"}</b>
-        {!hasMultipleChains ? (
-          <p>
-            {getPropertyChainJSX(
-              propertyChains,
-              property,
-              showBadges,
-              onNavigates,
-            )}
-          </p>
-        ) : (
-          <>
-            <ul>
-              {propertyChains.map((item: any) => {
-                return (
-                  <li key={randomString()}>
-                    {getPropertyChainJSX(
-                      item,
-                      property,
-                      showBadges,
-                      onNavigates,
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-            <p></p>
-          </>
-        )}
-      </EuiFlexItem>
-    );
+    return {
+      id: "propertyChain",
+      title: !hasMultipleChains ? "Property chain" : "Property chains",
+      content: !hasMultipleChains ? (
+        <p>
+          {getPropertyChainJSX(
+            propertyChains,
+            property,
+            showBadges,
+            onNavigates,
+          )}
+        </p>
+      ) : (
+        <ul>
+          {propertyChains.map((item: any) => {
+            return (
+              <li key={randomString()}>
+                {getPropertyChainJSX(item, property, showBadges, onNavigates)}
+              </li>
+            );
+          })}
+        </ul>
+      ),
+    };
   }
 }
 
 /**
- * Builds and returns the equivalent to section JSX element.
+ * Builds and returns the equivalent to section.
  * @param entity
  * @param showBadges
  * @param onNavigates
- * @returns {ReactElement | undefined} the sections' JSX element or undefined if section would be empty
+ * @returns {RelationSection | undefined} the section or undefined if section would be empty
  */
 function getEntityEquivalentToSectionJSX(
   entity: Property | Class,
   showBadges: boolean = DEFAULT_SHOW_BADGES,
   onNavigates: OnNavigates,
-): ReactElement | undefined {
+): RelationSection | undefined {
   const equivalents = entity.getEquivalents();
 
   if (equivalents.length > 0) {
-    return (
-      <EuiFlexItem>
-        <b>Equivalent to</b>
-        {getSectionListJSX(
-          entity,
-          equivalents.map((item) => item.value),
-          showBadges,
-          onNavigates,
-        )}
-      </EuiFlexItem>
-    );
+    return {
+      id: "equivalentTo",
+      title: "Equivalent to",
+      content: getSectionListJSX(
+        entity,
+        equivalents.map((item) => item.value),
+        showBadges,
+        onNavigates,
+      ),
+    };
   }
 }
 
 /**
- * Builds and returns the subentity of section JSX element.
+ * Builds and returns the subentity of section.
  * @param entity
  * @param showBadges
  * @param onNavigates
- * @returns {ReactElement | undefined} the sections' JSX element or undefined if section would be empty
+ * @returns {RelationSection | undefined} the section or undefined if section would be empty
  */
 function getSubEntityOfSectionJSX(
   entity: Property | Class,
   showBadges: boolean = DEFAULT_SHOW_BADGES,
   onNavigates: OnNavigates,
-): ReactElement | undefined {
+): RelationSection | undefined {
   const superEntities = entity.getSuperEntities();
 
   if (superEntities.length > 0) {
-    return (
-      <EuiFlexItem>
-        <b>Sub{entity.getType()} of</b>
-        {getSectionListJSX(entity, superEntities, showBadges, onNavigates)}
-      </EuiFlexItem>
-    );
+    return {
+      id: "subEntityOf",
+      title: `Sub${entity.getType()} of`,
+      content: getSectionListJSX(
+        entity,
+        superEntities,
+        showBadges,
+        onNavigates,
+      ),
+    };
   }
 }
 
 /**
- * Builds and returns the related from section JSX element.
+ * Builds and returns the related from section.
  * @param entity
  * @param showBadges
  * @param onNavigates
- * @returns {ReactElement | undefined} the sections' JSX element or undefined if section would be empty
+ * @returns {RelationSection | undefined} the section or undefined if section would be empty
  */
 function getEntityRelatedFromSectionJSX(
   entity: Property | Class,
   showBadges: boolean = DEFAULT_SHOW_BADGES,
   onNavigates: OnNavigates,
-): ReactElement | undefined {
+): RelationSection | undefined {
   const relatedFroms = entity.getRelatedFrom();
   const predicates: string[] = Array.from(
     new Set(
@@ -390,88 +389,98 @@ function getEntityRelatedFromSectionJSX(
   );
 
   if (relatedFroms.length > 0) {
-    return (
-      <EuiFlexItem>
-        <b>Related from</b>
-        {predicates.map((p) => {
-          const label = entity.getLinkedEntities().getLabelForIri(p);
-          return (
-            <div key={p.toString() + randomString()}>
-              <div>
-                <a style={{ color: "black" }} href={p}>
-                  <i>{label || p}</i>
-                </a>
-              </div>
-              <>
-                <ul style={{ marginBottom: 0 }}>
-                  {relatedFroms
-                    .filter((elem: any) => {
-                      return elem.value["property"] === p;
-                    })
-                    .map((elem) => {
-                      return (
-                        <li key={randomString()}>
-                          <ClassExpression
-                            parentEntity={entity}
-                            linkedEntities={entity.getLinkedEntities()}
-                            currentResponsePath={elem.value["value"]}
-                            showBadges={showBadges}
-                            onNavigates={onNavigates}
-                          />
-                        </li>
-                      );
-                    })}
-                </ul>
-                <p></p>
-              </>
-              <p></p> {/* Works as empty space left to next section */}
+    return {
+      id: "relatedFrom",
+      title: "Related from",
+      content: predicates.map((p, i) => {
+        const label = entity.getLinkedEntities().getLabelForIri(p);
+        return (
+          <div key={p.toString() + randomString()}>
+            <div>
+              <a style={{ color: "black" }} href={p}>
+                <i>{label || p}</i>
+              </a>
             </div>
-          );
-        })}
-      </EuiFlexItem>
-    );
+            <ul style={{ marginBottom: 0 }}>
+              {relatedFroms
+                .filter((elem: any) => {
+                  return elem.value["property"] === p;
+                })
+                .map((elem) => {
+                  return (
+                    <li key={randomString()}>
+                      <ClassExpression
+                        parentEntity={entity}
+                        linkedEntities={entity.getLinkedEntities()}
+                        currentResponsePath={elem.value["value"]}
+                        showBadges={showBadges}
+                        onNavigates={onNavigates}
+                      />
+                    </li>
+                  );
+                })}
+            </ul>
+            {/* empty space between the groups of two properties */}
+            {i < predicates.length - 1 && <EuiSpacer size="m" />}
+          </div>
+        );
+      }),
+    };
   }
 }
 
 /**
- * Builds and returns the class instances section JSX element.
+ * Builds and returns the class instances section.
  * @param term
  * @param instances an array of the classes' instances
  * @param showBadges
  * @param onNavigates
- * @returns {ReactElement | undefined} the sections' JSX element or undefined if section would be empty
+ * @returns {RelationSection | undefined} the section or undefined if section would be empty
  */
 function getClassInstancesSectionJSX(
   term: Class,
   instances: Thing[],
   showBadges: boolean = DEFAULT_SHOW_BADGES,
   onNavigates: OnNavigates,
-): ReactElement | undefined {
+): RelationSection | undefined {
   if (instances.length > 0) {
-    return (
-      <EuiFlexItem>
-        {<b>Instances</b>}
-        <>
-          <ul>
-            {instances.map((instance) => {
-              return (
-                <li key={randomString()}>
-                  <EntityLink
-                    parentEntity={term}
-                    linkedEntities={term.getLinkedEntities()}
-                    iri={instance.getIri()}
-                    showBadges={showBadges}
-                    onNavigates={onNavigates}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-          <p></p>
-        </>
-      </EuiFlexItem>
-    );
+    return {
+      id: "instances",
+      title: "Instances",
+      content: (
+        <ul>
+          {instances.map((instance) => {
+            return (
+              <li key={randomString()}>
+                <EntityLink
+                  parentEntity={term}
+                  linkedEntities={term.getLinkedEntities()}
+                  iri={instance.getIri()}
+                  showBadges={showBadges}
+                  onNavigates={onNavigates}
+                />
+              </li>
+            );
+          })}
+        </ul>
+      ),
+    };
   }
+}
+
+/**
+ * Builds the JSX element of one section: its title and its value. A long value
+ * scrolls (see .tss-section-scrollable in tssStyles.css).
+ * @param section
+ */
+function getSectionJSX(section: RelationSection): ReactElement {
+  return (
+    <EuiFlexItem key={section.id}>
+      <b>{section.title}</b>
+      <div className="tss-section-scrollable">{section.content}</div>
+      <EuiSpacer size="m" />
+    </EuiFlexItem>
+  );
 }
 
 function EntityRelationsPresentation(
@@ -485,6 +494,8 @@ function EntityRelationsPresentation(
     hasTitle = DEFAULT_HAS_TITLE,
     entityType,
     showBadges,
+    hiddenSections,
+    rightColumnSections,
     onNavigateToEntity,
     onNavigateToOntology,
     onNavigateToDisambiguate,
@@ -497,11 +508,11 @@ function EntityRelationsPresentation(
     onNavigateToDisambiguate,
   };
 
-  function renderSections(
+  function getSections(
     entity: Entity,
     instances: Individual[],
-  ): ReactElement {
-    let sectionList: (ReactElement | undefined)[] = [];
+  ): (RelationSection | undefined)[] {
+    const sectionList: (RelationSection | undefined)[] = [];
 
     if (isIndividual(entity)) {
       sectionList.push(
@@ -538,16 +549,57 @@ function EntityRelationsPresentation(
       );
     }
 
-    // filter out empty (= undefined) sections
-    sectionList = sectionList.filter(
-      (elem: ReactElement | undefined): boolean => elem != undefined,
+    return sectionList;
+  }
+
+  /**
+   * Shows the sections in one column, or in two columns if rightColumnSections
+   * is set. Hidden sections and empty (= undefined) sections are left out.
+   */
+  function renderSections(
+    entity: Entity,
+    instances: Individual[],
+  ): ReactElement {
+    const hiddenNames = toSectionNames(hiddenSections);
+    const rightNames = toSectionNames(rightColumnSections);
+
+    const sections = getSections(entity, instances).filter(
+      (section): section is RelationSection =>
+        section !== undefined &&
+        !isSectionInList(hiddenNames, section.id, section.title),
+    );
+    const rightSections = sections.filter((section) =>
+      isSectionInList(rightNames, section.id, section.title),
+    );
+    const mainSections = sections.filter(
+      (section) => !rightSections.includes(section),
     );
 
-    if (sectionList.length > 0) {
-      return <EuiText {...rest}>{Children.toArray(sectionList)}</EuiText>;
-    } else {
+    if (sections.length === 0) {
       return <EuiText {...rest}>No relations available.</EuiText>;
     }
+
+    if (rightSections.length === 0) {
+      return <EuiText {...rest}>{sections.map(getSectionJSX)}</EuiText>;
+    }
+
+    // On narrow screens the right column wraps below the main column
+    // (see .tss-section-columns in tssStyles.css).
+    return (
+      <div className="tss-section-columns">
+        {mainSections.length > 0 && (
+          <div className="tss-section-column-main">
+            <EuiText {...rest}>{mainSections.map(getSectionJSX)}</EuiText>
+          </div>
+        )}
+        <div
+          className="tss-section-column-right"
+          data-testid="entity-relations-right-column"
+        >
+          <EuiText {...rest}>{rightSections.map(getSectionJSX)}</EuiText>
+        </div>
+      </div>
+    );
   }
 
   return (
