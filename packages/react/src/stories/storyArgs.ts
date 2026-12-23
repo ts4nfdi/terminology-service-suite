@@ -182,6 +182,42 @@ export const entityInfoRightColumnSectionsArgType: ArgTypes = {
     },
   },
 };
+const entityRelationsSectionNamesDescription =
+  'Given as a list (e.g. `["Equivalent to", "Related from"]`) or as one comma-separated string (e.g. `"Equivalent to, Related from"`). ' +
+  "In the Controls panel, type the names separated by commas.<br><br>" +
+  'A section can be named by the title shown in the widget (e.g. `"Equivalent to"`, `"Subclass of"`) ' +
+  'or by its id (e.g. `"equivalentTo"`, `"subEntityOf"`). Upper/lower case and spaces are ignored.<br><br>' +
+  "**Ids of the sections:** for individuals `type`, `sameAs`, `differentFrom`; for classes and properties " +
+  "`disjointWith`, `equivalentTo`, `subEntityOf`, `relatedFrom`; for properties `inverseOf`, " +
+  "`propertyChain`; for classes `instances`.";
+export const entityRelationsHiddenSectionsArgType: ArgTypes = {
+  hiddenSections: {
+    required: false,
+    control: "text",
+    description:
+      "Sections that should not be shown. If empty, all sections are shown.<br><br>" +
+      entityRelationsSectionNamesDescription,
+    table: {
+      type: { summary: "string[] | string" },
+      defaultValue: { summary: "[]" },
+    },
+  },
+};
+export const entityRelationsRightColumnSectionsArgType: ArgTypes = {
+  rightColumnSections: {
+    required: false,
+    control: "text",
+    description:
+      "Sections that should be shown in a second column on the right. If empty, all sections are shown " +
+      "in one column. On narrow screens the right column moves below the other sections. A section that " +
+      "is also listed in hiddenSections is not shown.<br><br>" +
+      entityRelationsSectionNamesDescription,
+    table: {
+      type: { summary: "string[] | string" },
+      defaultValue: { summary: "[]" },
+    },
+  },
+};
 export const selectionChangedEventArgType = {
   selectionChangedEvent: {
     required: true,

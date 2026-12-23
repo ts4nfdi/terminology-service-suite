@@ -6,14 +6,18 @@ import {
   AllValuesFromArgs,
   AxiomsArgs,
   DifferentFromArgs,
+  entityRelationsHiddenSectionsPlay,
+  entityRelationsRightColumnSectionsPlay,
   EntityRelationsWidgetStoryArgs,
   EntityRelationsWidgetStoryArgTypes,
   EquivalentToArgs,
+  HiddenSectionsArgs,
   InstancesArgs,
   InverseOfArgs,
   NavigateToEBIPageArgs,
   PropertyChainArgs,
   QualifiedCardinalityArgs,
+  RightColumnSectionsArgs,
   SingleValueArgs,
   SubEntityOfArgs,
 } from "./EntityRelationsWidgetStories";
@@ -82,4 +86,14 @@ export const QualifiedCardinality: Story = {
 
 export const NavigateToEBIPage: Story = {
   args: NavigateToEBIPageArgs,
+};
+
+export const HiddenSections: Story = {
+  args: HiddenSectionsArgs,
+  play: entityRelationsHiddenSectionsPlay,
+};
+
+export const RightColumnSections: Story = {
+  args: RightColumnSectionsArgs,
+  play: entityRelationsRightColumnSectionsPlay,
 };

@@ -1,6 +1,9 @@
+import { expect, waitFor } from "storybook/test";
 import * as globals from "../../../app/globals";
 import {
   apiArgType,
+  entityRelationsHiddenSectionsArgType,
+  entityRelationsRightColumnSectionsArgType,
   entityTypeArgType,
   hasTitleArgType,
   iriArgType,
@@ -23,6 +26,8 @@ export const EntityRelationsWidgetStoryArgTypes = {
   ...onNavigateToEntityArgType,
   ...onNavigateToOntologyArgType,
   ...onNavigateToDisambiguateArgType,
+  ...entityRelationsHiddenSectionsArgType,
+  ...entityRelationsRightColumnSectionsArgType,
 };
 
 export const EntityRelationsWidgetStoryArgs = {
@@ -36,6 +41,8 @@ export const EntityRelationsWidgetStoryArgs = {
   onNavigateToEntity: "Console message",
   onNavigateToOntology: "Console message",
   onNavigateToDisambiguate: "Console message",
+  hiddenSections: "",
+  rightColumnSections: "",
 } as const;
 
 export const SubEntityOfArgs = {
@@ -117,3 +124,82 @@ export const NavigateToEBIPageArgs = {
   onNavigateToOntology: "Navigate to EBI page",
   onNavigateToDisambiguate: "Navigate to EBI page",
 } as const;
+
+/** "Heart" has the sections "Disjoint with", "Equivalent to" and a long "Subclass of". */
+const HeartArgs = {
+  api: globals.EBI_API_ENDPOINT,
+  entityType: "term",
+  ontologyId: "uberon",
+  iri: "http://purl.obolibrary.org/obo/UBERON_0000948",
+} as const;
+
+export const HiddenSectionsArgs = {
+  ...HeartArgs,
+  // a section can be named by its shown title or by its id
+  hiddenSections: "Disjoint with, equivalentTo",
+} as const;
+
+export const RightColumnSectionsArgs = {
+  ...HeartArgs,
+  rightColumnSections: "Subclass of",
+} as const;
+
+/**
+ * The section titles of the widget (e.g. "Subclass of"), in the order shown.
+ */
+function getSectionTitles(container: Element | null): string[] {
+  if (!container) return [];
+  return Array.from(container.querySelectorAll(".euiFlexItem > b")).map(
+    (b) => b.textContent ?? "",
+  );
+}
+
+/**
+ * Checks that the sections listed in hiddenSections are not rendered,
+ * while the other sections still are.
+ */
+export const entityRelationsHiddenSectionsPlay = async ({
+  canvasElement,
+}: {
+  canvasElement: HTMLElement;
+}) => {
+  const titles = () => getSectionTitles(canvasElement);
+
+  await waitFor(
+    async () => {
+      await expect(titles()).toContain("Subclass of");
+    },
+    { timeout: 10000 },
+  );
+
+  await expect(titles()).toEqual(["Subclass of"]);
+};
+
+/**
+ * Checks that the sections listed in rightColumnSections are shown in the
+ * right column (and only there), while the other sections stay on the left.
+ */
+export const entityRelationsRightColumnSectionsPlay = async ({
+  canvasElement,
+}: {
+  canvasElement: HTMLElement;
+}) => {
+  const rightTitles = () =>
+    getSectionTitles(
+      canvasElement.querySelector(
+        '[data-testid="entity-relations-right-column"]',
+      ),
+    );
+  const mainTitles = () =>
+    getSectionTitles(canvasElement.querySelector(".tss-section-column-main"));
+
+  await waitFor(
+    async () => {
+      await expect(rightTitles()).toContain("Subclass of");
+    },
+    { timeout: 10000 },
+  );
+
+  await expect(rightTitles()).toEqual(["Subclass of"]);
+  await expect(mainTitles()).toEqual(["Disjoint with", "Equivalent to"]);
+};
