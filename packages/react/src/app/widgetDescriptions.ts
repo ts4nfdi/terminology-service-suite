@@ -105,6 +105,35 @@ The widget operates on API responses in the OLS API format (OLS3 or OLS4), and t
 - **Dynamic data fetching**: Retrieves and displays entity relation data in real-time, ensuring users always have the latest information.
 
 - **Interactive linked data**: Supports clickable links to navigate related entities, ontologies, or datasets for seamless exploration.
+
+- **Scrollable Long Sections**:
+Long values (e.g. many superclasses, instances or "Related from" entries) show at most 5 lines and scroll the rest.
+
+- **Configurable Sections**:
+Sections that are not needed can be hidden with \`hiddenSections\`, e.g. \`["Disjoint with", "Equivalent to"]\`
+or \`"Disjoint with, Equivalent to"\`.
+By default, all sections are shown.
+
+- **Right Column**:
+Sections can be moved to a second column on the right with \`rightColumnSections\`, e.g. \`["Subclass of"]\`
+or \`"Subclass of, Instances"\`.
+On narrow screens the right column moves below the other sections. A section listed in both options is hidden.
+
+#### Naming Sections:
+In \`hiddenSections\` and \`rightColumnSections\`, a section is named by the title shown in the widget
+(e.g. \`"Equivalent to"\`, \`"Subclass of"\`) or by its id. Upper/lower case and spaces are ignored.
+Ids of the sections: for individuals \`type\`, \`sameAs\`, \`differentFrom\`; for classes and properties
+\`disjointWith\`, \`equivalentTo\`, \`subEntityOf\`, \`relatedFrom\`; for properties \`inverseOf\`, \`propertyChain\`;
+for classes \`instances\`. Unknown names are ignored.
+
+#### Styling:
+The same CSS variables as in the EntityInfoWidget can be set on the widget's container, e.g.
+\`.my-widget { --tss-section-max-lines: 8; }\`:
+- \`--tss-section-max-lines\`: lines shown before a long section scrolls (default \`5\`)
+- \`--tss-section-bg\`: background color behind the scroll shadows (default \`#fff\`)
+- \`--tss-section-column-gap\`: space between the two columns (default \`2rem\`)
+- \`--tss-section-scrollbar-thumb\`, \`--tss-section-scrollbar-thumb-hover\`,
+\`--tss-section-scrollbar-rail\`: scrollbar colors
 `.trim();
 
 export const GraphViewDescription = `
